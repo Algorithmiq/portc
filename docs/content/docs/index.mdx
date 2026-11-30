@@ -3,17 +3,14 @@ title: portc Documentation
 description: Parallel Out-of-Core Randomized Tensor-Network Compression.
 ---
 
-`portc` stands for **Parallel Out-of-Core Randomized Tensor-Network Compression**.
-It is a pure-Python implementation of Successive Randomized
-Compression (SRC) [@camano2026src], a randomized algorithm that contracts and
-compresses tensor trains in a single sweep. It extends the original MPO-MPS
+`portc` (**Parallel Out-of-Core Randomized Tensor-Network Compression**)
+contracts and compresses tensor trains in a single sweep with Successive
+Randomized Compression (SRC) [@camano2026src]. It extends the original MPO-MPS
 product to MPO-MPO products, plain compression of an MPS or MPO, and whole
-stacks of trains.
-
-The package has no tensor-network framework dependency: it takes and returns
-plain lists of per-site NumPy arrays, in the `quimb` layout [@gray2018quimb], and
-runs on GPUs through CuPy, including multiple GPUs and memory-budgeted
-out-of-core execution.
+stacks of trains, and runs on one or several GPUs with memory-budgeted
+out-of-core execution. Trains are plain lists of per-site NumPy arrays in the
+`quimb` layout [@gray2018quimb]; there is no tensor-network framework
+dependency.
 
 The design, cost model and scaling results are described in the `portc` paper,
 [arXiv:2611.37370](https://arxiv.org/abs/2611.37370); see
@@ -21,34 +18,16 @@ The design, cost model and scaling results are described in the `portc` paper,
 
 New here? Install the package and run the first example in [Getting
 Started](/getting-started), then read [Concepts](/concepts) for the algorithm and
-the array conventions.
+the array conventions. The [tutorial](/tutorials/quench_dynamics) evolves a
+quantum quench with stacks of Trotter steps, and the [benchmarks](/benchmarks)
+collect the results of the paper.
 
 <Cards>
   <Card title="Getting Started" href="/getting-started" description="Install portc and compress your first product." />
   <Card title="Concepts" href="/concepts" description="The SRC algorithm and the index and contraction conventions." />
   <Card title="Features" href="/features" description="Stacks, adaptive truncation, precision, GPUs and logging." />
-  <Card title="HPC clusters" href="/hpc" description="Set up and run on supercomputers, with an example job script." />
-  <Card title="Tutorials" href="/tutorials" description="Runnable notebooks on concrete problems." />
+  <Card title="Clusters and multi-GPU nodes" href="/hpc" description="Drivers, storage and topology on supercomputers and cloud nodes, with a Slurm example." />
+  <Card title="Tutorials" href="/tutorials" description="A quench simulation with fused Trotter steps." />
+  <Card title="Benchmarks" href="/benchmarks" description="Speed-ups, multi-GPU scaling and out-of-core runs from the paper." />
   <Card title="Python API" href="/api" description="Reference generated from the docstrings." />
 </Cards>
-
-## How the documentation is organised
-
-**User guide** — use the library.
-
-- [Getting Started](/getting-started) — installation and a first example.
-- [Concepts](/concepts) — how SRC works, and the array layout and contraction
-  order every function expects.
-- [Features](/features) — one-sweep stacks, adaptive truncation, precision and
-  reproducibility, GPU execution and logging.
-- [Tutorials](/tutorials) — runnable notebooks.
-
-**Reference** — look up details.
-
-- [Python API](/api) — every public function and argument.
-- [Benchmarks](/benchmarks) — accuracy and timing measurements.
-- [References](/references) — the papers behind the method.
-
-**Contributing** — work on `portc` itself.
-
-- [Contributing](/contributing) — workflow, quality gates, tests and docs.
