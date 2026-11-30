@@ -3,17 +3,26 @@ title: Benchmarks
 description: Accuracy and timing of SRC against quimb and against pairwise application.
 ---
 
-The benchmark scripts live in
-[`benches/`](https://github.com/Algorithmiq/portc/tree/main/benches) and need
-the `bench` dependency group. Each folder's README holds the full tables and the
-commands to reproduce them.
+These are the measurements behind the `portc` paper
+([arXiv:2611.37370](https://arxiv.org/abs/2611.37370)), which has the setup and
+the discussion in full. The scripts live in
+[`benches/`](https://github.com/Algorithmiq/portc/tree/main/benches) and need the
+`bench` dependency group; each folder's README holds the commands to reproduce
+them. Three machines were used:
+
+| Machine | GPUs | Interconnect | Precision |
+|---|---|---|---|
+| Leonardo Booster node (CINECA) | 4 A100-64GB, 32-core Xeon 8358, 512 GB | NVLink | `complex128` |
+| JUPITER node | 4 GH200 | NVLink 4 | `complex64` |
+| Cloud node | 8 RTX PRO 6000 Blackwell (95 GiB), 2 Xeon 6776P, 1.84 TB | PCIe 5.0, no NVLink | `complex64` |
+
+Unless a section says otherwise, a result was measured on one A100 of Leonardo.
 
 ## Primitives
 
 [`benches/primitives`](https://github.com/Algorithmiq/portc/tree/main/benches/primitives)
 compares the MPO-MPO product against `quimb`'s contract-then-compress on one
-Booster node of the Leonardo supercomputer at CINECA (32 cores, one A100-64GB).
-One MPO is random, the other a slightly perturbed identity, so the product is
+Leonardo Booster node (32 cores, one A100). One MPO is random, the other a slightly perturbed identity, so the product is
 highly compressible.
 
 | Experiment | quimb CPU (s) | src CPU (s) | src GPU (s) | Speedup (GPU) |
@@ -33,25 +42,27 @@ fill it. At $\chi = 1000$ SRC uses about a seventh of the peak host memory of
 [`benches/stack`](https://github.com/Algorithmiq/portc/tree/main/benches/stack)
 evolves 50 and 100 qubits of the non-integrable mixed-field Ising chain from
 $|0\dots0\rangle$ to $t = 8$ (80 Trotter steps), on one A100, fusing $k$ steps
-per [stack](/features/stacks) sweep. Errors are against a $\chi = 1024$
-reference.
+per [stack](/features/stacks) sweep. Infidelities are against a high-$\chi$
+reference. The [quench tutorial](/tutorials/quench_dynamics) runs a small
+version of this experiment.
 
 | Qubits | $\chi$ | Method | Time (s) | Infidelity |
 |---|---|---|---|---|
-| 50 | 64 | quimb, 32 cores | 731 | 0.037 |
-| 50 | 64 | src GPU, $k = 1$ | 6.87 | 0.062 |
-| 50 | 128 | src GPU, $k = 4$ | 3.01 | 0.022 |
-| 50 | 512 | src GPU, $k = 2$ | 19.2 | 6.9e-4 |
-| 100 | 256 | src GPU, $k = 4$ | 11.6 | 0.014 |
-| 100 | 512 | src GPU, $k = 2$ | 40.6 | 1.8e-3 |
+| 50 | 64 | quimb, 32 cores | 739 | 0.037 |
+| 50 | 64 | src GPU, $k = 1$ | 10.9 | 0.062 |
+| 50 | 64 | src GPU, $k = 4$ | 4.88 | 0.063 |
+| 50 | 128 | src GPU, $k = 4$ | 5.68 | 0.022 |
+| 50 | 512 | src GPU, $k = 1$ | 37.0 | 6.6e-4 |
+| 50 | 512 | src GPU, $k = 2$ | 21.8 | 6.9e-4 |
+| 50 | 512 | src GPU, $k = 4$ | 24.9 | 7.1e-4 |
+| 100 | 256 | src GPU, $k = 1$ | 33.3 | 0.013 |
+| 100 | 256 | src GPU, $k = 4$ | 15.5 | 0.014 |
 
 - Exact SVD truncation (`quimb`) is more accurate at equal $\chi$, and SRC at
   twice the bond dimension is more accurate than `quimb`. The timings compare a
-  GPU with 32 CPU cores, and the `quimb` time looks inflated by how it is
-  called, so they are not a speed-up; a comparison on the same hardware is still
-  to do.
-- Fusing two or four steps per sweep is 1.8-2.8x faster than one at a time, for
-  at most 7 % more infidelity.
+  GPU with 32 CPU cores, so they are not a like-for-like speed-up.
+- Fusing two or four steps per sweep is 1.5-2.7x faster than one at a time, for
+  at most 8 % more infidelity.
 
 ## Out-of-core
 
@@ -60,6 +71,38 @@ compresses a stack whose middle MPO is read from disk. On one A100, a 50-site
 stack with $D_M = 1000$ compressed to $\chi = 500$ gives bit-identical results
 under a 4 GB and a 60 GB GPU budget, which keep 49 and 0 of the 50
 environments on the host; spilling costs 18 % of the wall time.
+
+At the reference size, 50 sites with $D_M = 4000$ compressed to $\chi = 2000$
+(a 197 GB stack and 401 GB of environments), the cloud node with one RTX PRO 6000
+takes 842 s with the default plan and 799 s under a 16 GB device budget. Capping
+host memory at 50 GB pushes 176 GB of environments to a disk that writes at
+0.15 GB/s, and the run takes 2859 s: the output is the same, but the storage
+tier decides the speed, so use fast local disk.
+
+## Multi-GPU scaling
+
+The same 50-site stack, with $D_M = 4000$ and $\chi = 2000$ in `complex64`,
+split over the GPUs of one node with `Resources(devices=n)` (see
+[Large problems](/features/large-problems#several-gpus)):
+
+| GPUs | JUPITER, NVLink (s) | Speed-up | Cloud, PCIe (s) | Speed-up |
+|---|---|---|---|---|
+| 1 | 1150.7 | 1.0x | 847.0 | 1.0x |
+| 2 | 592.4 | 1.94x | 448.7 | 1.89x |
+| 4 | 303.2 | 3.79x | 252.4 | 3.36x |
+| 8 | | | 145.5 | 5.82x |
+
+Over NVLink the efficiency stays at 95 % on four GPUs; over PCIe it falls to
+84 % on four and 73 % on eight, where the exchange of sketch blocks between GPUs
+starts to show. On Leonardo, four A100s in `complex128` run at 89 % efficiency.
+
+## Application: a 127-qubit kicked Ising circuit
+
+Applying stacks in the Heisenberg picture, the paper evolves an observable of the
+127-qubit kicked Ising circuit up to an operator bond dimension of 8192 on eight
+GPUs, which the authors report as the largest for an MPS simulation of this circuit. The
+validation, the accuracy of a single compression and the cost per step are in
+Sec. 7 of the paper.
 
 ## Stack depth
 

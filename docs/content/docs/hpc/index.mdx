@@ -1,13 +1,49 @@
 ---
-title: HPC clusters
-description: Set up and run portc on supercomputers, with an example job script for each.
+title: Clusters and multi-GPU nodes
+description: What to check when running portc on a supercomputer or a multi-GPU cloud node, with a worked Slurm example.
 ---
 
 `portc` needs nothing cluster-specific: a Python environment with the
 [GPU extra](/features/gpu), and on a node with several GPUs,
 `Resources(devices=n)` (see [Large problems](/features/large-problems#several-gpus)).
-What changes between clusters is the driver, the storage and the scheduler. Each
-page below collects what we needed on one machine.
+What changes between machines is the driver, the storage, the memory and the
+interconnect. The paper ran on three of them; [Leonardo](/hpc/leonardo) has the
+full setup of one, with a Slurm script.
+
+| Machine | GPUs per node | Interconnect | Notes |
+|---|---|---|---|
+| [Leonardo](/hpc/leonardo) (CINECA) | 4 A100-64GB | NVLink | Driver older than CUDA 13, no local disk, Lustre scratch |
+| JUPITER (EuroHPC) | 4 GH200 | NVLink 4 | Coherent CPU and GPU memory, see below |
+| Cloud node | 8 RTX PRO 6000 | PCIe 5.0 | No NVLink, large host memory, slow virtual disk |
+
+## A checklist
+
+- **The driver.** The `gpu-nvidia` extra installs CuPy for CUDA 13. If the node's
+  driver is older, NVIDIA's forward-compatibility package fills the gap without
+  root ([GPU execution](/features/gpu)).
+- **Where the environments go.** A sweep over a large stack spills what does not
+  fit in GPU or host memory to `scratch_dir`, and reads it back once. Point it at
+  node-local NVMe or the parallel file system, never at `/tmp` on a node where
+  that is a small in-memory file system. The disk sets the speed once the
+  environments spill: on the cloud node, a virtual disk at 0.15 GB/s made the
+  largest run 3.4x slower, with the same output
+  ([benchmarks](/benchmarks#out-of-core)).
+- **Host memory is shared.** `host_memory` is detected from what the node reports
+  as available, minus a margin. Inputs memory-mapped from `/dev/shm`, or a page
+  cache full of the previous run's stacks, count against it: start timed runs
+  from a clean state, and one process per configuration.
+- **Unified memory.** On GH200, host pages that no longer fit in CPU memory land
+  in GPU memory. With four GPUs busy that overflow has to fit beside the sweep, so
+  cap `gpu_memory` and `host_memory` explicitly instead of relying on detection.
+- **Single precision.** On the RTX PRO 6000, `complex64` ran a 50-site, $\chi = 500$
+  stack 27x faster than `complex128`, at a distance of $6\times10^{-5}$ between
+  the two outputs. The paper's single-precision runs keep TF32 off
+  (`CUPY_TF32=0`, `NVIDIA_TF32_OVERRIDE=0`): forcing it on raised the error of a
+  4096-wide `complex64` matrix product from $8\times10^{-7}$ to $3\times10^{-4}$.
+- **The interconnect.** Over NVLink, four GPUs run at 95 % efficiency; over PCIe
+  the efficiency falls to 84 % on four and 73 % on eight
+  ([multi-GPU scaling](/benchmarks#multi-gpu-scaling)). Small problems run slower
+  on several GPUs than on one.
 
 <Cards>
   <Card title="Leonardo (CINECA)" href="/hpc/leonardo" description="Booster nodes with 4 A100-64GB: CUDA 13 on an older driver, Lustre scratch and a Slurm script." />
