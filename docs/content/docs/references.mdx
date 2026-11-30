@@ -5,13 +5,20 @@ description: The papers behind portc.
 
 The SRC algorithm for the compressed MPO-MPS product is introduced in
 [@camano2026src]; `portc` extends it to MPO-MPO products, plain compression
-and stacks of trains. It builds on the randomized range finder of
+and stacks of trains. The multi-GPU and out-of-core design, the cost model and
+the scaling results are described in the `portc` paper [@panades2026portc]. It builds on the randomized range finder of
 [@halko2011finding]. The array layout follows `quimb` [@gray2018quimb], which the
 tests and tutorials also use to build reference networks.
 
 ## Bibliography
 
 <ol>
+  <li id="bib-panades2026portc">
+    R. L. Panadés-Barrueta, D. Materia, M. A. C. Rossi, and R. Di Remigio Eikås,
+    "portc: Parallel out-of-core randomized tensor-network compression,"
+    2026.
+    <a href="https://arxiv.org/abs/2611.37370">arXiv:2611.37370</a>
+  </li>
   <li id="bib-camano2026src">
     C. Camaño, E. N. Epperly, and J. A. Tropp,
     "Successive randomized compression: A randomized algorithm for the
