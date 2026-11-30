@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "portc: Parallel Out-of-Core Randomized Tensor-Network Compression"
-message: "If you use this software, please cite both this software and the paper that introduced the SRC algorithm."
+message: "If you use this software, please cite the portc paper and the paper that introduced the SRC algorithm."
 type: software
 authors:
   - family-names: "Panadés-Barrueta"
@@ -26,17 +26,34 @@ keywords:
 license: Apache-2.0
 preferred-citation:
   type: article
-  title: "Successive randomized compression: A randomized algorithm for the compressed MPO-MPS product"
+  title: "portc: Parallel Out-of-Core Randomized Tensor-Network Compression"
   authors:
-    - family-names: "Camaño"
-      given-names: "Chris"
-    - family-names: "Epperly"
-      given-names: "Ethan N."
-    - family-names: "Tropp"
-      given-names: "Joel A."
-  journal: "Quantum"
-  volume: 10
-  start: 2022
+    - family-names: "Panadés-Barrueta"
+      given-names: "Ramón L."
+    - family-names: "Materia"
+      given-names: "Davide"
+    - family-names: "Rossi"
+      given-names: "Matteo A. C."
+    - family-names: "Di Remigio Eikås"
+      given-names: "Roberto"
   year: 2026
-  doi: "10.22331/q-2026-03-10-2022"
-  url: "https://doi.org/10.22331/q-2026-03-10-2022"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.37370"
+  url: "https://arxiv.org/abs/2611.37370"
+references:
+  - type: article
+    title: "Successive randomized compression: A randomized algorithm for the compressed MPO-MPS product"
+    authors:
+      - family-names: "Camaño"
+        given-names: "Chris"
+      - family-names: "Epperly"
+        given-names: "Ethan N."
+      - family-names: "Tropp"
+        given-names: "Joel A."
+    journal: "Quantum"
+    volume: 10
+    start: 2022
+    year: 2026
+    doi: "10.22331/q-2026-03-10-2022"
+    url: "https://doi.org/10.22331/q-2026-03-10-2022"
