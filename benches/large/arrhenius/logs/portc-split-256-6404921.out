@@ -1,0 +1,2048 @@
+job=6404921 node=n377 cpus=256
+>>> Running devices=8 x blas_threads=32
+2026-12-09 14:46:43,040 DEBUG Starting SRC: n_sites=10, depth=4, output=mpo, device=cpu
+2026-12-09 14:46:43,089 DEBUG SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7], prefetch=1, device peak=4630339072 B, host peak=1344164864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(32, 0, 480), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (0, 32, 32)]
+2026-12-09 14:47:15,406 DEBUG Device 2: Left-to-right sweep: 32.315 s
+2026-12-09 14:47:15,608 DEBUG Device 7: Left-to-right sweep: 32.516 s
+2026-12-09 14:47:15,646 DEBUG Device 6: Left-to-right sweep: 32.555 s
+2026-12-09 14:47:15,694 DEBUG Device 5: Left-to-right sweep: 32.602 s
+2026-12-09 14:47:15,887 DEBUG Device 4: Left-to-right sweep: 32.795 s
+2026-12-09 14:47:15,993 DEBUG Device 1: Left-to-right sweep: 32.902 s
+2026-12-09 14:47:16,012 DEBUG Device 3: Left-to-right sweep: 32.921 s
+2026-12-09 14:47:16,030 DEBUG Device 0: Left-to-right sweep: 32.940 s
+2026-12-09 14:48:00,998 DEBUG Device 6: Right-to-left sweep: 45.352 s
+2026-12-09 14:48:00,999 DEBUG Device 2: Right-to-left sweep: 45.593 s
+2026-12-09 14:48:01,001 DEBUG Device 5: Right-to-left sweep: 45.307 s
+2026-12-09 14:48:01,002 DEBUG Device 3: Right-to-left sweep: 44.989 s
+2026-12-09 14:48:01,003 DEBUG Device 6: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,004 DEBUG Device 1: Right-to-left sweep: 45.011 s
+2026-12-09 14:48:01,005 DEBUG Device 4: Right-to-left sweep: 45.118 s
+2026-12-09 14:48:01,006 DEBUG Device 7: Right-to-left sweep: 45.398 s
+2026-12-09 14:48:01,006 DEBUG Device 2: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,006 DEBUG Device 5: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,006 DEBUG Device 3: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,006 DEBUG Device 6: Device pool: 0 B
+2026-12-09 14:48:01,006 DEBUG Device 1: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,007 DEBUG Device 4: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,007 DEBUG Device 7: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,007 DEBUG Device 2: Device pool: 0 B
+2026-12-09 14:48:01,007 DEBUG Device 5: Device pool: 0 B
+2026-12-09 14:48:01,007 DEBUG Device 3: Device pool: 0 B
+2026-12-09 14:48:01,007 DEBUG Device 1: Device pool: 0 B
+2026-12-09 14:48:01,007 DEBUG Device 4: Device pool: 0 B
+2026-12-09 14:48:01,007 DEBUG Device 7: Device pool: 0 B
+2026-12-09 14:48:01,128 DEBUG Device 0: Right-to-left sweep: 45.098 s
+2026-12-09 14:48:01,128 DEBUG Device 0: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:48:01,128 DEBUG Device 0: Device pool: 0 B
+2026-12-09 14:48:01,139 DEBUG SRC complete
+RESULT backend=AOCL_mt devices=  8 blas_threads= 32 n=10 D3=1000 chi=500: 78.10 s | maxrss=25.05 GB
+>>> Running devices=16 x blas_threads=16
+2026-12-09 14:48:04,586 DEBUG Starting SRC: n_sites=10, depth=4, output=mpo, device=cpu
+2026-12-09 14:48:04,629 DEBUG SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], prefetch=1, device peak=4292930304 B, host peak=1344164864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(32, 0, 480), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (0, 32, 32)]
+2026-12-09 14:48:23,598 DEBUG Device 10: Left-to-right sweep: 18.966 s
+2026-12-09 14:48:23,627 DEBUG Device 15: Left-to-right sweep: 18.995 s
+2026-12-09 14:48:23,762 DEBUG Device 12: Left-to-right sweep: 19.130 s
+2026-12-09 14:48:23,801 DEBUG Device 6: Left-to-right sweep: 19.170 s
+2026-12-09 14:48:23,838 DEBUG Device 1: Left-to-right sweep: 19.208 s
+2026-12-09 14:48:23,865 DEBUG Device 3: Left-to-right sweep: 19.234 s
+2026-12-09 14:48:23,880 DEBUG Device 4: Left-to-right sweep: 19.249 s
+2026-12-09 14:48:23,888 DEBUG Device 5: Left-to-right sweep: 19.257 s
+2026-12-09 14:48:23,917 DEBUG Device 8: Left-to-right sweep: 19.286 s
+2026-12-09 14:48:23,933 DEBUG Device 11: Left-to-right sweep: 19.302 s
+2026-12-09 14:48:23,959 DEBUG Device 13: Left-to-right sweep: 19.326 s
+2026-12-09 14:48:23,973 DEBUG Device 9: Left-to-right sweep: 19.341 s
+2026-12-09 14:48:23,982 DEBUG Device 14: Left-to-right sweep: 19.349 s
+2026-12-09 14:48:24,017 DEBUG Device 2: Left-to-right sweep: 19.387 s
+2026-12-09 14:48:24,030 DEBUG Device 0: Left-to-right sweep: 19.400 s
+2026-12-09 14:48:24,039 DEBUG Device 7: Left-to-right sweep: 19.408 s
+2026-12-09 14:49:02,654 DEBUG Device 4: Right-to-left sweep: 38.774 s
+2026-12-09 14:49:02,656 DEBUG Device 3: Right-to-left sweep: 38.790 s
+2026-12-09 14:49:02,657 DEBUG Device 8: Right-to-left sweep: 38.739 s
+2026-12-09 14:49:02,659 DEBUG Device 9: Right-to-left sweep: 38.686 s
+2026-12-09 14:49:02,659 DEBUG Device 4: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,660 DEBUG Device 5: Right-to-left sweep: 38.772 s
+2026-12-09 14:49:02,661 DEBUG Device 12: Right-to-left sweep: 38.899 s
+2026-12-09 14:49:02,663 DEBUG Device 14: Right-to-left sweep: 38.681 s
+2026-12-09 14:49:02,664 DEBUG Device 1: Right-to-left sweep: 38.826 s
+2026-12-09 14:49:02,666 DEBUG Device 10: Right-to-left sweep: 39.068 s
+2026-12-09 14:49:02,667 DEBUG Device 6: Right-to-left sweep: 38.865 s
+2026-12-09 14:49:02,668 DEBUG Device 2: Right-to-left sweep: 38.651 s
+2026-12-09 14:49:02,669 DEBUG Device 7: Right-to-left sweep: 38.630 s
+2026-12-09 14:49:02,671 DEBUG Device 11: Right-to-left sweep: 38.737 s
+2026-12-09 14:49:02,672 DEBUG Device 15: Right-to-left sweep: 39.044 s
+2026-12-09 14:49:02,673 DEBUG Device 13: Right-to-left sweep: 38.714 s
+2026-12-09 14:49:02,673 DEBUG Device 3: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,673 DEBUG Device 8: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,673 DEBUG Device 9: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,673 DEBUG Device 4: Device pool: 0 B
+2026-12-09 14:49:02,673 DEBUG Device 5: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,673 DEBUG Device 12: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,673 DEBUG Device 14: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 1: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 10: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 6: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 2: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 7: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 11: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 15: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 13: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,674 DEBUG Device 3: Device pool: 0 B
+2026-12-09 14:49:02,674 DEBUG Device 8: Device pool: 0 B
+2026-12-09 14:49:02,674 DEBUG Device 9: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 5: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 12: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 14: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 1: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 10: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 6: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 2: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 7: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 11: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 15: Device pool: 0 B
+2026-12-09 14:49:02,675 DEBUG Device 13: Device pool: 0 B
+2026-12-09 14:49:02,794 DEBUG Device 0: Right-to-left sweep: 38.764 s
+2026-12-09 14:49:02,794 DEBUG Device 0: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:49:02,794 DEBUG Device 0: Device pool: 0 B
+2026-12-09 14:49:02,817 DEBUG SRC complete
+RESULT backend=AOCL_mt devices= 16 blas_threads= 16 n=10 D3=1000 chi=500: 58.23 s | maxrss=43.43 GB
+>>> Running devices=32 x blas_threads=8
+2026-12-09 14:49:07,817 DEBUG Starting SRC: n_sites=10, depth=4, output=mpo, device=cpu
+2026-12-09 14:49:07,853 DEBUG SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], prefetch=1, device peak=3580413824 B, host peak=1344164864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(16, 0, 480), (16, 16, 16), (16, 16, 16), (16, 16, 16), (16, 16, 16), (16, 16, 16), (16, 16, 16), (16, 16, 16), (16, 16, 16), (0, 16, 16)]
+2026-12-09 14:49:20,914 DEBUG Device 28: Left-to-right sweep: 13.056 s
+2026-12-09 14:49:20,927 DEBUG Device 20: Left-to-right sweep: 13.069 s
+2026-12-09 14:49:20,958 DEBUG Device 5: Left-to-right sweep: 13.102 s
+2026-12-09 14:49:20,973 DEBUG Device 16: Left-to-right sweep: 13.116 s
+2026-12-09 14:49:20,987 DEBUG Device 31: Left-to-right sweep: 13.128 s
+2026-12-09 14:49:21,013 DEBUG Device 3: Left-to-right sweep: 13.158 s
+2026-12-09 14:49:21,062 DEBUG Device 29: Left-to-right sweep: 13.203 s
+2026-12-09 14:49:21,073 DEBUG Device 24: Left-to-right sweep: 13.215 s
+2026-12-09 14:49:21,075 DEBUG Device 9: Left-to-right sweep: 13.218 s
+2026-12-09 14:49:21,075 DEBUG Device 13: Left-to-right sweep: 13.219 s
+2026-12-09 14:49:21,078 DEBUG Device 11: Left-to-right sweep: 13.222 s
+2026-12-09 14:49:21,083 DEBUG Device 4: Left-to-right sweep: 13.228 s
+2026-12-09 14:49:21,108 DEBUG Device 14: Left-to-right sweep: 13.251 s
+2026-12-09 14:49:21,153 DEBUG Device 23: Left-to-right sweep: 13.295 s
+2026-12-09 14:49:21,185 DEBUG Device 0: Left-to-right sweep: 13.331 s
+2026-12-09 14:49:21,196 DEBUG Device 8: Left-to-right sweep: 13.340 s
+2026-12-09 14:49:21,197 DEBUG Device 17: Left-to-right sweep: 13.340 s
+2026-12-09 14:49:21,202 DEBUG Device 1: Left-to-right sweep: 13.347 s
+2026-12-09 14:49:21,205 DEBUG Device 22: Left-to-right sweep: 13.347 s
+2026-12-09 14:49:21,213 DEBUG Device 18: Left-to-right sweep: 13.355 s
+2026-12-09 14:49:21,258 DEBUG Device 30: Left-to-right sweep: 13.399 s
+2026-12-09 14:49:21,259 DEBUG Device 10: Left-to-right sweep: 13.403 s
+2026-12-09 14:49:21,260 DEBUG Device 25: Left-to-right sweep: 13.402 s
+2026-12-09 14:49:21,267 DEBUG Device 21: Left-to-right sweep: 13.409 s
+2026-12-09 14:49:21,268 DEBUG Device 27: Left-to-right sweep: 13.410 s
+2026-12-09 14:49:21,278 DEBUG Device 2: Left-to-right sweep: 13.423 s
+2026-12-09 14:49:21,282 DEBUG Device 7: Left-to-right sweep: 13.426 s
+2026-12-09 14:49:21,297 DEBUG Device 26: Left-to-right sweep: 13.439 s
+2026-12-09 14:49:21,318 DEBUG Device 6: Left-to-right sweep: 13.462 s
+2026-12-09 14:49:21,346 DEBUG Device 12: Left-to-right sweep: 13.490 s
+2026-12-09 14:49:21,370 DEBUG Device 19: Left-to-right sweep: 13.512 s
+2026-12-09 14:49:21,371 DEBUG Device 15: Left-to-right sweep: 13.514 s
+2026-12-09 14:50:01,858 DEBUG Device 18: Right-to-left sweep: 40.645 s
+2026-12-09 14:50:01,860 DEBUG Device 2: Right-to-left sweep: 40.582 s
+2026-12-09 14:50:01,861 DEBUG Device 6: Right-to-left sweep: 40.543 s
+2026-12-09 14:50:01,862 DEBUG Device 17: Right-to-left sweep: 40.665 s
+2026-12-09 14:50:01,862 DEBUG Device 18: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,864 DEBUG Device 7: Right-to-left sweep: 40.582 s
+2026-12-09 14:50:01,865 DEBUG Device 22: Right-to-left sweep: 40.660 s
+2026-12-09 14:50:01,866 DEBUG Device 28: Right-to-left sweep: 40.951 s
+2026-12-09 14:50:01,869 DEBUG Device 10: Right-to-left sweep: 40.610 s
+2026-12-09 14:50:01,870 DEBUG Device 13: Right-to-left sweep: 40.791 s
+2026-12-09 14:50:01,871 DEBUG Device 26: Right-to-left sweep: 40.574 s
+2026-12-09 14:50:01,873 DEBUG Device 8: Right-to-left sweep: 40.677 s
+2026-12-09 14:50:01,874 DEBUG Device 14: Right-to-left sweep: 40.766 s
+2026-12-09 14:50:01,876 DEBUG Device 12: Right-to-left sweep: 40.530 s
+2026-12-09 14:50:01,877 DEBUG Device 4: Right-to-left sweep: 40.793 s
+2026-12-09 14:50:01,878 DEBUG Device 16: Right-to-left sweep: 40.906 s
+2026-12-09 14:50:01,880 DEBUG Device 24: Right-to-left sweep: 40.803 s
+2026-12-09 14:50:01,882 DEBUG Device 3: Right-to-left sweep: 40.869 s
+2026-12-09 14:50:01,883 DEBUG Device 1: Right-to-left sweep: 40.681 s
+2026-12-09 14:50:01,884 DEBUG Device 25: Right-to-left sweep: 40.624 s
+2026-12-09 14:50:01,886 DEBUG Device 29: Right-to-left sweep: 40.824 s
+2026-12-09 14:50:01,887 DEBUG Device 9: Right-to-left sweep: 40.809 s
+2026-12-09 14:50:01,888 DEBUG Device 21: Right-to-left sweep: 40.622 s
+2026-12-09 14:50:01,890 DEBUG Device 5: Right-to-left sweep: 40.932 s
+2026-12-09 14:50:01,891 DEBUG Device 31: Right-to-left sweep: 40.904 s
+2026-12-09 14:50:01,892 DEBUG Device 27: Right-to-left sweep: 40.623 s
+2026-12-09 14:50:01,893 DEBUG Device 20: Right-to-left sweep: 40.966 s
+2026-12-09 14:50:01,894 DEBUG Device 19: Right-to-left sweep: 40.524 s
+2026-12-09 14:50:01,895 DEBUG Device 30: Right-to-left sweep: 40.636 s
+2026-12-09 14:50:01,897 DEBUG Device 11: Right-to-left sweep: 40.818 s
+2026-12-09 14:50:01,898 DEBUG Device 15: Right-to-left sweep: 40.527 s
+2026-12-09 14:50:01,899 DEBUG Device 23: Right-to-left sweep: 40.746 s
+2026-12-09 14:50:01,899 DEBUG Device 2: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 6: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 17: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 18: Device pool: 0 B
+2026-12-09 14:50:01,900 DEBUG Device 7: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 22: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 28: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 10: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,900 DEBUG Device 13: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 26: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 8: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 14: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 12: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 4: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 16: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 24: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 3: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,901 DEBUG Device 1: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 25: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 29: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 9: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 21: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 5: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 31: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 27: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 20: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 19: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 30: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,902 DEBUG Device 11: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,903 DEBUG Device 15: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,903 DEBUG Device 23: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:01,903 DEBUG Device 2: Device pool: 0 B
+2026-12-09 14:50:01,903 DEBUG Device 6: Device pool: 0 B
+2026-12-09 14:50:01,903 DEBUG Device 17: Device pool: 0 B
+2026-12-09 14:50:01,903 DEBUG Device 7: Device pool: 0 B
+2026-12-09 14:50:01,903 DEBUG Device 22: Device pool: 0 B
+2026-12-09 14:50:01,903 DEBUG Device 28: Device pool: 0 B
+2026-12-09 14:50:01,903 DEBUG Device 10: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 13: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 26: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 8: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 14: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 12: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 4: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 16: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 24: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 3: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 1: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 25: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 29: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 9: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 21: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 5: Device pool: 0 B
+2026-12-09 14:50:01,904 DEBUG Device 31: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 27: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 20: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 19: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 30: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 11: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 15: Device pool: 0 B
+2026-12-09 14:50:01,905 DEBUG Device 23: Device pool: 0 B
+2026-12-09 14:50:02,021 DEBUG Device 0: Right-to-left sweep: 40.835 s
+2026-12-09 14:50:02,021 DEBUG Device 0: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:02,021 DEBUG Device 0: Device pool: 0 B
+2026-12-09 14:50:02,039 DEBUG SRC complete
+RESULT backend=AOCL_mt devices= 32 blas_threads=  8 n=10 D3=1000 chi=500: 54.22 s | maxrss=54.58 GB
+>>> Running devices=64 x blas_threads=4
+2026-12-09 14:50:07,053 DEBUG Starting SRC: n_sites=10, depth=4, output=mpo, device=cpu
+2026-12-09 14:50:07,082 DEBUG SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63], prefetch=1, device peak=3230301632 B, host peak=1344164864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(8, 0, 480), (8, 8, 8), (8, 8, 8), (8, 8, 8), (8, 8, 8), (8, 8, 8), (8, 8, 8), (8, 8, 8), (8, 8, 8), (0, 8, 8)]
+2026-12-09 14:50:17,655 DEBUG Device 33: Left-to-right sweep: 10.566 s
+2026-12-09 14:50:17,696 DEBUG Device 17: Left-to-right sweep: 10.609 s
+2026-12-09 14:50:17,698 DEBUG Device 49: Left-to-right sweep: 10.607 s
+2026-12-09 14:50:17,705 DEBUG Device 28: Left-to-right sweep: 10.616 s
+2026-12-09 14:50:17,714 DEBUG Device 24: Left-to-right sweep: 10.626 s
+2026-12-09 14:50:17,715 DEBUG Device 44: Left-to-right sweep: 10.625 s
+2026-12-09 14:50:17,718 DEBUG Device 2: Left-to-right sweep: 10.634 s
+2026-12-09 14:50:17,724 DEBUG Device 29: Left-to-right sweep: 10.636 s
+2026-12-09 14:50:17,725 DEBUG Device 55: Left-to-right sweep: 10.634 s
+2026-12-09 14:50:17,729 DEBUG Device 16: Left-to-right sweep: 10.642 s
+2026-12-09 14:50:17,732 DEBUG Device 38: Left-to-right sweep: 10.643 s
+2026-12-09 14:50:17,737 DEBUG Device 63: Left-to-right sweep: 10.645 s
+2026-12-09 14:50:17,744 DEBUG Device 8: Left-to-right sweep: 10.659 s
+2026-12-09 14:50:17,753 DEBUG Device 4: Left-to-right sweep: 10.669 s
+2026-12-09 14:50:17,760 DEBUG Device 47: Left-to-right sweep: 10.669 s
+2026-12-09 14:50:17,766 DEBUG Device 46: Left-to-right sweep: 10.676 s
+2026-12-09 14:50:17,780 DEBUG Device 50: Left-to-right sweep: 10.690 s
+2026-12-09 14:50:17,784 DEBUG Device 54: Left-to-right sweep: 10.693 s
+2026-12-09 14:50:17,785 DEBUG Device 48: Left-to-right sweep: 10.695 s
+2026-12-09 14:50:17,790 DEBUG Device 13: Left-to-right sweep: 10.703 s
+2026-12-09 14:50:17,791 DEBUG Device 12: Left-to-right sweep: 10.705 s
+2026-12-09 14:50:17,802 DEBUG Device 52: Left-to-right sweep: 10.711 s
+2026-12-09 14:50:17,808 DEBUG Device 42: Left-to-right sweep: 10.718 s
+2026-12-09 14:50:17,813 DEBUG Device 53: Left-to-right sweep: 10.722 s
+2026-12-09 14:50:17,828 DEBUG Device 59: Left-to-right sweep: 10.736 s
+2026-12-09 14:50:17,840 DEBUG Device 37: Left-to-right sweep: 10.751 s
+2026-12-09 14:50:17,847 DEBUG Device 30: Left-to-right sweep: 10.759 s
+2026-12-09 14:50:17,848 DEBUG Device 60: Left-to-right sweep: 10.756 s
+2026-12-09 14:50:17,854 DEBUG Device 62: Left-to-right sweep: 10.762 s
+2026-12-09 14:50:17,855 DEBUG Device 20: Left-to-right sweep: 10.768 s
+2026-12-09 14:50:17,867 DEBUG Device 23: Left-to-right sweep: 10.779 s
+2026-12-09 14:50:17,870 DEBUG Device 39: Left-to-right sweep: 10.780 s
+2026-12-09 14:50:17,870 DEBUG Device 36: Left-to-right sweep: 10.781 s
+2026-12-09 14:50:17,871 DEBUG Device 34: Left-to-right sweep: 10.782 s
+2026-12-09 14:50:17,897 DEBUG Device 11: Left-to-right sweep: 10.811 s
+2026-12-09 14:50:17,897 DEBUG Device 58: Left-to-right sweep: 10.806 s
+2026-12-09 14:50:17,911 DEBUG Device 32: Left-to-right sweep: 10.822 s
+2026-12-09 14:50:17,912 DEBUG Device 5: Left-to-right sweep: 10.828 s
+2026-12-09 14:50:17,925 DEBUG Device 43: Left-to-right sweep: 10.836 s
+2026-12-09 14:50:17,946 DEBUG Device 45: Left-to-right sweep: 10.856 s
+2026-12-09 14:50:17,956 DEBUG Device 27: Left-to-right sweep: 10.868 s
+2026-12-09 14:50:17,960 DEBUG Device 21: Left-to-right sweep: 10.873 s
+2026-12-09 14:50:17,982 DEBUG Device 26: Left-to-right sweep: 10.894 s
+2026-12-09 14:50:18,003 DEBUG Device 61: Left-to-right sweep: 10.911 s
+2026-12-09 14:50:18,009 DEBUG Device 22: Left-to-right sweep: 10.921 s
+2026-12-09 14:50:18,015 DEBUG Device 31: Left-to-right sweep: 10.927 s
+2026-12-09 14:50:18,025 DEBUG Device 57: Left-to-right sweep: 10.934 s
+2026-12-09 14:50:18,030 DEBUG Device 35: Left-to-right sweep: 10.941 s
+2026-12-09 14:50:18,031 DEBUG Device 51: Left-to-right sweep: 10.940 s
+2026-12-09 14:50:18,035 DEBUG Device 6: Left-to-right sweep: 10.950 s
+2026-12-09 14:50:18,037 DEBUG Device 9: Left-to-right sweep: 10.951 s
+2026-12-09 14:50:18,042 DEBUG Device 25: Left-to-right sweep: 10.954 s
+2026-12-09 14:50:18,061 DEBUG Device 56: Left-to-right sweep: 10.970 s
+2026-12-09 14:50:18,063 DEBUG Device 0: Left-to-right sweep: 10.979 s
+2026-12-09 14:50:18,080 DEBUG Device 40: Left-to-right sweep: 10.991 s
+2026-12-09 14:50:18,097 DEBUG Device 3: Left-to-right sweep: 11.013 s
+2026-12-09 14:50:18,104 DEBUG Device 19: Left-to-right sweep: 11.017 s
+2026-12-09 14:50:18,111 DEBUG Device 41: Left-to-right sweep: 11.022 s
+2026-12-09 14:50:18,112 DEBUG Device 18: Left-to-right sweep: 11.025 s
+2026-12-09 14:50:18,114 DEBUG Device 7: Left-to-right sweep: 11.028 s
+2026-12-09 14:50:18,115 DEBUG Device 1: Left-to-right sweep: 11.031 s
+2026-12-09 14:50:18,119 DEBUG Device 15: Left-to-right sweep: 11.033 s
+2026-12-09 14:50:18,124 DEBUG Device 10: Left-to-right sweep: 11.038 s
+2026-12-09 14:50:18,130 DEBUG Device 14: Left-to-right sweep: 11.044 s
+2026-12-09 14:50:58,551 DEBUG Device 42: Right-to-left sweep: 40.743 s
+2026-12-09 14:50:58,552 DEBUG Device 39: Right-to-left sweep: 40.682 s
+2026-12-09 14:50:58,554 DEBUG Device 33: Right-to-left sweep: 40.898 s
+2026-12-09 14:50:58,554 DEBUG Device 42: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,555 DEBUG Device 23: Right-to-left sweep: 40.685 s
+2026-12-09 14:50:58,556 DEBUG Device 8: Right-to-left sweep: 40.812 s
+2026-12-09 14:50:58,558 DEBUG Device 30: Right-to-left sweep: 40.710 s
+2026-12-09 14:50:58,559 DEBUG Device 48: Right-to-left sweep: 40.773 s
+2026-12-09 14:50:58,560 DEBUG Device 9: Right-to-left sweep: 40.524 s
+2026-12-09 14:50:58,562 DEBUG Device 12: Right-to-left sweep: 40.771 s
+2026-12-09 14:50:58,563 DEBUG Device 27: Right-to-left sweep: 40.607 s
+2026-12-09 14:50:58,564 DEBUG Device 24: Right-to-left sweep: 40.850 s
+2026-12-09 14:50:58,566 DEBUG Device 28: Right-to-left sweep: 40.861 s
+2026-12-09 14:50:58,567 DEBUG Device 15: Right-to-left sweep: 40.447 s
+2026-12-09 14:50:58,568 DEBUG Device 34: Right-to-left sweep: 40.696 s
+2026-12-09 14:50:58,570 DEBUG Device 7: Right-to-left sweep: 40.456 s
+2026-12-09 14:50:58,571 DEBUG Device 58: Right-to-left sweep: 40.673 s
+2026-12-09 14:50:58,572 DEBUG Device 41: Right-to-left sweep: 40.460 s
+2026-12-09 14:50:58,574 DEBUG Device 16: Right-to-left sweep: 40.845 s
+2026-12-09 14:50:58,575 DEBUG Device 2: Right-to-left sweep: 40.857 s
+2026-12-09 14:50:58,576 DEBUG Device 35: Right-to-left sweep: 40.546 s
+2026-12-09 14:50:58,577 DEBUG Device 63: Right-to-left sweep: 40.840 s
+2026-12-09 14:50:58,578 DEBUG Device 38: Right-to-left sweep: 40.846 s
+2026-12-09 14:50:58,580 DEBUG Device 11: Right-to-left sweep: 40.683 s
+2026-12-09 14:50:58,581 DEBUG Device 54: Right-to-left sweep: 40.796 s
+2026-12-09 14:50:58,582 DEBUG Device 45: Right-to-left sweep: 40.636 s
+2026-12-09 14:50:58,583 DEBUG Device 60: Right-to-left sweep: 40.735 s
+2026-12-09 14:50:58,585 DEBUG Device 5: Right-to-left sweep: 40.672 s
+2026-12-09 14:50:58,586 DEBUG Device 62: Right-to-left sweep: 40.731 s
+2026-12-09 14:50:58,587 DEBUG Device 29: Right-to-left sweep: 40.863 s
+2026-12-09 14:50:58,589 DEBUG Device 40: Right-to-left sweep: 40.508 s
+2026-12-09 14:50:58,590 DEBUG Device 44: Right-to-left sweep: 40.874 s
+2026-12-09 14:50:58,591 DEBUG Device 20: Right-to-left sweep: 40.736 s
+2026-12-09 14:50:58,593 DEBUG Device 36: Right-to-left sweep: 40.720 s
+2026-12-09 14:50:58,594 DEBUG Device 26: Right-to-left sweep: 40.612 s
+2026-12-09 14:50:58,595 DEBUG Device 32: Right-to-left sweep: 40.684 s
+2026-12-09 14:50:58,597 DEBUG Device 57: Right-to-left sweep: 40.571 s
+2026-12-09 14:50:58,598 DEBUG Device 56: Right-to-left sweep: 40.537 s
+2026-12-09 14:50:58,599 DEBUG Device 51: Right-to-left sweep: 40.569 s
+2026-12-09 14:50:58,600 DEBUG Device 46: Right-to-left sweep: 40.834 s
+2026-12-09 14:50:58,602 DEBUG Device 59: Right-to-left sweep: 40.774 s
+2026-12-09 14:50:58,604 DEBUG Device 10: Right-to-left sweep: 40.480 s
+2026-12-09 14:50:58,605 DEBUG Device 19: Right-to-left sweep: 40.500 s
+2026-12-09 14:50:58,606 DEBUG Device 14: Right-to-left sweep: 40.476 s
+2026-12-09 14:50:58,607 DEBUG Device 13: Right-to-left sweep: 40.818 s
+2026-12-09 14:50:58,609 DEBUG Device 43: Right-to-left sweep: 40.683 s
+2026-12-09 14:50:58,610 DEBUG Device 21: Right-to-left sweep: 40.650 s
+2026-12-09 14:50:58,611 DEBUG Device 3: Right-to-left sweep: 40.514 s
+2026-12-09 14:50:58,613 DEBUG Device 25: Right-to-left sweep: 40.570 s
+2026-12-09 14:50:58,614 DEBUG Device 50: Right-to-left sweep: 40.832 s
+2026-12-09 14:50:58,615 DEBUG Device 1: Right-to-left sweep: 40.501 s
+2026-12-09 14:50:58,616 DEBUG Device 22: Right-to-left sweep: 40.608 s
+2026-12-09 14:50:58,618 DEBUG Device 18: Right-to-left sweep: 40.505 s
+2026-12-09 14:50:58,619 DEBUG Device 6: Right-to-left sweep: 40.584 s
+2026-12-09 14:50:58,621 DEBUG Device 53: Right-to-left sweep: 40.807 s
+2026-12-09 14:50:58,622 DEBUG Device 47: Right-to-left sweep: 40.862 s
+2026-12-09 14:50:58,623 DEBUG Device 31: Right-to-left sweep: 40.608 s
+2026-12-09 14:50:58,624 DEBUG Device 55: Right-to-left sweep: 40.899 s
+2026-12-09 14:50:58,626 DEBUG Device 52: Right-to-left sweep: 40.824 s
+2026-12-09 14:50:58,627 DEBUG Device 37: Right-to-left sweep: 40.786 s
+2026-12-09 14:50:58,629 DEBUG Device 4: Right-to-left sweep: 40.876 s
+2026-12-09 14:50:58,630 DEBUG Device 39: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,631 DEBUG Device 17: Right-to-left sweep: 40.934 s
+2026-12-09 14:50:58,632 DEBUG Device 61: Right-to-left sweep: 40.628 s
+2026-12-09 14:50:58,633 DEBUG Device 49: Right-to-left sweep: 40.936 s
+2026-12-09 14:50:58,634 DEBUG Device 33: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,634 DEBUG Device 42: Device pool: 0 B
+2026-12-09 14:50:58,634 DEBUG Device 23: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,634 DEBUG Device 8: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,634 DEBUG Device 30: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,634 DEBUG Device 48: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,634 DEBUG Device 9: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,634 DEBUG Device 12: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 27: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 24: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 28: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 15: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 34: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 7: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,635 DEBUG Device 58: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 41: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 16: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 2: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 35: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 63: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 38: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 11: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 54: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 45: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,636 DEBUG Device 60: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 5: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 62: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 29: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 40: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 44: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 20: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 36: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 26: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,637 DEBUG Device 32: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 57: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 56: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 51: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 46: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 59: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 10: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 19: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 14: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 13: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,638 DEBUG Device 43: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 21: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 3: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 25: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 50: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 1: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 22: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 18: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 6: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 53: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 47: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 31: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,639 DEBUG Device 55: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 52: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 37: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 4: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 39: Device pool: 0 B
+2026-12-09 14:50:58,640 DEBUG Device 17: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 61: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 49: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,640 DEBUG Device 33: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 23: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 8: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 30: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 48: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 9: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 12: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 27: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 24: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 28: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 15: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 34: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 7: Device pool: 0 B
+2026-12-09 14:50:58,641 DEBUG Device 58: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 41: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 16: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 2: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 35: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 63: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 38: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 11: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 54: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 45: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 60: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 5: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 62: Device pool: 0 B
+2026-12-09 14:50:58,642 DEBUG Device 29: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 40: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 44: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 20: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 36: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 26: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 32: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 57: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 56: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 51: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 46: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 59: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 10: Device pool: 0 B
+2026-12-09 14:50:58,643 DEBUG Device 19: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 14: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 13: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 43: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 21: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 3: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 25: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 50: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 1: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 22: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 18: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 6: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 53: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 47: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 31: Device pool: 0 B
+2026-12-09 14:50:58,644 DEBUG Device 55: Device pool: 0 B
+2026-12-09 14:50:58,645 DEBUG Device 52: Device pool: 0 B
+2026-12-09 14:50:58,645 DEBUG Device 37: Device pool: 0 B
+2026-12-09 14:50:58,645 DEBUG Device 4: Device pool: 0 B
+2026-12-09 14:50:58,645 DEBUG Device 17: Device pool: 0 B
+2026-12-09 14:50:58,645 DEBUG Device 61: Device pool: 0 B
+2026-12-09 14:50:58,645 DEBUG Device 49: Device pool: 0 B
+2026-12-09 14:50:58,761 DEBUG Device 0: Right-to-left sweep: 40.698 s
+2026-12-09 14:50:58,761 DEBUG Device 0: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:50:58,761 DEBUG Device 0: Device pool: 0 B
+2026-12-09 14:50:58,794 DEBUG SRC complete
+RESULT backend=AOCL_mt devices= 64 blas_threads=  4 n=10 D3=1000 chi=500: 51.74 s | maxrss=82.60 GB
+>>> Running devices=128 x blas_threads=2
+2026-12-09 14:51:02,227 DEBUG Starting SRC: n_sites=10, depth=4, output=mpo, device=cpu
+2026-12-09 14:51:02,250 DEBUG SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127], prefetch=1, device peak=3055245536 B, host peak=1344164864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(4, 0, 480), (4, 4, 4), (4, 4, 4), (4, 4, 4), (4, 4, 4), (4, 4, 4), (4, 4, 4), (4, 4, 4), (4, 4, 4), (0, 4, 4)]
+2026-12-09 14:51:14,927 DEBUG Device 123: Left-to-right sweep: 12.657 s
+2026-12-09 14:51:14,940 DEBUG Device 22: Left-to-right sweep: 12.684 s
+2026-12-09 14:51:14,959 DEBUG Device 124: Left-to-right sweep: 12.690 s
+2026-12-09 14:51:14,962 DEBUG Device 93: Left-to-right sweep: 12.697 s
+2026-12-09 14:51:14,977 DEBUG Device 4: Left-to-right sweep: 12.725 s
+2026-12-09 14:51:14,981 DEBUG Device 18: Left-to-right sweep: 12.726 s
+2026-12-09 14:51:14,991 DEBUG Device 33: Left-to-right sweep: 12.734 s
+2026-12-09 14:51:15,003 DEBUG Device 43: Left-to-right sweep: 12.745 s
+2026-12-09 14:51:15,004 DEBUG Device 101: Left-to-right sweep: 12.738 s
+2026-12-09 14:51:15,007 DEBUG Device 110: Left-to-right sweep: 12.740 s
+2026-12-09 14:51:15,012 DEBUG Device 58: Left-to-right sweep: 12.752 s
+2026-12-09 14:51:15,018 DEBUG Device 49: Left-to-right sweep: 12.759 s
+2026-12-09 14:51:15,019 DEBUG Device 59: Left-to-right sweep: 12.759 s
+2026-12-09 14:51:15,028 DEBUG Device 60: Left-to-right sweep: 12.768 s
+2026-12-09 14:51:15,033 DEBUG Device 26: Left-to-right sweep: 12.777 s
+2026-12-09 14:51:15,040 DEBUG Device 66: Left-to-right sweep: 12.780 s
+2026-12-09 14:51:15,061 DEBUG Device 36: Left-to-right sweep: 12.804 s
+2026-12-09 14:51:15,070 DEBUG Device 83: Left-to-right sweep: 12.805 s
+2026-12-09 14:51:15,071 DEBUG Device 85: Left-to-right sweep: 12.806 s
+2026-12-09 14:51:15,074 DEBUG Device 67: Left-to-right sweep: 12.813 s
+2026-12-09 14:51:15,083 DEBUG Device 103: Left-to-right sweep: 12.817 s
+2026-12-09 14:51:15,091 DEBUG Device 102: Left-to-right sweep: 12.824 s
+2026-12-09 14:51:15,092 DEBUG Device 94: Left-to-right sweep: 12.827 s
+2026-12-09 14:51:15,098 DEBUG Device 80: Left-to-right sweep: 12.836 s
+2026-12-09 14:51:15,105 DEBUG Device 76: Left-to-right sweep: 12.843 s
+2026-12-09 14:51:15,107 DEBUG Device 61: Left-to-right sweep: 12.847 s
+2026-12-09 14:51:15,108 DEBUG Device 24: Left-to-right sweep: 12.853 s
+2026-12-09 14:51:15,109 DEBUG Device 70: Left-to-right sweep: 12.848 s
+2026-12-09 14:51:15,115 DEBUG Device 55: Left-to-right sweep: 12.855 s
+2026-12-09 14:51:15,132 DEBUG Device 126: Left-to-right sweep: 12.863 s
+2026-12-09 14:51:15,133 DEBUG Device 28: Left-to-right sweep: 12.877 s
+2026-12-09 14:51:15,144 DEBUG Device 77: Left-to-right sweep: 12.882 s
+2026-12-09 14:51:15,154 DEBUG Device 9: Left-to-right sweep: 12.900 s
+2026-12-09 14:51:15,158 DEBUG Device 78: Left-to-right sweep: 12.896 s
+2026-12-09 14:51:15,160 DEBUG Device 52: Left-to-right sweep: 12.901 s
+2026-12-09 14:51:15,174 DEBUG Device 105: Left-to-right sweep: 12.907 s
+2026-12-09 14:51:15,174 DEBUG Device 5: Left-to-right sweep: 12.921 s
+2026-12-09 14:51:15,175 DEBUG Device 23: Left-to-right sweep: 12.919 s
+2026-12-09 14:51:15,176 DEBUG Device 32: Left-to-right sweep: 12.919 s
+2026-12-09 14:51:15,176 DEBUG Device 50: Left-to-right sweep: 12.917 s
+2026-12-09 14:51:15,178 DEBUG Device 47: Left-to-right sweep: 12.919 s
+2026-12-09 14:51:15,180 DEBUG Device 42: Left-to-right sweep: 12.922 s
+2026-12-09 14:51:15,181 DEBUG Device 115: Left-to-right sweep: 12.913 s
+2026-12-09 14:51:15,183 DEBUG Device 127: Left-to-right sweep: 12.913 s
+2026-12-09 14:51:15,184 DEBUG Device 92: Left-to-right sweep: 12.918 s
+2026-12-09 14:51:15,188 DEBUG Device 118: Left-to-right sweep: 12.919 s
+2026-12-09 14:51:15,189 DEBUG Device 112: Left-to-right sweep: 12.921 s
+2026-12-09 14:51:15,191 DEBUG Device 65: Left-to-right sweep: 12.930 s
+2026-12-09 14:51:15,197 DEBUG Device 0: Left-to-right sweep: 12.946 s
+2026-12-09 14:51:15,202 DEBUG Device 25: Left-to-right sweep: 12.946 s
+2026-12-09 14:51:15,206 DEBUG Device 53: Left-to-right sweep: 12.947 s
+2026-12-09 14:51:15,215 DEBUG Device 2: Left-to-right sweep: 12.962 s
+2026-12-09 14:51:15,218 DEBUG Device 14: Left-to-right sweep: 12.964 s
+2026-12-09 14:51:15,219 DEBUG Device 37: Left-to-right sweep: 12.962 s
+2026-12-09 14:51:15,220 DEBUG Device 88: Left-to-right sweep: 12.955 s
+2026-12-09 14:51:15,221 DEBUG Device 71: Left-to-right sweep: 12.959 s
+2026-12-09 14:51:15,223 DEBUG Device 57: Left-to-right sweep: 12.964 s
+2026-12-09 14:51:15,233 DEBUG Device 20: Left-to-right sweep: 12.977 s
+2026-12-09 14:51:15,233 DEBUG Device 72: Left-to-right sweep: 12.972 s
+2026-12-09 14:51:15,236 DEBUG Device 91: Left-to-right sweep: 12.971 s
+2026-12-09 14:51:15,240 DEBUG Device 3: Left-to-right sweep: 12.988 s
+2026-12-09 14:51:15,245 DEBUG Device 68: Left-to-right sweep: 12.985 s
+2026-12-09 14:51:15,247 DEBUG Device 107: Left-to-right sweep: 12.980 s
+2026-12-09 14:51:15,248 DEBUG Device 19: Left-to-right sweep: 12.993 s
+2026-12-09 14:51:15,260 DEBUG Device 39: Left-to-right sweep: 13.003 s
+2026-12-09 14:51:15,262 DEBUG Device 16: Left-to-right sweep: 13.008 s
+2026-12-09 14:51:15,293 DEBUG Device 104: Left-to-right sweep: 13.026 s
+2026-12-09 14:51:15,297 DEBUG Device 81: Left-to-right sweep: 13.033 s
+2026-12-09 14:51:15,313 DEBUG Device 34: Left-to-right sweep: 13.056 s
+2026-12-09 14:51:15,314 DEBUG Device 69: Left-to-right sweep: 13.053 s
+2026-12-09 14:51:15,321 DEBUG Device 97: Left-to-right sweep: 13.055 s
+2026-12-09 14:51:15,322 DEBUG Device 46: Left-to-right sweep: 13.064 s
+2026-12-09 14:51:15,333 DEBUG Device 6: Left-to-right sweep: 13.080 s
+2026-12-09 14:51:15,338 DEBUG Device 54: Left-to-right sweep: 13.079 s
+2026-12-09 14:51:15,343 DEBUG Device 1: Left-to-right sweep: 13.091 s
+2026-12-09 14:51:15,344 DEBUG Device 62: Left-to-right sweep: 13.083 s
+2026-12-09 14:51:15,350 DEBUG Device 11: Left-to-right sweep: 13.096 s
+2026-12-09 14:51:15,351 DEBUG Device 84: Left-to-right sweep: 13.086 s
+2026-12-09 14:51:15,353 DEBUG Device 8: Left-to-right sweep: 13.100 s
+2026-12-09 14:51:15,355 DEBUG Device 120: Left-to-right sweep: 13.087 s
+2026-12-09 14:51:15,364 DEBUG Device 86: Left-to-right sweep: 13.099 s
+2026-12-09 14:51:15,368 DEBUG Device 75: Left-to-right sweep: 13.107 s
+2026-12-09 14:51:15,380 DEBUG Device 51: Left-to-right sweep: 13.121 s
+2026-12-09 14:51:15,383 DEBUG Device 99: Left-to-right sweep: 13.117 s
+2026-12-09 14:51:15,386 DEBUG Device 29: Left-to-right sweep: 13.130 s
+2026-12-09 14:51:15,387 DEBUG Device 119: Left-to-right sweep: 13.118 s
+2026-12-09 14:51:15,396 DEBUG Device 90: Left-to-right sweep: 13.131 s
+2026-12-09 14:51:15,397 DEBUG Device 122: Left-to-right sweep: 13.128 s
+2026-12-09 14:51:15,399 DEBUG Device 95: Left-to-right sweep: 13.133 s
+2026-12-09 14:51:15,403 DEBUG Device 10: Left-to-right sweep: 13.150 s
+2026-12-09 14:51:15,404 DEBUG Device 21: Left-to-right sweep: 13.149 s
+2026-12-09 14:51:15,406 DEBUG Device 56: Left-to-right sweep: 13.147 s
+2026-12-09 14:51:15,420 DEBUG Device 114: Left-to-right sweep: 13.152 s
+2026-12-09 14:51:15,421 DEBUG Device 48: Left-to-right sweep: 13.162 s
+2026-12-09 14:51:15,428 DEBUG Device 106: Left-to-right sweep: 13.161 s
+2026-12-09 14:51:15,432 DEBUG Device 41: Left-to-right sweep: 13.174 s
+2026-12-09 14:51:15,434 DEBUG Device 96: Left-to-right sweep: 13.169 s
+2026-12-09 14:51:15,437 DEBUG Device 100: Left-to-right sweep: 13.171 s
+2026-12-09 14:51:15,443 DEBUG Device 109: Left-to-right sweep: 13.176 s
+2026-12-09 14:51:15,448 DEBUG Device 35: Left-to-right sweep: 13.191 s
+2026-12-09 14:51:15,464 DEBUG Device 89: Left-to-right sweep: 13.199 s
+2026-12-09 14:51:15,465 DEBUG Device 7: Left-to-right sweep: 13.211 s
+2026-12-09 14:51:15,467 DEBUG Device 64: Left-to-right sweep: 13.207 s
+2026-12-09 14:51:15,476 DEBUG Device 38: Left-to-right sweep: 13.218 s
+2026-12-09 14:51:15,479 DEBUG Device 113: Left-to-right sweep: 13.211 s
+2026-12-09 14:51:15,482 DEBUG Device 125: Left-to-right sweep: 13.213 s
+2026-12-09 14:51:15,498 DEBUG Device 82: Left-to-right sweep: 13.234 s
+2026-12-09 14:51:15,501 DEBUG Device 17: Left-to-right sweep: 13.246 s
+2026-12-09 14:51:15,504 DEBUG Device 13: Left-to-right sweep: 13.250 s
+2026-12-09 14:51:15,549 DEBUG Device 116: Left-to-right sweep: 13.281 s
+2026-12-09 14:51:15,549 DEBUG Device 73: Left-to-right sweep: 13.288 s
+2026-12-09 14:51:15,552 DEBUG Device 79: Left-to-right sweep: 13.290 s
+2026-12-09 14:51:15,556 DEBUG Device 111: Left-to-right sweep: 13.288 s
+2026-12-09 14:51:15,566 DEBUG Device 40: Left-to-right sweep: 13.309 s
+2026-12-09 14:51:15,567 DEBUG Device 12: Left-to-right sweep: 13.313 s
+2026-12-09 14:51:15,568 DEBUG Device 121: Left-to-right sweep: 13.299 s
+2026-12-09 14:51:15,576 DEBUG Device 117: Left-to-right sweep: 13.307 s
+2026-12-09 14:51:15,580 DEBUG Device 45: Left-to-right sweep: 13.321 s
+2026-12-09 14:51:15,584 DEBUG Device 44: Left-to-right sweep: 13.326 s
+2026-12-09 14:51:15,604 DEBUG Device 98: Left-to-right sweep: 13.338 s
+2026-12-09 14:51:15,608 DEBUG Device 108: Left-to-right sweep: 13.341 s
+2026-12-09 14:51:15,627 DEBUG Device 74: Left-to-right sweep: 13.365 s
+2026-12-09 14:51:15,631 DEBUG Device 15: Left-to-right sweep: 13.377 s
+2026-12-09 14:51:15,651 DEBUG Device 31: Left-to-right sweep: 13.394 s
+2026-12-09 14:51:15,654 DEBUG Device 87: Left-to-right sweep: 13.389 s
+2026-12-09 14:51:15,669 DEBUG Device 27: Left-to-right sweep: 13.413 s
+2026-12-09 14:51:15,676 DEBUG Device 63: Left-to-right sweep: 13.415 s
+2026-12-09 14:51:15,676 DEBUG Device 30: Left-to-right sweep: 13.420 s
+2026-12-09 14:52:05,748 DEBUG Device 20: Right-to-left sweep: 50.451 s
+2026-12-09 14:52:05,750 DEBUG Device 126: Right-to-left sweep: 50.463 s
+2026-12-09 14:52:05,752 DEBUG Device 75: Right-to-left sweep: 50.383 s
+2026-12-09 14:52:05,752 DEBUG Device 20: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,754 DEBUG Device 36: Right-to-left sweep: 50.596 s
+2026-12-09 14:52:05,755 DEBUG Device 121: Right-to-left sweep: 50.187 s
+2026-12-09 14:52:05,756 DEBUG Device 15: Right-to-left sweep: 50.125 s
+2026-12-09 14:52:05,758 DEBUG Device 91: Right-to-left sweep: 50.460 s
+2026-12-09 14:52:05,760 DEBUG Device 40: Right-to-left sweep: 50.193 s
+2026-12-09 14:52:05,761 DEBUG Device 113: Right-to-left sweep: 50.283 s
+2026-12-09 14:52:05,763 DEBUG Device 64: Right-to-left sweep: 50.296 s
+2026-12-09 14:52:05,764 DEBUG Device 16: Right-to-left sweep: 50.465 s
+2026-12-09 14:52:05,766 DEBUG Device 86: Right-to-left sweep: 50.402 s
+2026-12-09 14:52:05,769 DEBUG Device 48: Right-to-left sweep: 50.347 s
+2026-12-09 14:52:05,771 DEBUG Device 19: Right-to-left sweep: 50.472 s
+2026-12-09 14:52:05,775 DEBUG Device 4: Right-to-left sweep: 50.774 s
+2026-12-09 14:52:05,776 DEBUG Device 18: Right-to-left sweep: 50.751 s
+2026-12-09 14:52:05,778 DEBUG Device 119: Right-to-left sweep: 50.391 s
+2026-12-09 14:52:05,780 DEBUG Device 63: Right-to-left sweep: 50.104 s
+2026-12-09 14:52:05,781 DEBUG Device 14: Right-to-left sweep: 50.485 s
+2026-12-09 14:52:05,783 DEBUG Device 89: Right-to-left sweep: 50.320 s
+2026-12-09 14:52:05,786 DEBUG Device 62: Right-to-left sweep: 50.442 s
+2026-12-09 14:52:05,788 DEBUG Device 24: Right-to-left sweep: 50.512 s
+2026-12-09 14:52:05,790 DEBUG Device 50: Right-to-left sweep: 50.502 s
+2026-12-09 14:52:05,792 DEBUG Device 70: Right-to-left sweep: 50.515 s
+2026-12-09 14:52:05,793 DEBUG Device 124: Right-to-left sweep: 50.815 s
+2026-12-09 14:52:05,794 DEBUG Device 13: Right-to-left sweep: 50.290 s
+2026-12-09 14:52:05,797 DEBUG Device 109: Right-to-left sweep: 50.354 s
+2026-12-09 14:52:05,798 DEBUG Device 94: Right-to-left sweep: 50.558 s
+2026-12-09 14:52:05,801 DEBUG Device 34: Right-to-left sweep: 50.488 s
+2026-12-09 14:52:05,802 DEBUG Device 53: Right-to-left sweep: 50.507 s
+2026-12-09 14:52:05,803 DEBUG Device 42: Right-to-left sweep: 50.514 s
+2026-12-09 14:52:05,805 DEBUG Device 44: Right-to-left sweep: 50.220 s
+2026-12-09 14:52:05,807 DEBUG Device 47: Right-to-left sweep: 50.518 s
+2026-12-09 14:52:05,808 DEBUG Device 106: Right-to-left sweep: 50.380 s
+2026-12-09 14:52:05,810 DEBUG Device 90: Right-to-left sweep: 50.413 s
+2026-12-09 14:52:05,812 DEBUG Device 3: Right-to-left sweep: 50.514 s
+2026-12-09 14:52:05,814 DEBUG Device 97: Right-to-left sweep: 50.493 s
+2026-12-09 14:52:05,815 DEBUG Device 73: Right-to-left sweep: 50.265 s
+2026-12-09 14:52:05,818 DEBUG Device 5: Right-to-left sweep: 50.530 s
+2026-12-09 14:52:05,820 DEBUG Device 107: Right-to-left sweep: 50.522 s
+2026-12-09 14:52:05,822 DEBUG Device 98: Right-to-left sweep: 50.218 s
+2026-12-09 14:52:05,825 DEBUG Device 85: Right-to-left sweep: 50.637 s
+2026-12-09 14:52:05,827 DEBUG Device 8: Right-to-left sweep: 50.474 s
+2026-12-09 14:52:05,829 DEBUG Device 22: Right-to-left sweep: 50.889 s
+2026-12-09 14:52:05,831 DEBUG Device 114: Right-to-left sweep: 50.410 s
+2026-12-09 14:52:05,833 DEBUG Device 17: Right-to-left sweep: 50.332 s
+2026-12-09 14:52:05,834 DEBUG Device 117: Right-to-left sweep: 50.258 s
+2026-12-09 14:52:05,836 DEBUG Device 69: Right-to-left sweep: 50.522 s
+2026-12-09 14:52:05,837 DEBUG Device 123: Right-to-left sweep: 50.910 s
+2026-12-09 14:52:05,839 DEBUG Device 32: Right-to-left sweep: 50.551 s
+2026-12-09 14:52:05,841 DEBUG Device 35: Right-to-left sweep: 50.393 s
+2026-12-09 14:52:05,842 DEBUG Device 118: Right-to-left sweep: 50.551 s
+2026-12-09 14:52:05,844 DEBUG Device 122: Right-to-left sweep: 50.446 s
+2026-12-09 14:52:05,846 DEBUG Device 29: Right-to-left sweep: 50.459 s
+2026-12-09 14:52:05,848 DEBUG Device 83: Right-to-left sweep: 50.670 s
+2026-12-09 14:52:05,850 DEBUG Device 76: Right-to-left sweep: 50.576 s
+2026-12-09 14:52:05,853 DEBUG Device 108: Right-to-left sweep: 50.244 s
+2026-12-09 14:52:05,854 DEBUG Device 115: Right-to-left sweep: 50.564 s
+2026-12-09 14:52:05,855 DEBUG Device 58: Right-to-left sweep: 50.790 s
+2026-12-09 14:52:05,856 DEBUG Device 41: Right-to-left sweep: 50.423 s
+2026-12-09 14:52:05,858 DEBUG Device 56: Right-to-left sweep: 50.451 s
+2026-12-09 14:52:05,859 DEBUG Device 105: Right-to-left sweep: 50.571 s
+2026-12-09 14:52:05,861 DEBUG Device 93: Right-to-left sweep: 50.864 s
+2026-12-09 14:52:05,863 DEBUG Device 127: Right-to-left sweep: 50.573 s
+2026-12-09 14:52:05,865 DEBUG Device 88: Right-to-left sweep: 50.569 s
+2026-12-09 14:52:05,866 DEBUG Device 71: Right-to-left sweep: 50.569 s
+2026-12-09 14:52:05,868 DEBUG Device 49: Right-to-left sweep: 50.792 s
+2026-12-09 14:52:05,870 DEBUG Device 2: Right-to-left sweep: 50.575 s
+2026-12-09 14:52:05,872 DEBUG Device 12: Right-to-left sweep: 50.304 s
+2026-12-09 14:52:05,874 DEBUG Device 25: Right-to-left sweep: 50.580 s
+2026-12-09 14:52:05,875 DEBUG Device 116: Right-to-left sweep: 50.327 s
+2026-12-09 14:52:05,877 DEBUG Device 74: Right-to-left sweep: 50.249 s
+2026-12-09 14:52:05,878 DEBUG Device 57: Right-to-left sweep: 50.581 s
+2026-12-09 14:52:05,880 DEBUG Device 31: Right-to-left sweep: 50.229 s
+2026-12-09 14:52:05,883 DEBUG Device 61: Right-to-left sweep: 50.607 s
+2026-12-09 14:52:05,884 DEBUG Device 51: Right-to-left sweep: 50.504 s
+2026-12-09 14:52:05,886 DEBUG Device 1: Right-to-left sweep: 50.542 s
+2026-12-09 14:52:05,888 DEBUG Device 99: Right-to-left sweep: 50.503 s
+2026-12-09 14:52:05,889 DEBUG Device 87: Right-to-left sweep: 50.235 s
+2026-12-09 14:52:05,889 DEBUG Device 126: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,890 DEBUG Device 68: Right-to-left sweep: 50.592 s
+2026-12-09 14:52:05,893 DEBUG Device 72: Right-to-left sweep: 50.595 s
+2026-12-09 14:52:05,894 DEBUG Device 9: Right-to-left sweep: 50.607 s
+2026-12-09 14:52:05,896 DEBUG Device 33: Right-to-left sweep: 50.867 s
+2026-12-09 14:52:05,898 DEBUG Device 81: Right-to-left sweep: 50.598 s
+2026-12-09 14:52:05,900 DEBUG Device 77: Right-to-left sweep: 50.613 s
+2026-12-09 14:52:05,904 DEBUG Device 10: Right-to-left sweep: 50.500 s
+2026-12-09 14:52:05,906 DEBUG Device 59: Right-to-left sweep: 50.821 s
+2026-12-09 14:52:05,908 DEBUG Device 110: Right-to-left sweep: 50.856 s
+2026-12-09 14:52:05,909 DEBUG Device 120: Right-to-left sweep: 50.554 s
+2026-12-09 14:52:05,909 DEBUG Device 75: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,910 DEBUG Device 80: Right-to-left sweep: 50.645 s
+2026-12-09 14:52:05,913 DEBUG Device 55: Right-to-left sweep: 50.627 s
+2026-12-09 14:52:05,915 DEBUG Device 39: Right-to-left sweep: 50.616 s
+2026-12-09 14:52:05,918 DEBUG Device 45: Right-to-left sweep: 50.339 s
+2026-12-09 14:52:05,919 DEBUG Device 103: Right-to-left sweep: 50.704 s
+2026-12-09 14:52:05,922 DEBUG Device 28: Right-to-left sweep: 50.635 s
+2026-12-09 14:52:05,923 DEBUG Device 96: Right-to-left sweep: 50.489 s
+2026-12-09 14:52:05,925 DEBUG Device 60: Right-to-left sweep: 50.826 s
+2026-12-09 14:52:05,928 DEBUG Device 27: Right-to-left sweep: 50.258 s
+2026-12-09 14:52:05,930 DEBUG Device 100: Right-to-left sweep: 50.493 s
+2026-12-09 14:52:05,931 DEBUG Device 52: Right-to-left sweep: 50.644 s
+2026-12-09 14:52:05,934 DEBUG Device 101: Right-to-left sweep: 50.887 s
+2026-12-09 14:52:05,992 DEBUG Device 101: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,992 DEBUG Device 101: Device pool: 0 B
+2026-12-09 14:52:05,936 DEBUG Device 79: Right-to-left sweep: 50.384 s
+2026-12-09 14:52:05,941 DEBUG Device 78: Right-to-left sweep: 50.654 s
+2026-12-09 14:52:05,942 DEBUG Device 54: Right-to-left sweep: 50.604 s
+2026-12-09 14:52:05,944 DEBUG Device 65: Right-to-left sweep: 50.651 s
+2026-12-09 14:52:05,945 DEBUG Device 66: Right-to-left sweep: 50.806 s
+2026-12-09 14:52:05,946 DEBUG Device 7: Right-to-left sweep: 50.482 s
+2026-12-09 14:52:05,949 DEBUG Device 43: Right-to-left sweep: 50.907 s
+2026-12-09 14:52:05,950 DEBUG Device 6: Right-to-left sweep: 50.617 s
+2026-12-09 14:52:05,952 DEBUG Device 125: Right-to-left sweep: 50.469 s
+2026-12-09 14:52:05,953 DEBUG Device 37: Right-to-left sweep: 50.657 s
+2026-12-09 14:52:05,956 DEBUG Device 104: Right-to-left sweep: 50.656 s
+2026-12-09 14:52:05,957 DEBUG Device 102: Right-to-left sweep: 50.731 s
+2026-12-09 14:52:05,959 DEBUG Device 112: Right-to-left sweep: 50.667 s
+2026-12-09 14:52:05,961 DEBUG Device 95: Right-to-left sweep: 50.562 s
+2026-12-09 14:52:05,962 DEBUG Device 30: Right-to-left sweep: 50.286 s
+2026-12-09 14:52:05,964 DEBUG Device 92: Right-to-left sweep: 50.674 s
+2026-12-09 14:52:05,966 DEBUG Device 26: Right-to-left sweep: 50.842 s
+2026-12-09 14:52:05,968 DEBUG Device 67: Right-to-left sweep: 50.761 s
+2026-12-09 14:52:05,970 DEBUG Device 82: Right-to-left sweep: 50.471 s
+2026-12-09 14:52:05,973 DEBUG Device 46: Right-to-left sweep: 50.651 s
+2026-12-09 14:52:05,975 DEBUG Device 111: Right-to-left sweep: 50.419 s
+2026-12-09 14:52:05,977 DEBUG Device 21: Right-to-left sweep: 50.572 s
+2026-12-09 14:52:05,978 DEBUG Device 23: Right-to-left sweep: 50.690 s
+2026-12-09 14:52:05,981 DEBUG Device 84: Right-to-left sweep: 50.629 s
+2026-12-09 14:52:05,981 DEBUG Device 20: Device pool: 0 B
+2026-12-09 14:52:05,981 DEBUG Device 36: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,981 DEBUG Device 121: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,981 DEBUG Device 15: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 91: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 40: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 113: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 64: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 16: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 86: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 48: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,982 DEBUG Device 19: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 4: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 18: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 119: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 63: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 14: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 89: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 62: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 24: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,983 DEBUG Device 50: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 70: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 124: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 13: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 109: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 94: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 34: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 53: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,984 DEBUG Device 42: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 44: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 47: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 106: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 90: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 3: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 97: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 73: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 5: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,985 DEBUG Device 107: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 98: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 85: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 8: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 22: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 114: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 17: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 117: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,986 DEBUG Device 69: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 123: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 32: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 35: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 118: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 122: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 29: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 83: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 76: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,987 DEBUG Device 108: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 115: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 58: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 41: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 56: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 105: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 93: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 127: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 88: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 71: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,988 DEBUG Device 49: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 2: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 12: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 25: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 116: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 74: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 57: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 31: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 61: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 51: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,989 DEBUG Device 1: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 99: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 87: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 126: Device pool: 0 B
+2026-12-09 14:52:05,990 DEBUG Device 68: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 72: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 9: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 33: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 81: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 77: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,990 DEBUG Device 10: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 59: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 110: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 120: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 75: Device pool: 0 B
+2026-12-09 14:52:05,991 DEBUG Device 80: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 55: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 39: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 45: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 103: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,991 DEBUG Device 28: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,992 DEBUG Device 96: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,992 DEBUG Device 60: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,992 DEBUG Device 27: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,992 DEBUG Device 100: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,992 DEBUG Device 52: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,935 DEBUG Device 11: Right-to-left sweep: 50.585 s
+2026-12-09 14:52:05,938 DEBUG Device 38: Right-to-left sweep: 50.462 s
+2026-12-09 14:52:05,993 DEBUG Device 79: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 78: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 54: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 65: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 66: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 7: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 43: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 6: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 125: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,993 DEBUG Device 37: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 104: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 102: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 112: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 95: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 30: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 92: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 26: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 67: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 82: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 46: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 111: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,994 DEBUG Device 21: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,995 DEBUG Device 23: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,995 DEBUG Device 84: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:05,995 DEBUG Device 36: Device pool: 0 B
+2026-12-09 14:52:05,995 DEBUG Device 121: Device pool: 0 B
+2026-12-09 14:52:05,995 DEBUG Device 15: Device pool: 0 B
+2026-12-09 14:52:05,995 DEBUG Device 91: Device pool: 0 B
+2026-12-09 14:52:05,995 DEBUG Device 40: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 113: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 64: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 16: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 86: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 48: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 19: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 4: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 18: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 119: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 63: Device pool: 0 B
+2026-12-09 14:52:05,996 DEBUG Device 14: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 89: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 62: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 24: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 50: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 70: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 124: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 13: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 109: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 94: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 34: Device pool: 0 B
+2026-12-09 14:52:05,997 DEBUG Device 53: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 42: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 44: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 47: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 106: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 90: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 3: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 97: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 73: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 5: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 107: Device pool: 0 B
+2026-12-09 14:52:05,998 DEBUG Device 98: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 85: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 8: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 22: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 114: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 17: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 117: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 69: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 123: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 32: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 35: Device pool: 0 B
+2026-12-09 14:52:05,999 DEBUG Device 118: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 122: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 29: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 83: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 76: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 108: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 115: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 58: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 41: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 56: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 105: Device pool: 0 B
+2026-12-09 14:52:06,000 DEBUG Device 93: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 127: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 88: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 71: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 49: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 2: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 12: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 25: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 116: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 74: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 57: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 31: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 61: Device pool: 0 B
+2026-12-09 14:52:06,001 DEBUG Device 51: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 1: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 99: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 87: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 68: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 72: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 9: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 33: Device pool: 0 B
+2026-12-09 14:52:06,002 DEBUG Device 81: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 77: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 10: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 59: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 110: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 120: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 80: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 55: Device pool: 0 B
+2026-12-09 14:52:06,003 DEBUG Device 39: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 45: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 103: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 28: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 96: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 60: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 27: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 100: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 52: Device pool: 0 B
+2026-12-09 14:52:06,004 DEBUG Device 11: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:06,004 DEBUG Device 38: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:06,004 DEBUG Device 79: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 78: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 54: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 65: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 66: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 7: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 43: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 6: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 125: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 37: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 104: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 102: Device pool: 0 B
+2026-12-09 14:52:06,005 DEBUG Device 112: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 95: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 30: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 92: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 26: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 67: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 82: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 46: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 111: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 21: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 23: Device pool: 0 B
+2026-12-09 14:52:06,006 DEBUG Device 84: Device pool: 0 B
+2026-12-09 14:52:06,027 DEBUG Device 11: Device pool: 0 B
+2026-12-09 14:52:06,027 DEBUG Device 38: Device pool: 0 B
+2026-12-09 14:52:06,124 DEBUG Device 0: Right-to-left sweep: 50.830 s
+2026-12-09 14:52:06,124 DEBUG Device 0: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:52:06,124 DEBUG Device 0: Device pool: 0 B
+2026-12-09 14:52:06,145 DEBUG SRC complete
+RESULT backend=AOCL_mt devices=128 blas_threads=  2 n=10 D3=1000 chi=500: 63.92 s | maxrss=140.77 GB
+>>> Running devices=256 x blas_threads=1
+srun: Step created for StepId=6404921.5
+2026-12-09 14:52:09,697 DEBUG Starting SRC: n_sites=10, depth=4, output=mpo, device=cpu
+2026-12-09 14:52:09,716 DEBUG SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255], prefetch=0, device peak=2455692912 B, host peak=1088152576 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(2, 0, 480), (2, 2, 2), (2, 2, 2), (2, 2, 2), (2, 2, 2), (2, 2, 2), (2, 2, 2), (2, 2, 2), (2, 2, 2), (0, 2, 2)]
+2026-12-09 14:52:31,824 DEBUG Device 172: Left-to-right sweep: 22.081 s
+2026-12-09 14:52:31,830 DEBUG Device 28: Left-to-right sweep: 22.108 s
+2026-12-09 14:52:31,833 DEBUG Device 49: Left-to-right sweep: 22.108 s
+2026-12-09 14:52:31,839 DEBUG Device 117: Left-to-right sweep: 22.103 s
+2026-12-09 14:52:31,840 DEBUG Device 203: Left-to-right sweep: 22.094 s
+2026-12-09 14:52:31,840 DEBUG Device 199: Left-to-right sweep: 22.095 s
+2026-12-09 14:52:31,847 DEBUG Device 255: Left-to-right sweep: 22.095 s
+2026-12-09 14:52:31,848 DEBUG Device 95: Left-to-right sweep: 22.116 s
+2026-12-09 14:52:31,861 DEBUG Device 184: Left-to-right sweep: 22.117 s
+2026-12-09 14:52:31,862 DEBUG Device 201: Left-to-right sweep: 22.117 s
+2026-12-09 14:52:31,866 DEBUG Device 188: Left-to-right sweep: 22.122 s
+2026-12-09 14:52:31,873 DEBUG Device 248: Left-to-right sweep: 22.122 s
+2026-12-09 14:52:31,874 DEBUG Device 60: Left-to-right sweep: 22.148 s
+2026-12-09 14:52:31,875 DEBUG Device 78: Left-to-right sweep: 22.146 s
+2026-12-09 14:52:31,879 DEBUG Device 132: Left-to-right sweep: 22.142 s
+2026-12-09 14:52:31,881 DEBUG Device 24: Left-to-right sweep: 22.160 s
+2026-12-09 14:52:31,882 DEBUG Device 103: Left-to-right sweep: 22.149 s
+2026-12-09 14:52:31,883 DEBUG Device 190: Left-to-right sweep: 22.139 s
+2026-12-09 14:52:31,885 DEBUG Device 212: Left-to-right sweep: 22.138 s
+2026-12-09 14:52:31,886 DEBUG Device 136: Left-to-right sweep: 22.148 s
+2026-12-09 14:52:31,889 DEBUG Device 244: Left-to-right sweep: 22.139 s
+2026-12-09 14:52:31,893 DEBUG Device 77: Left-to-right sweep: 22.165 s
+2026-12-09 14:52:31,894 DEBUG Device 89: Left-to-right sweep: 22.162 s
+2026-12-09 14:52:31,897 DEBUG Device 109: Left-to-right sweep: 22.162 s
+2026-12-09 14:52:31,899 DEBUG Device 73: Left-to-right sweep: 22.171 s
+2026-12-09 14:52:31,912 DEBUG Device 120: Left-to-right sweep: 22.176 s
+2026-12-09 14:52:31,915 DEBUG Device 105: Left-to-right sweep: 22.182 s
+2026-12-09 14:52:31,918 DEBUG Device 11: Left-to-right sweep: 22.199 s
+2026-12-09 14:52:31,919 DEBUG Device 52: Left-to-right sweep: 22.194 s
+2026-12-09 14:52:31,924 DEBUG Device 217: Left-to-right sweep: 22.177 s
+2026-12-09 14:52:31,925 DEBUG Device 160: Left-to-right sweep: 22.184 s
+2026-12-09 14:52:31,932 DEBUG Device 106: Left-to-right sweep: 22.198 s
+2026-12-09 14:52:31,933 DEBUG Device 46: Left-to-right sweep: 22.208 s
+2026-12-09 14:52:31,933 DEBUG Device 43: Left-to-right sweep: 22.209 s
+2026-12-09 14:52:31,938 DEBUG Device 84: Left-to-right sweep: 22.208 s
+2026-12-09 14:52:31,939 DEBUG Device 72: Left-to-right sweep: 22.211 s
+2026-12-09 14:52:31,940 DEBUG Device 196: Left-to-right sweep: 22.195 s
+2026-12-09 14:52:31,947 DEBUG Device 108: Left-to-right sweep: 22.213 s
+2026-12-09 14:52:31,951 DEBUG Device 202: Left-to-right sweep: 22.205 s
+2026-12-09 14:52:31,954 DEBUG Device 51: Left-to-right sweep: 22.228 s
+2026-12-09 14:52:31,955 DEBUG Device 207: Left-to-right sweep: 22.209 s
+2026-12-09 14:52:31,958 DEBUG Device 75: Left-to-right sweep: 22.230 s
+2026-12-09 14:52:31,963 DEBUG Device 143: Left-to-right sweep: 22.224 s
+2026-12-09 14:52:31,965 DEBUG Device 153: Left-to-right sweep: 22.225 s
+2026-12-09 14:52:31,969 DEBUG Device 62: Left-to-right sweep: 22.242 s
+2026-12-09 14:52:31,970 DEBUG Device 3: Left-to-right sweep: 22.252 s
+2026-12-09 14:52:31,978 DEBUG Device 171: Left-to-right sweep: 22.236 s
+2026-12-09 14:52:31,979 DEBUG Device 181: Left-to-right sweep: 22.235 s
+2026-12-09 14:52:31,980 DEBUG Device 189: Left-to-right sweep: 22.235 s
+2026-12-09 14:52:31,984 DEBUG Device 129: Left-to-right sweep: 22.247 s
+2026-12-09 14:52:31,987 DEBUG Device 197: Left-to-right sweep: 22.242 s
+2026-12-09 14:52:31,988 DEBUG Device 151: Left-to-right sweep: 22.248 s
+2026-12-09 14:52:31,990 DEBUG Device 185: Left-to-right sweep: 22.246 s
+2026-12-09 14:52:31,994 DEBUG Device 227: Left-to-right sweep: 22.246 s
+2026-12-09 14:52:31,996 DEBUG Device 246: Left-to-right sweep: 22.245 s
+2026-12-09 14:52:31,999 DEBUG Device 13: Left-to-right sweep: 22.279 s
+2026-12-09 14:52:32,000 DEBUG Device 81: Left-to-right sweep: 22.271 s
+2026-12-09 14:52:32,003 DEBUG Device 145: Left-to-right sweep: 22.264 s
+2026-12-09 14:52:32,003 DEBUG Device 140: Left-to-right sweep: 22.265 s
+2026-12-09 14:52:32,007 DEBUG Device 112: Left-to-right sweep: 22.272 s
+2026-12-09 14:52:32,007 DEBUG Device 82: Left-to-right sweep: 22.278 s
+2026-12-09 14:52:32,009 DEBUG Device 15: Left-to-right sweep: 22.289 s
+2026-12-09 14:52:32,010 DEBUG Device 53: Left-to-right sweep: 22.284 s
+2026-12-09 14:52:32,014 DEBUG Device 61: Left-to-right sweep: 22.287 s
+2026-12-09 14:52:32,015 DEBUG Device 122: Left-to-right sweep: 22.279 s
+2026-12-09 14:52:32,016 DEBUG Device 224: Left-to-right sweep: 22.268 s
+2026-12-09 14:52:32,018 DEBUG Device 19: Left-to-right sweep: 22.297 s
+2026-12-09 14:52:32,019 DEBUG Device 254: Left-to-right sweep: 22.268 s
+2026-12-09 14:52:32,023 DEBUG Device 237: Left-to-right sweep: 22.273 s
+2026-12-09 14:52:32,025 DEBUG Device 115: Left-to-right sweep: 22.290 s
+2026-12-09 14:52:32,026 DEBUG Device 31: Left-to-right sweep: 22.303 s
+2026-12-09 14:52:32,035 DEBUG Device 34: Left-to-right sweep: 22.311 s
+2026-12-09 14:52:32,041 DEBUG Device 166: Left-to-right sweep: 22.300 s
+2026-12-09 14:52:32,042 DEBUG Device 111: Left-to-right sweep: 22.308 s
+2026-12-09 14:52:32,043 DEBUG Device 234: Left-to-right sweep: 22.294 s
+2026-12-09 14:52:32,046 DEBUG Device 22: Left-to-right sweep: 22.324 s
+2026-12-09 14:52:32,047 DEBUG Device 127: Left-to-right sweep: 22.310 s
+2026-12-09 14:52:32,053 DEBUG Device 220: Left-to-right sweep: 22.306 s
+2026-12-09 14:52:32,056 DEBUG Device 249: Left-to-right sweep: 22.305 s
+2026-12-09 14:52:32,057 DEBUG Device 40: Left-to-right sweep: 22.333 s
+2026-12-09 14:52:32,067 DEBUG Device 10: Left-to-right sweep: 22.348 s
+2026-12-09 14:52:32,083 DEBUG Device 97: Left-to-right sweep: 22.350 s
+2026-12-09 14:52:32,095 DEBUG Device 104: Left-to-right sweep: 22.362 s
+2026-12-09 14:52:32,097 DEBUG Device 174: Left-to-right sweep: 22.354 s
+2026-12-09 14:52:32,100 DEBUG Device 222: Left-to-right sweep: 22.352 s
+2026-12-09 14:52:32,114 DEBUG Device 162: Left-to-right sweep: 22.373 s
+2026-12-09 14:52:32,116 DEBUG Device 87: Left-to-right sweep: 22.385 s
+2026-12-09 14:52:32,117 DEBUG Device 167: Left-to-right sweep: 22.375 s
+2026-12-09 14:52:32,119 DEBUG Device 221: Left-to-right sweep: 22.371 s
+2026-12-09 14:52:32,120 DEBUG Device 25: Left-to-right sweep: 22.399 s
+2026-12-09 14:52:32,123 DEBUG Device 33: Left-to-right sweep: 22.400 s
+2026-12-09 14:52:32,124 DEBUG Device 67: Left-to-right sweep: 22.397 s
+2026-12-09 14:52:32,129 DEBUG Device 85: Left-to-right sweep: 22.399 s
+2026-12-09 14:52:32,131 DEBUG Device 139: Left-to-right sweep: 22.393 s
+2026-12-09 14:52:32,134 DEBUG Device 161: Left-to-right sweep: 22.394 s
+2026-12-09 14:52:32,138 DEBUG Device 37: Left-to-right sweep: 22.415 s
+2026-12-09 14:52:32,151 DEBUG Device 12: Left-to-right sweep: 22.431 s
+2026-12-09 14:52:32,155 DEBUG Device 26: Left-to-right sweep: 22.433 s
+2026-12-09 14:52:32,158 DEBUG Device 195: Left-to-right sweep: 22.414 s
+2026-12-09 14:52:32,159 DEBUG Device 21: Left-to-right sweep: 22.438 s
+2026-12-09 14:52:32,164 DEBUG Device 223: Left-to-right sweep: 22.416 s
+2026-12-09 14:52:32,165 DEBUG Device 169: Left-to-right sweep: 22.423 s
+2026-12-09 14:52:32,167 DEBUG Device 138: Left-to-right sweep: 22.428 s
+2026-12-09 14:52:32,168 DEBUG Device 228: Left-to-right sweep: 22.420 s
+2026-12-09 14:52:32,170 DEBUG Device 235: Left-to-right sweep: 22.420 s
+2026-12-09 14:52:32,181 DEBUG Device 18: Left-to-right sweep: 22.460 s
+2026-12-09 14:52:32,193 DEBUG Device 86: Left-to-right sweep: 22.463 s
+2026-12-09 14:52:32,198 DEBUG Device 178: Left-to-right sweep: 22.455 s
+2026-12-09 14:52:32,204 DEBUG Device 208: Left-to-right sweep: 22.458 s
+2026-12-09 14:52:32,209 DEBUG Device 205: Left-to-right sweep: 22.463 s
+2026-12-09 14:52:32,226 DEBUG Device 125: Left-to-right sweep: 22.490 s
+2026-12-09 14:52:32,237 DEBUG Device 2: Left-to-right sweep: 22.519 s
+2026-12-09 14:52:32,247 DEBUG Device 240: Left-to-right sweep: 22.497 s
+2026-12-09 14:52:32,288 DEBUG Device 92: Left-to-right sweep: 22.556 s
+2026-12-09 14:52:32,290 DEBUG Device 47: Left-to-right sweep: 22.565 s
+2026-12-09 14:52:32,303 DEBUG Device 70: Left-to-right sweep: 22.576 s
+2026-12-09 14:52:32,308 DEBUG Device 123: Left-to-right sweep: 22.571 s
+2026-12-09 14:52:32,320 DEBUG Device 114: Left-to-right sweep: 22.585 s
+2026-12-09 14:52:32,323 DEBUG Device 32: Left-to-right sweep: 22.600 s
+2026-12-09 14:52:32,323 DEBUG Device 192: Left-to-right sweep: 22.579 s
+2026-12-09 14:52:32,329 DEBUG Device 238: Left-to-right sweep: 22.579 s
+2026-12-09 14:52:32,338 DEBUG Device 8: Left-to-right sweep: 22.619 s
+2026-12-09 14:52:32,339 DEBUG Device 119: Left-to-right sweep: 22.604 s
+2026-12-09 14:52:32,340 DEBUG Device 165: Left-to-right sweep: 22.598 s
+2026-12-09 14:52:32,347 DEBUG Device 152: Left-to-right sweep: 22.607 s
+2026-12-09 14:52:32,363 DEBUG Device 6: Left-to-right sweep: 22.645 s
+2026-12-09 14:52:32,373 DEBUG Device 68: Left-to-right sweep: 22.645 s
+2026-12-09 14:52:32,385 DEBUG Device 55: Left-to-right sweep: 22.659 s
+2026-12-09 14:52:32,390 DEBUG Device 116: Left-to-right sweep: 22.655 s
+2026-12-09 14:52:32,391 DEBUG Device 131: Left-to-right sweep: 22.654 s
+2026-12-09 14:52:32,398 DEBUG Device 79: Left-to-right sweep: 22.669 s
+2026-12-09 14:52:32,402 DEBUG Device 194: Left-to-right sweep: 22.657 s
+2026-12-09 14:52:32,405 DEBUG Device 20: Left-to-right sweep: 22.683 s
+2026-12-09 14:52:32,406 DEBUG Device 71: Left-to-right sweep: 22.678 s
+2026-12-09 14:52:32,409 DEBUG Device 1: Left-to-right sweep: 22.691 s
+2026-12-09 14:52:32,415 DEBUG Device 226: Left-to-right sweep: 22.666 s
+2026-12-09 14:52:32,417 DEBUG Device 155: Left-to-right sweep: 22.677 s
+2026-12-09 14:52:32,432 DEBUG Device 147: Left-to-right sweep: 22.693 s
+2026-12-09 14:52:32,438 DEBUG Device 134: Left-to-right sweep: 22.701 s
+2026-12-09 14:52:32,440 DEBUG Device 144: Left-to-right sweep: 22.702 s
+2026-12-09 14:52:32,442 DEBUG Device 121: Left-to-right sweep: 22.706 s
+2026-12-09 14:52:32,443 DEBUG Device 118: Left-to-right sweep: 22.708 s
+2026-12-09 14:52:32,444 DEBUG Device 83: Left-to-right sweep: 22.715 s
+2026-12-09 14:52:32,450 DEBUG Device 50: Left-to-right sweep: 22.725 s
+2026-12-09 14:52:32,468 DEBUG Device 180: Left-to-right sweep: 22.725 s
+2026-12-09 14:52:32,473 DEBUG Device 7: Left-to-right sweep: 22.754 s
+2026-12-09 14:52:32,476 DEBUG Device 251: Left-to-right sweep: 22.725 s
+2026-12-09 14:52:32,480 DEBUG Device 170: Left-to-right sweep: 22.738 s
+2026-12-09 14:52:32,484 DEBUG Device 213: Left-to-right sweep: 22.738 s
+2026-12-09 14:52:32,486 DEBUG Device 110: Left-to-right sweep: 22.752 s
+2026-12-09 14:52:32,488 DEBUG Device 225: Left-to-right sweep: 22.740 s
+2026-12-09 14:52:32,493 DEBUG Device 128: Left-to-right sweep: 22.756 s
+2026-12-09 14:52:32,493 DEBUG Device 250: Left-to-right sweep: 22.742 s
+2026-12-09 14:52:32,495 DEBUG Device 76: Left-to-right sweep: 22.767 s
+2026-12-09 14:52:32,496 DEBUG Device 183: Left-to-right sweep: 22.753 s
+2026-12-09 14:52:32,500 DEBUG Device 191: Left-to-right sweep: 22.755 s
+2026-12-09 14:52:32,500 DEBUG Device 177: Left-to-right sweep: 22.758 s
+2026-12-09 14:52:32,503 DEBUG Device 14: Left-to-right sweep: 22.782 s
+2026-12-09 14:52:32,513 DEBUG Device 17: Left-to-right sweep: 22.792 s
+2026-12-09 14:52:32,517 DEBUG Device 216: Left-to-right sweep: 22.770 s
+2026-12-09 14:52:32,520 DEBUG Device 135: Left-to-right sweep: 22.783 s
+2026-12-09 14:52:32,528 DEBUG Device 38: Left-to-right sweep: 22.805 s
+2026-12-09 14:52:32,548 DEBUG Device 149: Left-to-right sweep: 22.808 s
+2026-12-09 14:52:32,555 DEBUG Device 0: Left-to-right sweep: 22.838 s
+2026-12-09 14:52:32,556 DEBUG Device 182: Left-to-right sweep: 22.812 s
+2026-12-09 14:52:32,557 DEBUG Device 231: Left-to-right sweep: 22.808 s
+2026-12-09 14:52:32,558 DEBUG Device 137: Left-to-right sweep: 22.820 s
+2026-12-09 14:52:32,560 DEBUG Device 206: Left-to-right sweep: 22.814 s
+2026-12-09 14:52:32,569 DEBUG Device 4: Left-to-right sweep: 22.851 s
+2026-12-09 14:52:32,572 DEBUG Device 9: Left-to-right sweep: 22.853 s
+2026-12-09 14:52:32,573 DEBUG Device 243: Left-to-right sweep: 22.823 s
+2026-12-09 14:52:32,574 DEBUG Device 99: Left-to-right sweep: 22.841 s
+2026-12-09 14:52:32,579 DEBUG Device 56: Left-to-right sweep: 22.853 s
+2026-12-09 14:52:32,579 DEBUG Device 158: Left-to-right sweep: 22.839 s
+2026-12-09 14:52:32,580 DEBUG Device 100: Left-to-right sweep: 22.847 s
+2026-12-09 14:52:32,581 DEBUG Device 65: Left-to-right sweep: 22.854 s
+2026-12-09 14:52:32,598 DEBUG Device 233: Left-to-right sweep: 22.849 s
+2026-12-09 14:52:32,600 DEBUG Device 211: Left-to-right sweep: 22.854 s
+2026-12-09 14:52:32,603 DEBUG Device 48: Left-to-right sweep: 22.878 s
+2026-12-09 14:52:32,604 DEBUG Device 23: Left-to-right sweep: 22.882 s
+2026-12-09 14:52:32,608 DEBUG Device 57: Left-to-right sweep: 22.882 s
+2026-12-09 14:52:32,610 DEBUG Device 41: Left-to-right sweep: 22.886 s
+2026-12-09 14:52:32,615 DEBUG Device 93: Left-to-right sweep: 22.883 s
+2026-12-09 14:52:32,617 DEBUG Device 146: Left-to-right sweep: 22.878 s
+2026-12-09 14:52:32,621 DEBUG Device 101: Left-to-right sweep: 22.888 s
+2026-12-09 14:52:32,624 DEBUG Device 236: Left-to-right sweep: 22.874 s
+2026-12-09 14:52:32,626 DEBUG Device 241: Left-to-right sweep: 22.876 s
+2026-12-09 14:52:32,637 DEBUG Device 5: Left-to-right sweep: 22.919 s
+2026-12-09 14:52:32,639 DEBUG Device 173: Left-to-right sweep: 22.896 s
+2026-12-09 14:52:32,643 DEBUG Device 239: Left-to-right sweep: 22.893 s
+2026-12-09 14:52:32,653 DEBUG Device 80: Left-to-right sweep: 22.924 s
+2026-12-09 14:52:32,657 DEBUG Device 219: Left-to-right sweep: 22.909 s
+2026-12-09 14:52:32,658 DEBUG Device 193: Left-to-right sweep: 22.913 s
+2026-12-09 14:52:32,671 DEBUG Device 230: Left-to-right sweep: 22.922 s
+2026-12-09 14:52:32,672 DEBUG Device 16: Left-to-right sweep: 22.951 s
+2026-12-09 14:52:32,673 DEBUG Device 74: Left-to-right sweep: 22.944 s
+2026-12-09 14:52:32,678 DEBUG Device 90: Left-to-right sweep: 22.946 s
+2026-12-09 14:52:32,683 DEBUG Device 102: Left-to-right sweep: 22.950 s
+2026-12-09 14:52:32,686 DEBUG Device 35: Left-to-right sweep: 22.962 s
+2026-12-09 14:52:32,687 DEBUG Device 54: Left-to-right sweep: 22.961 s
+2026-12-09 14:52:32,697 DEBUG Device 96: Left-to-right sweep: 22.964 s
+2026-12-09 14:52:32,707 DEBUG Device 157: Left-to-right sweep: 22.967 s
+2026-12-09 14:52:32,718 DEBUG Device 130: Left-to-right sweep: 22.981 s
+2026-12-09 14:52:32,718 DEBUG Device 58: Left-to-right sweep: 22.992 s
+2026-12-09 14:52:32,720 DEBUG Device 133: Left-to-right sweep: 22.983 s
+2026-12-09 14:52:32,721 DEBUG Device 186: Left-to-right sweep: 22.977 s
+2026-12-09 14:52:32,728 DEBUG Device 66: Left-to-right sweep: 23.001 s
+2026-12-09 14:52:32,732 DEBUG Device 176: Left-to-right sweep: 22.990 s
+2026-12-09 14:52:32,745 DEBUG Device 218: Left-to-right sweep: 22.997 s
+2026-12-09 14:52:32,757 DEBUG Device 98: Left-to-right sweep: 23.025 s
+2026-12-09 14:52:32,773 DEBUG Device 42: Left-to-right sweep: 23.049 s
+2026-12-09 14:52:32,777 DEBUG Device 245: Left-to-right sweep: 23.027 s
+2026-12-09 14:52:32,785 DEBUG Device 156: Left-to-right sweep: 23.045 s
+2026-12-09 14:52:32,787 DEBUG Device 59: Left-to-right sweep: 23.060 s
+2026-12-09 14:52:32,788 DEBUG Device 91: Left-to-right sweep: 23.056 s
+2026-12-09 14:52:32,790 DEBUG Device 63: Left-to-right sweep: 23.063 s
+2026-12-09 14:52:32,791 DEBUG Device 148: Left-to-right sweep: 23.052 s
+2026-12-09 14:52:32,798 DEBUG Device 215: Left-to-right sweep: 23.051 s
+2026-12-09 14:52:32,799 DEBUG Device 242: Left-to-right sweep: 23.048 s
+2026-12-09 14:52:32,804 DEBUG Device 39: Left-to-right sweep: 23.080 s
+2026-12-09 14:52:32,805 DEBUG Device 141: Left-to-right sweep: 23.066 s
+2026-12-09 14:52:32,816 DEBUG Device 175: Left-to-right sweep: 23.074 s
+2026-12-09 14:52:32,827 DEBUG Device 179: Left-to-right sweep: 23.084 s
+2026-12-09 14:52:32,829 DEBUG Device 107: Left-to-right sweep: 23.096 s
+2026-12-09 14:52:32,831 DEBUG Device 150: Left-to-right sweep: 23.092 s
+2026-12-09 14:52:32,832 DEBUG Device 126: Left-to-right sweep: 23.095 s
+2026-12-09 14:52:32,835 DEBUG Device 142: Left-to-right sweep: 23.097 s
+2026-12-09 14:52:32,840 DEBUG Device 210: Left-to-right sweep: 23.094 s
+2026-12-09 14:52:32,842 DEBUG Device 29: Left-to-right sweep: 23.119 s
+2026-12-09 14:52:32,848 DEBUG Device 204: Left-to-right sweep: 23.102 s
+2026-12-09 14:52:32,853 DEBUG Device 163: Left-to-right sweep: 23.112 s
+2026-12-09 14:52:32,858 DEBUG Device 253: Left-to-right sweep: 23.106 s
+2026-12-09 14:52:32,858 DEBUG Device 252: Left-to-right sweep: 23.107 s
+2026-12-09 14:52:32,866 DEBUG Device 69: Left-to-right sweep: 23.138 s
+2026-12-09 14:52:32,870 DEBUG Device 44: Left-to-right sweep: 23.146 s
+2026-12-09 14:52:32,871 DEBUG Device 247: Left-to-right sweep: 23.120 s
+2026-12-09 14:52:32,873 DEBUG Device 154: Left-to-right sweep: 23.133 s
+2026-12-09 14:52:32,876 DEBUG Device 30: Left-to-right sweep: 23.153 s
+2026-12-09 14:52:32,877 DEBUG Device 159: Left-to-right sweep: 23.136 s
+2026-12-09 14:52:32,877 DEBUG Device 200: Left-to-right sweep: 23.132 s
+2026-12-09 14:52:32,879 DEBUG Device 229: Left-to-right sweep: 23.130 s
+2026-12-09 14:52:32,887 DEBUG Device 209: Left-to-right sweep: 23.141 s
+2026-12-09 14:52:32,894 DEBUG Device 124: Left-to-right sweep: 23.157 s
+2026-12-09 14:52:32,907 DEBUG Device 64: Left-to-right sweep: 23.180 s
+2026-12-09 14:52:32,911 DEBUG Device 113: Left-to-right sweep: 23.176 s
+2026-12-09 14:52:32,912 DEBUG Device 164: Left-to-right sweep: 23.170 s
+2026-12-09 14:52:32,913 DEBUG Device 27: Left-to-right sweep: 23.191 s
+2026-12-09 14:52:32,921 DEBUG Device 232: Left-to-right sweep: 23.172 s
+2026-12-09 14:52:32,928 DEBUG Device 214: Left-to-right sweep: 23.181 s
+2026-12-09 14:52:32,938 DEBUG Device 45: Left-to-right sweep: 23.213 s
+2026-12-09 14:52:32,945 DEBUG Device 94: Left-to-right sweep: 23.213 s
+2026-12-09 14:52:32,948 DEBUG Device 187: Left-to-right sweep: 23.204 s
+2026-12-09 14:52:32,949 DEBUG Device 88: Left-to-right sweep: 23.217 s
+2026-12-09 14:52:32,951 DEBUG Device 168: Left-to-right sweep: 23.209 s
+2026-12-09 14:52:32,954 DEBUG Device 198: Left-to-right sweep: 23.208 s
+2026-12-09 14:52:32,957 DEBUG Device 36: Left-to-right sweep: 23.234 s
+2026-12-09 14:53:45,219 DEBUG Device 232: Right-to-left sweep: 72.298 s
+2026-12-09 14:53:45,220 DEBUG Device 59: Right-to-left sweep: 72.433 s
+2026-12-09 14:53:45,222 DEBUG Device 178: Right-to-left sweep: 72.560 s
+2026-12-09 14:53:45,223 DEBUG Device 60: Right-to-left sweep: 73.309 s
+2026-12-09 14:53:45,223 DEBUG Device 232: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,225 DEBUG Device 220: Right-to-left sweep: 72.769 s
+2026-12-09 14:53:45,226 DEBUG Device 3: Right-to-left sweep: 73.013 s
+2026-12-09 14:53:45,227 DEBUG Device 103: Right-to-left sweep: 73.216 s
+2026-12-09 14:53:45,229 DEBUG Device 76: Right-to-left sweep: 72.533 s
+2026-12-09 14:53:45,231 DEBUG Device 23: Right-to-left sweep: 72.524 s
+2026-12-09 14:53:45,232 DEBUG Device 170: Right-to-left sweep: 72.539 s
+2026-12-09 14:53:45,233 DEBUG Device 97: Right-to-left sweep: 72.744 s
+2026-12-09 14:53:45,235 DEBUG Device 70: Right-to-left sweep: 72.560 s
+2026-12-09 14:53:45,236 DEBUG Device 20: Right-to-left sweep: 72.547 s
+2026-12-09 14:53:45,237 DEBUG Device 249: Right-to-left sweep: 72.777 s
+2026-12-09 14:53:45,238 DEBUG Device 181: Right-to-left sweep: 73.009 s
+2026-12-09 14:53:45,576 DEBUG Device 181: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 181: Device pool: 0 B
+2026-12-09 14:53:45,241 DEBUG Device 12: Right-to-left sweep: 72.632 s
+2026-12-09 14:53:45,243 DEBUG Device 29: Right-to-left sweep: 72.401 s
+2026-12-09 14:53:45,244 DEBUG Device 176: Right-to-left sweep: 72.512 s
+2026-12-09 14:53:45,246 DEBUG Device 89: Right-to-left sweep: 73.188 s
+2026-12-09 14:53:45,247 DEBUG Device 161: Right-to-left sweep: 72.659 s
+2026-12-09 14:53:45,248 DEBUG Device 221: Right-to-left sweep: 72.706 s
+2026-12-09 14:53:45,249 DEBUG Device 104: Right-to-left sweep: 72.742 s
+2026-12-09 14:53:45,250 DEBUG Device 22: Right-to-left sweep: 72.796 s
+2026-12-09 14:53:45,252 DEBUG Device 17: Right-to-left sweep: 72.554 s
+2026-12-09 14:53:45,253 DEBUG Device 134: Right-to-left sweep: 72.563 s
+2026-12-09 14:53:45,255 DEBUG Device 207: Right-to-left sweep: 73.060 s
+2026-12-09 14:53:45,256 DEBUG Device 78: Right-to-left sweep: 73.322 s
+2026-12-09 14:53:45,258 DEBUG Device 32: Right-to-left sweep: 72.581 s
+2026-12-09 14:53:45,577 DEBUG Device 32: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,259 DEBUG Device 88: Right-to-left sweep: 72.310 s
+2026-12-09 14:53:45,262 DEBUG Device 145: Right-to-left sweep: 72.983 s
+2026-12-09 14:53:45,263 DEBUG Device 26: Right-to-left sweep: 72.648 s
+2026-12-09 14:53:45,265 DEBUG Device 41: Right-to-left sweep: 72.557 s
+2026-12-09 14:53:45,266 DEBUG Device 31: Right-to-left sweep: 72.875 s
+2026-12-09 14:53:45,268 DEBUG Device 107: Right-to-left sweep: 72.437 s
+2026-12-09 14:53:45,269 DEBUG Device 236: Right-to-left sweep: 72.561 s
+2026-12-09 14:53:45,270 DEBUG Device 49: Right-to-left sweep: 73.433 s
+2026-12-09 14:53:45,272 DEBUG Device 186: Right-to-left sweep: 72.548 s
+2026-12-09 14:53:45,273 DEBUG Device 102: Right-to-left sweep: 72.561 s
+2026-12-09 14:53:45,274 DEBUG Device 44: Right-to-left sweep: 72.402 s
+2026-12-09 14:53:45,275 DEBUG Device 192: Right-to-left sweep: 72.597 s
+2026-12-09 14:53:45,277 DEBUG Device 159: Right-to-left sweep: 72.398 s
+2026-12-09 14:53:45,278 DEBUG Device 48: Right-to-left sweep: 72.572 s
+2026-12-09 14:53:45,279 DEBUG Device 231: Right-to-left sweep: 72.578 s
+2026-12-09 14:53:45,578 DEBUG Device 231: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,280 DEBUG Device 79: Right-to-left sweep: 72.593 s
+2026-12-09 14:53:45,283 DEBUG Device 223: Right-to-left sweep: 72.635 s
+2026-12-09 14:53:45,284 DEBUG Device 199: Right-to-left sweep: 73.440 s
+2026-12-09 14:53:45,285 DEBUG Device 230: Right-to-left sweep: 72.574 s
+2026-12-09 14:53:45,287 DEBUG Device 45: Right-to-left sweep: 72.349 s
+2026-12-09 14:53:45,288 DEBUG Device 40: Right-to-left sweep: 72.819 s
+2026-12-09 14:53:45,290 DEBUG Device 217: Right-to-left sweep: 73.187 s
+2026-12-09 14:53:45,291 DEBUG Device 66: Right-to-left sweep: 72.562 s
+2026-12-09 14:53:45,292 DEBUG Device 215: Right-to-left sweep: 72.494 s
+2026-12-09 14:53:45,293 DEBUG Device 112: Right-to-left sweep: 72.998 s
+2026-12-09 14:53:45,295 DEBUG Device 50: Right-to-left sweep: 72.603 s
+2026-12-09 14:53:45,296 DEBUG Device 35: Right-to-left sweep: 72.584 s
+2026-12-09 14:53:45,297 DEBUG Device 202: Right-to-left sweep: 73.117 s
+2026-12-09 14:53:45,299 DEBUG Device 253: Right-to-left sweep: 72.441 s
+2026-12-09 14:53:45,301 DEBUG Device 67: Right-to-left sweep: 72.739 s
+2026-12-09 14:53:45,302 DEBUG Device 193: Right-to-left sweep: 72.591 s
+2026-12-09 14:53:45,303 DEBUG Device 83: Right-to-left sweep: 72.612 s
+2026-12-09 14:53:45,304 DEBUG Device 33: Right-to-left sweep: 72.756 s
+2026-12-09 14:53:45,306 DEBUG Device 85: Right-to-left sweep: 72.724 s
+2026-12-09 14:53:45,307 DEBUG Device 118: Right-to-left sweep: 72.616 s
+2026-12-09 14:53:45,580 DEBUG Device 118: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,308 DEBUG Device 175: Right-to-left sweep: 72.492 s
+2026-12-09 14:53:45,311 DEBUG Device 95: Right-to-left sweep: 73.463 s
+2026-12-09 14:53:45,312 DEBUG Device 30: Right-to-left sweep: 72.435 s
+2026-12-09 14:53:45,314 DEBUG Device 132: Right-to-left sweep: 73.371 s
+2026-12-09 14:53:45,580 DEBUG Device 132: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,315 DEBUG Device 164: Right-to-left sweep: 72.403 s
+2026-12-09 14:53:45,318 DEBUG Device 62: Right-to-left sweep: 73.110 s
+2026-12-09 14:53:45,319 DEBUG Device 42: Right-to-left sweep: 72.546 s
+2026-12-09 14:53:45,580 DEBUG Device 42: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 42: Device pool: 0 B
+2026-12-09 14:53:45,323 DEBUG Device 38: Right-to-left sweep: 72.624 s
+2026-12-09 14:53:45,325 DEBUG Device 5: Right-to-left sweep: 72.615 s
+2026-12-09 14:53:45,326 DEBUG Device 43: Right-to-left sweep: 73.169 s
+2026-12-09 14:53:45,581 DEBUG Device 43: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,581 DEBUG Device 43: Device pool: 0 B
+2026-12-09 14:53:45,330 DEBUG Device 117: Right-to-left sweep: 73.491 s
+2026-12-09 14:53:45,332 DEBUG Device 184: Right-to-left sweep: 73.471 s
+2026-12-09 14:53:45,333 DEBUG Device 82: Right-to-left sweep: 73.031 s
+2026-12-09 14:53:45,335 DEBUG Device 96: Right-to-left sweep: 72.619 s
+2026-12-09 14:53:45,336 DEBUG Device 7: Right-to-left sweep: 72.644 s
+2026-12-09 14:53:45,338 DEBUG Device 177: Right-to-left sweep: 72.640 s
+2026-12-09 14:53:45,339 DEBUG Device 121: Right-to-left sweep: 72.648 s
+2026-12-09 14:53:45,340 DEBUG Device 247: Right-to-left sweep: 72.468 s
+2026-12-09 14:53:45,342 DEBUG Device 143: Right-to-left sweep: 73.142 s
+2026-12-09 14:53:45,582 DEBUG Device 143: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,343 DEBUG Device 34: Right-to-left sweep: 72.938 s
+2026-12-09 14:53:45,346 DEBUG Device 148: Right-to-left sweep: 72.555 s
+2026-12-09 14:53:45,347 DEBUG Device 131: Right-to-left sweep: 72.660 s
+2026-12-09 14:53:45,349 DEBUG Device 179: Right-to-left sweep: 72.522 s
+2026-12-09 14:53:45,350 DEBUG Device 119: Right-to-left sweep: 72.671 s
+2026-12-09 14:53:45,351 DEBUG Device 8: Right-to-left sweep: 72.673 s
+2026-12-09 14:53:45,353 DEBUG Device 187: Right-to-left sweep: 72.404 s
+2026-12-09 14:53:45,354 DEBUG Device 210: Right-to-left sweep: 72.513 s
+2026-12-09 14:53:45,356 DEBUG Device 57: Right-to-left sweep: 72.649 s
+2026-12-09 14:53:45,357 DEBUG Device 18: Right-to-left sweep: 72.696 s
+2026-12-09 14:53:45,359 DEBUG Device 47: Right-to-left sweep: 72.685 s
+2026-12-09 14:53:45,360 DEBUG Device 113: Right-to-left sweep: 72.448 s
+2026-12-09 14:53:45,583 DEBUG Device 113: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,361 DEBUG Device 211: Right-to-left sweep: 72.657 s
+2026-12-09 14:53:45,364 DEBUG Device 190: Right-to-left sweep: 73.345 s
+2026-12-09 14:53:45,365 DEBUG Device 219: Right-to-left sweep: 72.655 s
+2026-12-09 14:53:45,367 DEBUG Device 242: Right-to-left sweep: 72.568 s
+2026-12-09 14:53:45,368 DEBUG Device 197: Right-to-left sweep: 73.125 s
+2026-12-09 14:53:45,370 DEBUG Device 65: Right-to-left sweep: 72.666 s
+2026-12-09 14:53:45,371 DEBUG Device 166: Right-to-left sweep: 72.946 s
+2026-12-09 14:53:45,372 DEBUG Device 55: Right-to-left sweep: 72.687 s
+2026-12-09 14:53:45,374 DEBUG Device 105: Right-to-left sweep: 73.293 s
+2026-12-09 14:53:45,375 DEBUG Device 52: Right-to-left sweep: 73.275 s
+2026-12-09 14:53:45,377 DEBUG Device 2: Right-to-left sweep: 72.703 s
+2026-12-09 14:53:45,378 DEBUG Device 37: Right-to-left sweep: 72.777 s
+2026-12-09 14:53:45,379 DEBUG Device 13: Right-to-left sweep: 73.108 s
+2026-12-09 14:53:45,380 DEBUG Device 91: Right-to-left sweep: 72.591 s
+2026-12-09 14:53:45,382 DEBUG Device 138: Right-to-left sweep: 72.722 s
+2026-12-09 14:53:45,584 DEBUG Device 138: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 138: Device pool: 0 B
+2026-12-09 14:53:45,384 DEBUG Device 133: Right-to-left sweep: 72.661 s
+2026-12-09 14:53:45,387 DEBUG Device 155: Right-to-left sweep: 72.697 s
+2026-12-09 14:53:45,388 DEBUG Device 226: Right-to-left sweep: 72.699 s
+2026-12-09 14:53:45,390 DEBUG Device 254: Right-to-left sweep: 73.019 s
+2026-12-09 14:53:45,392 DEBUG Device 244: Right-to-left sweep: 73.337 s
+2026-12-09 14:53:45,393 DEBUG Device 137: Right-to-left sweep: 72.692 s
+2026-12-09 14:53:45,394 DEBUG Device 144: Right-to-left sweep: 72.704 s
+2026-12-09 14:53:45,396 DEBUG Device 235: Right-to-left sweep: 72.735 s
+2026-12-09 14:53:45,397 DEBUG Device 68: Right-to-left sweep: 72.714 s
+2026-12-09 14:53:45,398 DEBUG Device 80: Right-to-left sweep: 72.688 s
+2026-12-09 14:53:45,400 DEBUG Device 4: Right-to-left sweep: 72.698 s
+2026-12-09 14:53:45,401 DEBUG Device 86: Right-to-left sweep: 72.740 s
+2026-12-09 14:53:45,403 DEBUG Device 222: Right-to-left sweep: 72.882 s
+2026-12-09 14:53:45,404 DEBUG Device 158: Right-to-left sweep: 72.701 s
+2026-12-09 14:53:45,406 DEBUG Device 122: Right-to-left sweep: 73.062 s
+2026-12-09 14:53:45,407 DEBUG Device 227: Right-to-left sweep: 73.141 s
+2026-12-09 14:53:45,408 DEBUG Device 188: Right-to-left sweep: 73.523 s
+2026-12-09 14:53:45,408 DEBUG Device 59: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,410 DEBUG Device 168: Right-to-left sweep: 72.459 s
+2026-12-09 14:53:45,411 DEBUG Device 195: Right-to-left sweep: 72.793 s
+2026-12-09 14:53:45,412 DEBUG Device 101: Right-to-left sweep: 72.704 s
+2026-12-09 14:53:45,414 DEBUG Device 106: Right-to-left sweep: 73.287 s
+2026-12-09 14:53:45,415 DEBUG Device 24: Right-to-left sweep: 73.418 s
+2026-12-09 14:53:45,415 DEBUG Device 178: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,417 DEBUG Device 156: Right-to-left sweep: 72.631 s
+2026-12-09 14:53:45,418 DEBUG Device 1: Right-to-left sweep: 72.729 s
+2026-12-09 14:53:45,420 DEBUG Device 6: Right-to-left sweep: 72.738 s
+2026-12-09 14:53:45,421 DEBUG Device 228: Right-to-left sweep: 72.760 s
+2026-12-09 14:53:45,422 DEBUG Device 53: Right-to-left sweep: 73.106 s
+2026-12-09 14:53:45,423 DEBUG Device 123: Right-to-left sweep: 72.748 s
+2026-12-09 14:53:45,425 DEBUG Device 171: Right-to-left sweep: 73.207 s
+2026-12-09 14:53:45,426 DEBUG Device 136: Right-to-left sweep: 73.387 s
+2026-12-09 14:53:45,427 DEBUG Device 243: Right-to-left sweep: 72.725 s
+2026-12-09 14:53:45,429 DEBUG Device 206: Right-to-left sweep: 72.727 s
+2026-12-09 14:53:45,430 DEBUG Device 201: Right-to-left sweep: 73.567 s
+2026-12-09 14:53:45,431 DEBUG Device 74: Right-to-left sweep: 72.720 s
+2026-12-09 14:53:45,588 DEBUG Device 74: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,588 DEBUG Device 74: Device pool: 0 B
+2026-12-09 14:53:45,434 DEBUG Device 16: Right-to-left sweep: 72.722 s
+2026-12-09 14:53:45,436 DEBUG Device 60: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,437 DEBUG Device 27: Right-to-left sweep: 72.524 s
+2026-12-09 14:53:45,438 DEBUG Device 162: Right-to-left sweep: 72.909 s
+2026-12-09 14:53:45,440 DEBUG Device 14: Right-to-left sweep: 72.742 s
+2026-12-09 14:53:45,441 DEBUG Device 81: Right-to-left sweep: 73.169 s
+2026-12-09 14:53:45,443 DEBUG Device 250: Right-to-left sweep: 72.747 s
+2026-12-09 14:53:45,444 DEBUG Device 191: Right-to-left sweep: 72.747 s
+2026-12-09 14:53:45,445 DEBUG Device 225: Right-to-left sweep: 72.751 s
+2026-12-09 14:53:45,447 DEBUG Device 46: Right-to-left sweep: 73.313 s
+2026-12-09 14:53:45,448 DEBUG Device 99: Right-to-left sweep: 72.746 s
+2026-12-09 14:53:45,450 DEBUG Device 69: Right-to-left sweep: 72.584 s
+2026-12-09 14:53:45,451 DEBUG Device 224: Right-to-left sweep: 73.103 s
+2026-12-09 14:53:45,452 DEBUG Device 90: Right-to-left sweep: 72.741 s
+2026-12-09 14:53:45,454 DEBUG Device 115: Right-to-left sweep: 73.077 s
+2026-12-09 14:53:45,455 DEBUG Device 124: Right-to-left sweep: 72.562 s
+2026-12-09 14:53:45,457 DEBUG Device 128: Right-to-left sweep: 72.763 s
+2026-12-09 14:53:45,458 DEBUG Device 185: Right-to-left sweep: 73.202 s
+2026-12-09 14:53:45,459 DEBUG Device 120: Right-to-left sweep: 73.382 s
+2026-12-09 14:53:45,461 DEBUG Device 204: Right-to-left sweep: 72.613 s
+2026-12-09 14:53:45,461 DEBUG Device 232: Device pool: 0 B
+2026-12-09 14:53:45,462 DEBUG Device 146: Right-to-left sweep: 72.754 s
+2026-12-09 14:53:45,464 DEBUG Device 237: Right-to-left sweep: 73.091 s
+2026-12-09 14:53:45,465 DEBUG Device 173: Right-to-left sweep: 72.755 s
+2026-12-09 14:53:45,466 DEBUG Device 200: Right-to-left sweep: 72.587 s
+2026-12-09 14:53:45,470 DEBUG Device 39: Right-to-left sweep: 72.666 s
+2026-12-09 14:53:45,471 DEBUG Device 252: Right-to-left sweep: 72.613 s
+2026-12-09 14:53:45,473 DEBUG Device 25: Right-to-left sweep: 72.927 s
+2026-12-09 14:53:45,474 DEBUG Device 92: Right-to-left sweep: 72.801 s
+2026-12-09 14:53:45,476 DEBUG Device 51: Right-to-left sweep: 73.290 s
+2026-12-09 14:53:45,477 DEBUG Device 157: Right-to-left sweep: 72.758 s
+2026-12-09 14:53:45,479 DEBUG Device 58: Right-to-left sweep: 72.757 s
+2026-12-09 14:53:45,480 DEBUG Device 255: Right-to-left sweep: 73.633 s
+2026-12-09 14:53:45,482 DEBUG Device 180: Right-to-left sweep: 72.790 s
+2026-12-09 14:53:45,483 DEBUG Device 11: Right-to-left sweep: 73.395 s
+2026-12-09 14:53:45,484 DEBUG Device 251: Right-to-left sweep: 72.792 s
+2026-12-09 14:53:45,486 DEBUG Device 98: Right-to-left sweep: 72.728 s
+2026-12-09 14:53:45,488 DEBUG Device 73: Right-to-left sweep: 73.420 s
+2026-12-09 14:53:45,489 DEBUG Device 174: Right-to-left sweep: 72.973 s
+2026-12-09 14:53:45,491 DEBUG Device 139: Right-to-left sweep: 72.906 s
+2026-12-09 14:53:45,492 DEBUG Device 75: Right-to-left sweep: 73.294 s
+2026-12-09 14:53:45,494 DEBUG Device 109: Right-to-left sweep: 73.429 s
+2026-12-09 14:53:45,495 DEBUG Device 15: Right-to-left sweep: 73.184 s
+2026-12-09 14:53:45,496 DEBUG Device 130: Right-to-left sweep: 72.776 s
+2026-12-09 14:53:45,498 DEBUG Device 214: Right-to-left sweep: 72.570 s
+2026-12-09 14:53:45,499 DEBUG Device 127: Right-to-left sweep: 73.044 s
+2026-12-09 14:53:45,501 DEBUG Device 94: Right-to-left sweep: 72.555 s
+2026-12-09 14:53:45,502 DEBUG Device 72: Right-to-left sweep: 73.333 s
+2026-12-09 14:53:45,504 DEBUG Device 114: Right-to-left sweep: 72.828 s
+2026-12-09 14:53:45,505 DEBUG Device 71: Right-to-left sweep: 72.816 s
+2026-12-09 14:53:45,506 DEBUG Device 64: Right-to-left sweep: 72.600 s
+2026-12-09 14:53:45,508 DEBUG Device 241: Right-to-left sweep: 72.799 s
+2026-12-09 14:53:45,510 DEBUG Device 216: Right-to-left sweep: 72.811 s
+2026-12-09 14:53:45,511 DEBUG Device 165: Right-to-left sweep: 72.832 s
+2026-12-09 14:53:45,512 DEBUG Device 28: Right-to-left sweep: 73.682 s
+2026-12-09 14:53:45,514 DEBUG Device 116: Right-to-left sweep: 72.827 s
+2026-12-09 14:53:45,515 DEBUG Device 77: Right-to-left sweep: 73.458 s
+2026-12-09 14:53:45,517 DEBUG Device 147: Right-to-left sweep: 72.827 s
+2026-12-09 14:53:45,517 DEBUG Device 220: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,518 DEBUG Device 140: Right-to-left sweep: 73.227 s
+2026-12-09 14:53:45,520 DEBUG Device 129: Right-to-left sweep: 73.282 s
+2026-12-09 14:53:45,521 DEBUG Device 229: Right-to-left sweep: 72.642 s
+2026-12-09 14:53:45,523 DEBUG Device 36: Right-to-left sweep: 72.566 s
+2026-12-09 14:53:45,524 DEBUG Device 142: Right-to-left sweep: 72.689 s
+2026-12-09 14:53:45,526 DEBUG Device 152: Right-to-left sweep: 72.846 s
+2026-12-09 14:53:45,527 DEBUG Device 153: Right-to-left sweep: 73.324 s
+2026-12-09 14:53:45,529 DEBUG Device 239: Right-to-left sweep: 72.818 s
+2026-12-09 14:53:45,530 DEBUG Device 100: Right-to-left sweep: 72.826 s
+2026-12-09 14:53:45,531 DEBUG Device 233: Right-to-left sweep: 72.827 s
+2026-12-09 14:53:45,533 DEBUG Device 212: Right-to-left sweep: 73.508 s
+2026-12-09 14:53:45,534 DEBUG Device 246: Right-to-left sweep: 73.267 s
+2026-12-09 14:53:45,536 DEBUG Device 56: Right-to-left sweep: 72.833 s
+2026-12-09 14:53:45,537 DEBUG Device 21: Right-to-left sweep: 72.912 s
+2026-12-09 14:53:45,539 DEBUG Device 203: Right-to-left sweep: 73.699 s
+2026-12-09 14:53:45,540 DEBUG Device 189: Right-to-left sweep: 73.307 s
+2026-12-09 14:53:45,542 DEBUG Device 126: Right-to-left sweep: 72.709 s
+2026-12-09 14:53:45,543 DEBUG Device 163: Right-to-left sweep: 72.690 s
+2026-12-09 14:53:45,544 DEBUG Device 141: Right-to-left sweep: 72.740 s
+2026-12-09 14:53:45,546 DEBUG Device 245: Right-to-left sweep: 72.768 s
+2026-12-09 14:53:45,547 DEBUG Device 54: Right-to-left sweep: 72.834 s
+2026-12-09 14:53:45,548 DEBUG Device 151: Right-to-left sweep: 73.294 s
+2026-12-09 14:53:45,550 DEBUG Device 149: Right-to-left sweep: 72.850 s
+2026-12-09 14:53:45,551 DEBUG Device 183: Right-to-left sweep: 72.854 s
+2026-12-09 14:53:45,553 DEBUG Device 87: Right-to-left sweep: 73.017 s
+2026-12-09 14:53:45,554 DEBUG Device 208: Right-to-left sweep: 72.892 s
+2026-12-09 14:53:45,555 DEBUG Device 205: Right-to-left sweep: 72.887 s
+2026-12-09 14:53:45,557 DEBUG Device 194: Right-to-left sweep: 72.869 s
+2026-12-09 14:53:45,558 DEBUG Device 84: Right-to-left sweep: 73.393 s
+2026-12-09 14:53:45,560 DEBUG Device 198: Right-to-left sweep: 72.606 s
+2026-12-09 14:53:45,561 DEBUG Device 110: Right-to-left sweep: 72.867 s
+2026-12-09 14:53:45,562 DEBUG Device 63: Right-to-left sweep: 72.771 s
+2026-12-09 14:53:45,564 DEBUG Device 93: Right-to-left sweep: 72.856 s
+2026-12-09 14:53:45,565 DEBUG Device 234: Right-to-left sweep: 73.117 s
+2026-12-09 14:53:45,567 DEBUG Device 150: Right-to-left sweep: 72.734 s
+2026-12-09 14:53:45,568 DEBUG Device 9: Right-to-left sweep: 72.866 s
+2026-12-09 14:53:45,569 DEBUG Device 135: Right-to-left sweep: 72.871 s
+2026-12-09 14:53:45,571 DEBUG Device 172: Right-to-left sweep: 73.742 s
+2026-12-09 14:53:45,571 DEBUG Device 3: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,573 DEBUG Device 209: Right-to-left sweep: 72.685 s
+2026-12-09 14:53:45,573 DEBUG Device 103: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,575 DEBUG Device 213: Right-to-left sweep: 72.881 s
+2026-12-09 14:53:45,575 DEBUG Device 76: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,575 DEBUG Device 23: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,575 DEBUG Device 170: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,575 DEBUG Device 97: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,575 DEBUG Device 70: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 20: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 249: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,239 DEBUG Device 238: Right-to-left sweep: 72.561 s
+2026-12-09 14:53:45,242 DEBUG Device 218: Right-to-left sweep: 72.497 s
+2026-12-09 14:53:45,576 DEBUG Device 12: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 29: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 176: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 89: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,576 DEBUG Device 161: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 221: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 104: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 22: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 17: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,600 DEBUG Device 17: Device pool: 0 B
+2026-12-09 14:53:45,577 DEBUG Device 207: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 78: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 32: Device pool: 0 B
+2026-12-09 14:53:45,261 DEBUG Device 125: Right-to-left sweep: 72.589 s
+2026-12-09 14:53:45,577 DEBUG Device 88: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,577 DEBUG Device 145: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 26: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 41: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 31: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 107: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 236: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 49: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 186: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 102: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,602 DEBUG Device 102: Device pool: 0 B
+2026-12-09 14:53:45,578 DEBUG Device 192: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 159: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,578 DEBUG Device 48: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,282 DEBUG Device 182: Right-to-left sweep: 72.581 s
+2026-12-09 14:53:45,578 DEBUG Device 231: Device pool: 0 B
+2026-12-09 14:53:45,579 DEBUG Device 79: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,602 DEBUG Device 79: Device pool: 0 B
+2026-12-09 14:53:45,579 DEBUG Device 223: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 230: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 45: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 40: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 217: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,603 DEBUG Device 217: Device pool: 0 B
+2026-12-09 14:53:45,579 DEBUG Device 66: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 112: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 50: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 35: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 202: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 253: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 67: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 193: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 83: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 33: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 85: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 118: Device pool: 0 B
+2026-12-09 14:53:45,310 DEBUG Device 61: Right-to-left sweep: 72.981 s
+2026-12-09 14:53:45,580 DEBUG Device 175: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 95: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 30: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,316 DEBUG Device 19: Right-to-left sweep: 72.966 s
+2026-12-09 14:53:45,580 DEBUG Device 132: Device pool: 0 B
+2026-12-09 14:53:45,580 DEBUG Device 164: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,580 DEBUG Device 62: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,321 DEBUG Device 108: Right-to-left sweep: 73.143 s
+2026-12-09 14:53:45,322 DEBUG Device 169: Right-to-left sweep: 72.664 s
+2026-12-09 14:53:45,581 DEBUG Device 38: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,581 DEBUG Device 5: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,328 DEBUG Device 196: Right-to-left sweep: 73.153 s
+2026-12-09 14:53:45,329 DEBUG Device 160: Right-to-left sweep: 73.217 s
+2026-12-09 14:53:45,581 DEBUG Device 117: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,581 DEBUG Device 184: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,581 DEBUG Device 82: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,581 DEBUG Device 96: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,581 DEBUG Device 7: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 177: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 121: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 247: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,345 DEBUG Device 248: Right-to-left sweep: 73.455 s
+2026-12-09 14:53:45,582 DEBUG Device 143: Device pool: 0 B
+2026-12-09 14:53:45,582 DEBUG Device 34: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,606 DEBUG Device 34: Device pool: 0 B
+2026-12-09 14:53:45,582 DEBUG Device 148: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 179: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 119: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 8: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 187: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 210: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 57: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 18: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 47: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,362 DEBUG Device 154: Right-to-left sweep: 72.488 s
+2026-12-09 14:53:45,583 DEBUG Device 113: Device pool: 0 B
+2026-12-09 14:53:45,583 DEBUG Device 211: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 190: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 219: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 242: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 197: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 65: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,583 DEBUG Device 166: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 55: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 105: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 52: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 2: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 37: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 13: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,584 DEBUG Device 91: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,383 DEBUG Device 240: Right-to-left sweep: 72.709 s
+2026-12-09 14:53:45,386 DEBUG Device 167: Right-to-left sweep: 72.848 s
+2026-12-09 14:53:45,585 DEBUG Device 133: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 155: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 226: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 254: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 244: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 137: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 144: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 235: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 68: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,585 DEBUG Device 80: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 4: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 86: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 222: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 158: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 122: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 227: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 188: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 59: Device pool: 0 B
+2026-12-09 14:53:45,586 DEBUG Device 168: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 195: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,586 DEBUG Device 101: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 106: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 24: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 178: Device pool: 0 B
+2026-12-09 14:53:45,587 DEBUG Device 156: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 1: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 6: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 228: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 53: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 123: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,587 DEBUG Device 171: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,588 DEBUG Device 136: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,588 DEBUG Device 243: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,588 DEBUG Device 206: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,588 DEBUG Device 201: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,433 DEBUG Device 10: Right-to-left sweep: 72.951 s
+2026-12-09 14:53:45,435 DEBUG Device 111: Right-to-left sweep: 72.995 s
+2026-12-09 14:53:45,588 DEBUG Device 16: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 60: Device pool: 0 B
+2026-12-09 14:53:45,589 DEBUG Device 27: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 162: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 14: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 81: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 250: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 191: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 225: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,589 DEBUG Device 46: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 99: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 69: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 224: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 90: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 115: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 124: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 128: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,590 DEBUG Device 185: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,591 DEBUG Device 120: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,591 DEBUG Device 204: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,591 DEBUG Device 146: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,591 DEBUG Device 237: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,591 DEBUG Device 173: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 200: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 39: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 252: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 25: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 92: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 51: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 157: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 58: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,592 DEBUG Device 255: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 180: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 11: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 251: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 98: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 73: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 174: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 139: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 75: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,593 DEBUG Device 109: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 15: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 130: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 214: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 127: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 94: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 72: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 114: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 71: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,594 DEBUG Device 64: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 241: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 216: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 165: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 28: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 116: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 77: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 147: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,595 DEBUG Device 220: Device pool: 0 B
+2026-12-09 14:53:45,595 DEBUG Device 140: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 129: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 229: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 36: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 142: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 152: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 153: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 239: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 100: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 233: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,596 DEBUG Device 212: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 246: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 56: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 21: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 203: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 189: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 126: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 163: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 141: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 245: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 54: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 151: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,597 DEBUG Device 149: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 183: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 87: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 208: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 205: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 194: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 84: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 198: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 110: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 63: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 93: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 234: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 150: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,598 DEBUG Device 9: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,599 DEBUG Device 135: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,599 DEBUG Device 172: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,599 DEBUG Device 3: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 209: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,599 DEBUG Device 103: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 213: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,599 DEBUG Device 76: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 23: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 170: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 97: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 70: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 20: Device pool: 0 B
+2026-12-09 14:53:45,599 DEBUG Device 249: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 238: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,600 DEBUG Device 218: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,600 DEBUG Device 12: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 29: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 176: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 89: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 161: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 221: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 104: Device pool: 0 B
+2026-12-09 14:53:45,600 DEBUG Device 22: Device pool: 0 B
+2026-12-09 14:53:45,577 DEBUG Device 134: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,600 DEBUG Device 207: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 78: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 125: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,601 DEBUG Device 88: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 145: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 26: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 41: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 31: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 107: Device pool: 0 B
+2026-12-09 14:53:45,601 DEBUG Device 236: Device pool: 0 B
+2026-12-09 14:53:45,602 DEBUG Device 49: Device pool: 0 B
+2026-12-09 14:53:45,602 DEBUG Device 186: Device pool: 0 B
+2026-12-09 14:53:45,578 DEBUG Device 44: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,602 DEBUG Device 192: Device pool: 0 B
+2026-12-09 14:53:45,602 DEBUG Device 159: Device pool: 0 B
+2026-12-09 14:53:45,602 DEBUG Device 48: Device pool: 0 B
+2026-12-09 14:53:45,602 DEBUG Device 182: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,579 DEBUG Device 199: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,602 DEBUG Device 223: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 230: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 45: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 40: Device pool: 0 B
+2026-12-09 14:53:45,579 DEBUG Device 215: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,603 DEBUG Device 66: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 112: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 50: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 35: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 202: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 253: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 67: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 193: Device pool: 0 B
+2026-12-09 14:53:45,603 DEBUG Device 83: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 33: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 85: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 61: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,604 DEBUG Device 175: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 95: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 30: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 19: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,604 DEBUG Device 164: Device pool: 0 B
+2026-12-09 14:53:45,604 DEBUG Device 62: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 108: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,605 DEBUG Device 169: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,605 DEBUG Device 38: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 5: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 196: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,605 DEBUG Device 160: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,605 DEBUG Device 117: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 184: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 82: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 96: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 7: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 177: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 121: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 247: Device pool: 0 B
+2026-12-09 14:53:45,605 DEBUG Device 248: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,582 DEBUG Device 131: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,606 DEBUG Device 148: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 179: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 119: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 8: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 187: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 210: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 57: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 18: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 47: Device pool: 0 B
+2026-12-09 14:53:45,606 DEBUG Device 154: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,607 DEBUG Device 211: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 190: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 219: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 242: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 197: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 65: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 166: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 55: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 105: Device pool: 0 B
+2026-12-09 14:53:45,607 DEBUG Device 52: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 2: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 37: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 13: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 91: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 240: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,608 DEBUG Device 167: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,608 DEBUG Device 133: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 155: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 226: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 254: Device pool: 0 B
+2026-12-09 14:53:45,608 DEBUG Device 244: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 137: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 144: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 235: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 68: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 80: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 4: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 86: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 222: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 158: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 122: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 227: Device pool: 0 B
+2026-12-09 14:53:45,609 DEBUG Device 188: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 168: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 195: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 101: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 106: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 24: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 156: Device pool: 0 B
+2026-12-09 14:53:45,610 DEBUG Device 1: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 6: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 228: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 53: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 123: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 171: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 136: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 243: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 206: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 201: Device pool: 0 B
+2026-12-09 14:53:45,611 DEBUG Device 10: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,611 DEBUG Device 111: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,611 DEBUG Device 16: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 27: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 162: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 14: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 81: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 250: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 191: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 225: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 46: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 99: Device pool: 0 B
+2026-12-09 14:53:45,612 DEBUG Device 69: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 224: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 90: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 115: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 124: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 128: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 185: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 120: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 204: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 146: Device pool: 0 B
+2026-12-09 14:53:45,613 DEBUG Device 237: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 173: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 200: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 39: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 252: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 25: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 92: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 51: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 157: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 58: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 255: Device pool: 0 B
+2026-12-09 14:53:45,614 DEBUG Device 180: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 11: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 251: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 98: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 73: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 174: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 139: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 75: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 109: Device pool: 0 B
+2026-12-09 14:53:45,615 DEBUG Device 15: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 130: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 214: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 127: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 94: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 72: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 114: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 71: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 64: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 241: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 216: Device pool: 0 B
+2026-12-09 14:53:45,616 DEBUG Device 165: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 28: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 116: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 77: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 147: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 140: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 129: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 229: Device pool: 0 B
+2026-12-09 14:53:45,617 DEBUG Device 36: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 142: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 152: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 153: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 239: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 100: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 233: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 212: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 246: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 56: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 21: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 203: Device pool: 0 B
+2026-12-09 14:53:45,618 DEBUG Device 189: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 126: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 163: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 141: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 245: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 54: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 151: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 149: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 183: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 87: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 208: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 205: Device pool: 0 B
+2026-12-09 14:53:45,619 DEBUG Device 194: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 84: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 198: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 110: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 63: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 93: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 234: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 150: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 9: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 135: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 172: Device pool: 0 B
+2026-12-09 14:53:45,620 DEBUG Device 209: Device pool: 0 B
+2026-12-09 14:53:45,621 DEBUG Device 213: Device pool: 0 B
+2026-12-09 14:53:45,622 DEBUG Device 238: Device pool: 0 B
+2026-12-09 14:53:45,622 DEBUG Device 218: Device pool: 0 B
+2026-12-09 14:53:45,623 DEBUG Device 134: Device pool: 0 B
+2026-12-09 14:53:45,624 DEBUG Device 125: Device pool: 0 B
+2026-12-09 14:53:45,625 DEBUG Device 44: Device pool: 0 B
+2026-12-09 14:53:45,626 DEBUG Device 182: Device pool: 0 B
+2026-12-09 14:53:45,626 DEBUG Device 199: Device pool: 0 B
+2026-12-09 14:53:45,626 DEBUG Device 215: Device pool: 0 B
+2026-12-09 14:53:45,628 DEBUG Device 61: Device pool: 0 B
+2026-12-09 14:53:45,629 DEBUG Device 19: Device pool: 0 B
+2026-12-09 14:53:45,629 DEBUG Device 108: Device pool: 0 B
+2026-12-09 14:53:45,629 DEBUG Device 169: Device pool: 0 B
+2026-12-09 14:53:45,629 DEBUG Device 196: Device pool: 0 B
+2026-12-09 14:53:45,630 DEBUG Device 160: Device pool: 0 B
+2026-12-09 14:53:45,631 DEBUG Device 248: Device pool: 0 B
+2026-12-09 14:53:45,631 DEBUG Device 131: Device pool: 0 B
+2026-12-09 14:53:45,632 DEBUG Device 154: Device pool: 0 B
+2026-12-09 14:53:45,635 DEBUG Device 240: Device pool: 0 B
+2026-12-09 14:53:45,635 DEBUG Device 167: Device pool: 0 B
+2026-12-09 14:53:45,641 DEBUG Device 10: Device pool: 0 B
+2026-12-09 14:53:45,641 DEBUG Device 111: Device pool: 0 B
+2026-12-09 14:53:45,651 DEBUG Device 0: Right-to-left sweep: 72.951 s
+2026-12-09 14:53:45,667 DEBUG Device 0: SRC stalls: sites 0.000 s, environments 0.000 s
+2026-12-09 14:53:45,667 DEBUG Device 0: Device pool: 0 B
+2026-12-09 14:53:45,702 DEBUG SRC complete
+RESULT backend=AOCL_mt devices=256 blas_threads=  1 n=10 D3=1000 chi=500: 96.01 s | maxrss=279.03 GB

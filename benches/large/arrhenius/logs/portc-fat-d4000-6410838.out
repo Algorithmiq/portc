@@ -1,0 +1,165 @@
+job=6410838 node=n18 cpus=256 commit=74183a3
+Model name:                              AMD EPYC 9745 128-Core Processor
+Core(s) per socket:                      128
+Socket(s):                               2
+NUMA node(s):                            2
+NUMA node0 CPU(s):                       0-127
+NUMA node1 CPU(s):                       128-255
+               total        used        free      shared  buff/cache   available
+Mem:           3.0Ti        17Gi       2.9Ti        22Mi       388Mi       2.9Ti
+Swap:          2.0Gi          0B       2.0Gi
+>>> Generating D_M=1000 stack at /nobackup/proj/disk/ehpc-dev-2026d12-513/personal/rpanades/data/nvmu_n50_d1000_c128
+Layer N written: bond 4
+Layer V written: bond 4
+Layer M written: bond 1000
+Layer U written: bond 4
+>>> Running D_M=1000, chi_out=500 (devices=16 x 16 AOCL_mt threads)
+srun: Step created for StepId=6410838.1
+Starting SRC: n_sites=50, depth=4, output=mpo, device=cpu
+SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], prefetch=1, device peak=8163650304 B, host peak=3904164864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(32, 0, 480), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (32, 32, 32), (0, 32, 32)]
+Device 8: Left-to-right sweep: 123.156 s
+Device 15: Left-to-right sweep: 123.156 s
+Device 6: Left-to-right sweep: 123.241 s
+Device 7: Left-to-right sweep: 123.253 s
+Device 11: Left-to-right sweep: 123.261 s
+Device 3: Left-to-right sweep: 123.374 s
+Device 5: Left-to-right sweep: 123.382 s
+Device 14: Left-to-right sweep: 123.393 s
+Device 10: Left-to-right sweep: 123.471 s
+Device 4: Left-to-right sweep: 123.505 s
+Device 1: Left-to-right sweep: 123.548 s
+Device 12: Left-to-right sweep: 123.547 s
+Device 13: Left-to-right sweep: 123.551 s
+Device 9: Left-to-right sweep: 123.558 s
+Device 0: Left-to-right sweep: 123.591 s
+Device 2: Left-to-right sweep: 123.599 s
+Device 9: Right-to-left sweep: 238.867 s
+Device 15: Right-to-left sweep: 239.268 s
+Device 2: Right-to-left sweep: 238.830 s
+Device 1: Right-to-left sweep: 238.883 s
+Device 5: Right-to-left sweep: 239.048 s
+Device 9: SRC stalls: sites 0.063 s, environments 0.000 s
+Device 3: Right-to-left sweep: 239.059 s
+Device 8: Right-to-left sweep: 239.275 s
+Device 4: Right-to-left sweep: 238.930 s
+Device 7: Right-to-left sweep: 239.180 s
+Device 10: Right-to-left sweep: 238.966 s
+Device 11: Right-to-left sweep: 239.178 s
+Device 13: Right-to-left sweep: 238.890 s
+Device 6: Right-to-left sweep: 239.202 s
+Device 12: Right-to-left sweep: 238.896 s
+Device 15: SRC stalls: sites 0.047 s, environments 0.000 s
+Device 14: Right-to-left sweep: 239.051 s
+Device 2: SRC stalls: sites 0.036 s, environments 0.000 s
+Device 1: SRC stalls: sites 0.024 s, environments 0.000 s
+Device 5: SRC stalls: sites 0.026 s, environments 0.000 s
+Device 9: Device pool: 0 B
+Device 3: SRC stalls: sites 0.032 s, environments 0.000 s
+Device 8: SRC stalls: sites 0.028 s, environments 0.000 s
+Device 4: SRC stalls: sites 0.028 s, environments 0.000 s
+Device 7: SRC stalls: sites 0.052 s, environments 0.000 s
+Device 10: SRC stalls: sites 0.055 s, environments 0.000 s
+Device 11: SRC stalls: sites 0.023 s, environments 0.000 s
+Device 13: SRC stalls: sites 0.047 s, environments 0.000 s
+Device 6: SRC stalls: sites 0.029 s, environments 0.000 s
+Device 12: SRC stalls: sites 0.038 s, environments 0.000 s
+Device 15: Device pool: 0 B
+Device 14: SRC stalls: sites 0.028 s, environments 0.000 s
+Device 2: Device pool: 0 B
+Device 1: Device pool: 0 B
+Device 5: Device pool: 0 B
+Device 3: Device pool: 0 B
+Device 8: Device pool: 0 B
+Device 4: Device pool: 0 B
+Device 7: Device pool: 0 B
+Device 10: Device pool: 0 B
+Device 11: Device pool: 0 B
+Device 13: Device pool: 0 B
+Device 6: Device pool: 0 B
+Device 12: Device pool: 0 B
+Device 14: Device pool: 0 B
+Device 0: Right-to-left sweep: 238.989 s
+Device 0: SRC stalls: sites 0.043 s, environments 0.000 s
+Device 0: Device pool: 0 B
+SRC complete
+Run complete: 362.7 s, pools [] B, host peak 73314738176 B, planned device peak 8163650304 B, planned host peak 3904164864 B, disk 0 B, tiers {'device': 50, 'host': 0, 'disk': 0}, sketch batches [32]
+GPUs 16: 362.7 s, speed-up 1.00, efficiency 100 %, distance 0.000e+00, QR distance 0.000e+00
+>>> Generating D_M=4000 stack at /nobackup/proj/disk/ehpc-dev-2026d12-513/personal/rpanades/data/nvmu_n50_d4000_c128 (~197 GB)
+Layer N written: bond 4
+Layer V written: bond 4
+Layer M written: bond 4000
+Layer U written: bond 4
+>>> Running D_M=4000, chi_out=2000 (devices=16 x 16 AOCL_mt threads)
+Starting SRC: n_sites=50, depth=4, output=mpo, device=cpu
+SRC plan: devices=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], prefetch=1, device peak=125473854208 B, host peak=62464548864 B, disk=0 B, scratch=None, tiers=['device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device', 'device'], batches (env, sketch, project)=[(96, 0, 1984), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (96, 96, 96), (0, 96, 96)]
+Device 6: Left-to-right sweep: 2753.255 s
+Device 8: Left-to-right sweep: 2753.970 s
+Device 5: Left-to-right sweep: 2754.129 s
+Device 13: Left-to-right sweep: 2754.677 s
+Device 11: Left-to-right sweep: 2754.797 s
+Device 9: Left-to-right sweep: 2755.416 s
+Device 15: Left-to-right sweep: 2755.436 s
+Device 4: Left-to-right sweep: 2756.244 s
+Device 1: Left-to-right sweep: 2756.530 s
+Device 7: Left-to-right sweep: 2756.607 s
+Device 14: Left-to-right sweep: 2757.107 s
+Device 0: Left-to-right sweep: 2757.605 s
+Device 10: Left-to-right sweep: 2757.578 s
+Device 3: Left-to-right sweep: 2757.613 s
+Device 12: Left-to-right sweep: 2757.620 s
+Device 2: Left-to-right sweep: 2757.619 s
+Device 9: Right-to-left sweep: 7395.581 s
+Device 15: Right-to-left sweep: 7395.538 s
+Device 4: Right-to-left sweep: 7394.714 s
+Device 13: Right-to-left sweep: 7396.334 s
+Device 9: SRC stalls: sites 31.103 s, environments 0.000 s
+Device 1: Right-to-left sweep: 7394.580 s
+Device 7: Right-to-left sweep: 7394.516 s
+Device 3: Right-to-left sweep: 7393.518 s
+Device 6: Right-to-left sweep: 7397.901 s
+Device 0: CholeskyQR at 47 sites, 2 of them too ill-conditioned for it; 0 sites skipped
+Device 11: Right-to-left sweep: 7396.375 s
+Device 14: Right-to-left sweep: 7393.957 s
+Device 15: SRC stalls: sites 31.104 s, environments 0.000 s
+Device 5: Right-to-left sweep: 7397.066 s
+Device 10: Right-to-left sweep: 7393.428 s
+Device 2: Right-to-left sweep: 7393.590 s
+Device 12: Right-to-left sweep: 7393.470 s
+Device 8: Right-to-left sweep: 7397.259 s
+Device 4: SRC stalls: sites 30.935 s, environments 0.000 s
+Device 13: SRC stalls: sites 30.986 s, environments 0.000 s
+Device 9: Device pool: 0 B
+Device 1: SRC stalls: sites 30.933 s, environments 0.000 s
+Device 7: SRC stalls: sites 30.974 s, environments 0.000 s
+Device 3: SRC stalls: sites 31.087 s, environments 0.000 s
+Device 6: SRC stalls: sites 30.965 s, environments 0.000 s
+Device 11: SRC stalls: sites 30.986 s, environments 0.000 s
+Device 14: SRC stalls: sites 30.986 s, environments 0.000 s
+Device 15: Device pool: 0 B
+Device 5: SRC stalls: sites 31.052 s, environments 0.000 s
+Device 10: SRC stalls: sites 31.018 s, environments 0.000 s
+Device 2: SRC stalls: sites 30.987 s, environments 0.000 s
+Device 12: SRC stalls: sites 31.033 s, environments 0.000 s
+Device 8: SRC stalls: sites 30.966 s, environments 0.000 s
+Device 4: Device pool: 0 B
+Device 13: Device pool: 0 B
+Device 1: Device pool: 0 B
+Device 7: Device pool: 0 B
+Device 3: Device pool: 0 B
+Device 6: Device pool: 0 B
+Device 11: Device pool: 0 B
+Device 14: Device pool: 0 B
+Device 5: Device pool: 0 B
+Device 10: Device pool: 0 B
+Device 2: Device pool: 0 B
+Device 12: Device pool: 0 B
+Device 8: Device pool: 0 B
+Device 0: Right-to-left sweep: 7396.799 s
+Device 0: SRC stalls: sites 30.935 s, environments 0.000 s
+Device 0: Device pool: 0 B
+SRC complete
+Run complete: 10154.5 s, pools [] B, host peak 1060496457728 B, planned device peak 125473854208 B, planned host peak 62464548864 B, disk 0 B, tiers {'device': 50, 'host': 0, 'disk': 0}, sketch batches [96]
+GPUs 16: 10154.5 s, speed-up 1.00, efficiency 100 %, distance 0.000e+00, QR distance 0.000e+00
+>>> Done. Results JSONL:
+{"gpus": 16, "seconds": 362.65979260299355, "efficiency": 1.0, "distance": 0.0, "qr_distance": 0.0, "chi_out": 500}
+{"gpus": 16, "seconds": 10154.540975625161, "efficiency": 1.0, "distance": 0.0, "qr_distance": 0.0, "chi_out": 2000}
