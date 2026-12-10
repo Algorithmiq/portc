@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -434,31 +434,31 @@ wheels = [
 
 [package.optional-dependencies]
 cublas = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 cudart = [
-    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 cufft = [
-    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 curand = [
-    { name = "nvidia-curand", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-curand", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 cusolver = [
-    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cublas", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-cusolver", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 cusparse = [
-    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
-    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 nvrtc = [
-    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' or (platform_machine == 'AMD64' or platform_machine == 'ARM64') and sys_platform == 'win32'" },
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (platform_machine == 'AMD64' and sys_platform == 'win32') or (platform_machine == 'ARM64' and sys_platform == 'win32')" },
 ]
 
 [[package]]
@@ -505,6 +505,16 @@ wheels = [
 [package.optional-dependencies]
 ctk = [
     { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "curand", "cusolver", "cusparse", "nvrtc"] },
+]
+
+[[package]]
+name = "cutensor-cu13"
+version = "2.9.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d7/9d/9075828ed60b167934922f2bf9d1b5b627e9a0077b0649cd3dcda314fb06/cutensor_cu13-2.9.0-py3-none-manylinux2014_aarch64.whl", hash = "sha256:0812d8211c139f0eb63dc2d82c487f64392e2cde574d34695fbb07057fd0fbc4", size = 219148190, upload-time = "2026-12-07T22:24:46.239Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/c3/41464e9e8e6842590b8a3cd4ec26963f5f57208ff91ed7e5e6aa0cad037d/cutensor_cu13-2.9.0-py3-none-manylinux2014_x86_64.whl", hash = "sha256:022c78da4d8107b4a9a60c17b5ab88a8ab41eacd01b10893d10eda36b11e26ec", size = 221279872, upload-time = "2026-12-07T22:25:23.995Z" },
+    { url = "https://files.pythonhosted.org/packages/47/72/6a235e45b82001f3fb6c4aca198fdff7d7fac061d7219cc0c65bf7dd52df/cutensor_cu13-2.9.0-py3-none-win_amd64.whl", hash = "sha256:4a1dbb21297b79e090884ffbba13db9d5683cc0fb2a4f7cbc25fd080028983c7", size = 197525644, upload-time = "2026-12-07T22:26:29.89Z" },
 ]
 
 [[package]]
@@ -1730,15 +1740,18 @@ source = { editable = "." }
 dependencies = [
     { name = "array-api-compat" },
     { name = "numpy" },
-    { name = "opt-einsum" },
 ]
 
 [package.optional-dependencies]
 gpu-nvidia = [
     { name = "cupy-cuda13x", extra = ["ctk"] },
+    { name = "cutensor-cu13" },
 ]
 gpu-rocm = [
     { name = "cupy" },
+]
+tblis = [
+    { name = "pytblis", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin') or sys_platform == 'linux'" },
 ]
 
 [package.dev-dependencies]
@@ -1751,6 +1764,7 @@ bench = [
 dev = [
     { name = "cmaes" },
     { name = "cyclopts" },
+    { name = "opt-einsum" },
     { name = "prek" },
     { name = "pytest" },
     { name = "pytest-benchmark" },
@@ -1767,6 +1781,7 @@ docs = [
     { name = "ipykernel" },
     { name = "matplotlib" },
     { name = "nbconvert" },
+    { name = "opt-einsum" },
     { name = "pydot" },
     { name = "pylatexenc" },
     { name = "pytest" },
@@ -1785,6 +1800,7 @@ interactive = [
 ]
 test = [
     { name = "cmaes" },
+    { name = "opt-einsum" },
     { name = "pytest" },
     { name = "pytest-benchmark" },
     { name = "pytest-cov" },
@@ -1796,10 +1812,11 @@ requires-dist = [
     { name = "array-api-compat", specifier = ">=1.12" },
     { name = "cupy", marker = "extra == 'gpu-rocm'", specifier = ">=14.1.1" },
     { name = "cupy-cuda13x", extras = ["ctk"], marker = "extra == 'gpu-nvidia'", specifier = ">=14" },
+    { name = "cutensor-cu13", marker = "extra == 'gpu-nvidia'", specifier = ">=2,<3" },
     { name = "numpy", specifier = ">=2.0,<3" },
-    { name = "opt-einsum", specifier = ">=3.4.0" },
+    { name = "pytblis", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'tblis') or (sys_platform == 'linux' and extra == 'tblis')", specifier = ">=0.0.16" },
 ]
-provides-extras = ["gpu-nvidia", "gpu-rocm"]
+provides-extras = ["gpu-nvidia", "gpu-rocm", "tblis"]
 
 [package.metadata.requires-dev]
 bench = [
@@ -1811,6 +1828,7 @@ bench = [
 dev = [
     { name = "cmaes", specifier = ">=0.12.0" },
     { name = "cyclopts", specifier = ">=3.20" },
+    { name = "opt-einsum", specifier = ">=3.4.0" },
     { name = "prek", specifier = ">=0.2.6" },
     { name = "pytest", specifier = ">=9.1.0,<10.0" },
     { name = "pytest-benchmark", specifier = ">=5.2.3" },
@@ -1827,6 +1845,7 @@ docs = [
     { name = "ipykernel", specifier = ">=7.2.0" },
     { name = "matplotlib", specifier = ">=3.11.0" },
     { name = "nbconvert", specifier = ">=7" },
+    { name = "opt-einsum", specifier = ">=3.4.0" },
     { name = "pydot", specifier = ">=1.4" },
     { name = "pylatexenc", specifier = ">=2.10" },
     { name = "pytest", specifier = ">=9.1.0,<10.0" },
@@ -1845,6 +1864,7 @@ interactive = [
 ]
 test = [
     { name = "cmaes", specifier = ">=0.12.0" },
+    { name = "opt-einsum", specifier = ">=3.4.0" },
     { name = "pytest", specifier = ">=9.1.0,<10.0" },
     { name = "pytest-benchmark", specifier = ">=5.2.3" },
     { name = "pytest-cov", specifier = ">=4.0" },
@@ -2097,6 +2117,23 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f3/91/9c6ee907786a473bf81c5f53cf703ba0957b23ab84c264080fb5a450416f/pyparsing-3.3.2.tar.gz", hash = "sha256:c777f4d763f140633dcb6d8a3eda953bf7a214dc4eff598413c070bcdc117cbc", size = 6851574, upload-time = "2026-01-21T03:57:59.36Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/10/bd/c038d7cc38edc1aa5bf91ab8068b63d4308c66c4c8bb3cbba7dfbc049f9c/pyparsing-3.3.2-py3-none-any.whl", hash = "sha256:850ba148bd908d7e2411587e247a1e4f0327839c40e2e5e6d05a007ecc69911d", size = 122781, upload-time = "2026-01-21T03:57:55.912Z" },
+]
+
+[[package]]
+name = "pytblis"
+version = "0.0.16"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c7/09/036d061bad5b405a457a6f65ca6b625d02c7e0eccbb9d0f07ff9c2c866e5/pytblis-0.0.16.tar.gz", hash = "sha256:0b1e09f13f407057b29ef18efc61508fff23dfa61a6b6167e7df3209d235cc8f", size = 486788, upload-time = "2026-08-16T04:10:41.06Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/54/43/7e1b16b268817b0e393374e98712bd6b0d05c1ca7d3daa9a1e5e8d98c618/pytblis-0.0.16-cp311-cp311-macosx_12_0_arm64.whl", hash = "sha256:dac7d293dc60f8b19d4c6f373bcfc037c3ea3116280ffff0845058e8362193b1", size = 2151023, upload-time = "2026-08-16T04:10:26.88Z" },
+    { url = "https://files.pythonhosted.org/packages/15/43/656581dfbf70487df1863c591785f71b591d5bd243ad3e349da0b1643fa3/pytblis-0.0.16-cp311-cp311-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:69c6147489e6b85336b323aac36339db654e5c87c457b50d4e69af6446399fc1", size = 2741895, upload-time = "2026-08-16T04:10:28.277Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/bd/ef2790b77f6f3c1fea7e18c783398f46e8b363213fac2fc4faa33cfe8f72/pytblis-0.0.16-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:43aa9e6d900c2f9c8b6f39cfbf2c47bcacea942da3beb2911a99ced5ba12045b", size = 6053113, upload-time = "2026-08-16T04:10:29.764Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/9b/d3b42084de4d15d43f88af32603ffe5437f7af5f32ebed387a51de3b0ce6/pytblis-0.0.16-cp312-abi3-macosx_12_0_arm64.whl", hash = "sha256:249fd0f178f8d3714fbbc2751007727597e81be7b76398ba0a3091208821587d", size = 2149504, upload-time = "2026-08-16T04:10:31.325Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/c9/3b61f4f9d3a6bab54cdd60f4e518c503a66fcc1744b5bef857cc07020fd8/pytblis-0.0.16-cp312-abi3-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ab8167e8aec31da6b357f7498bb8807e3629fda63386aa0e82986906882ba954", size = 2737997, upload-time = "2026-08-16T04:10:32.631Z" },
+    { url = "https://files.pythonhosted.org/packages/81/be/94589ac86195b6c03a629097491908f06a82b6b27b225127e4998c5e6804/pytblis-0.0.16-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b913214c908ca72a5060aed163d14b327e92ce45575d123cdd6233882073c74b", size = 6048335, upload-time = "2026-08-16T04:10:34.463Z" },
 ]
 
 [[package]]

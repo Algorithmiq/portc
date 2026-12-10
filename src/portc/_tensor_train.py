@@ -19,7 +19,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Literal, Protocol, TypeAlias
 
 import numpy as np
-from opt_einsum import contract
 
 from ._validation import validate_open_boundary
 from .utils import to_numpy
@@ -172,12 +171,12 @@ def exact_compress(
     arrays = [to_numpy(arr) for arr in arrays]
     if kind == "mps":
         # (b, p0) x (b, p1) -> (p0, p1)
-        theta = contract("ab,ac->bc", arrays[0], arrays[1])
+        theta = np.tensordot(arrays[0], arrays[1], axes=(0, 0))
         left, right = _truncated_svd(theta, chi_out)
         return [left.T, right]
 
     # (b, u0, d0) x (b, u1, d1) -> (u0, d0, u1, d1)
-    theta = contract("aij,akl->ijkl", arrays[0], arrays[1])
+    theta = np.tensordot(arrays[0], arrays[1], axes=(0, 0))
     up_l, down_l, up_r, down_r = theta.shape
     left, right = _truncated_svd(theta.reshape(up_l * down_l, up_r * down_r), chi_out)
     rank = left.shape[1]
@@ -424,6 +423,6 @@ def _fuse(upper: np.ndarray, lower: np.ndarray) -> np.ndarray:
     """Contract ``(l1, r1, u, x) . (l2, r2, x, d)`` into ``(l1 l2, r1 r2, u, d)``."""
     l1, r1, up, _ = upper.shape
     l2, r2, _, down = lower.shape
-    return contract("abux,cdxv->acbduv", upper, lower).reshape(
-        l1 * l2, r1 * r2, up, down
-    )
+    # (l1, r1, u, l2, r2, d) -> (l1, l2, r1, r2, u, d)
+    fused = np.tensordot(upper, lower, axes=(3, 2)).transpose(0, 3, 1, 4, 2, 5)
+    return fused.reshape(l1 * l2, r1 * r2, up, down)

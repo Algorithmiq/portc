@@ -29,6 +29,9 @@ in [arXiv:2611.37370](https://arxiv.org/abs/2611.37370).
   problems larger than either still run.
 - **No framework lock-in.** Plain lists of per-site arrays in the `quimb`
   layout, NumPy on CPU and CuPy on NVIDIA (CUDA) or AMD (ROCm) GPUs.
+- **No transposed copies.** The contractions run on TBLIS on the CPU and on
+  cuTENSOR on NVIDIA GPUs, which read their operands in place, and fall back to
+  plain matrix products when neither is installed.
 
 ### Quick start
 
@@ -77,6 +80,9 @@ and the [benchmarks](https://algorithmiq.github.io/portc/benchmarks).
 # CPU only (default)
 uv pip install portc
 
+# With TBLIS, which contracts without transposed copies on the CPU
+uv pip install "portc[tblis]"
+
 # With NVIDIA GPU support (CUDA 13.x, driver >= 580)
 uv pip install "portc[gpu-nvidia]"
 
@@ -97,7 +103,7 @@ With [flakes enabled](https://nixos.wiki/wiki/Flakes#Enable_flakes_temporarily),
 nix develop
 ```
 
-Entering the shell runs `uv sync --all-groups` and activates the uv project
+Entering the shell runs `uv sync --all-groups --extra tblis` and activates the uv project
 environment (`$UV_PROJECT_ENVIRONMENT` if set, otherwise `.venv`), so you land
 in a ready-to-use environment. GPU extras are not installed by the flake: add them
 explicitly with `uv sync --all-groups --extra gpu-nvidia` (or `--all-groups --extra gpu-rocm`) on a machine with the matching drivers.

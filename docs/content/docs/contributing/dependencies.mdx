@@ -7,13 +7,16 @@ Dependencies are managed with [uv](https://docs.astral.sh/uv/) and declared in
 `pyproject.toml`:
 
 - **Runtime dependencies** (`[project] dependencies`) are what users install:
-  NumPy, `opt_einsum` and `array-api-compat`. Keep this list short; every entry is
-  imposed on every downstream project.
+  NumPy and `array-api-compat`. Keep this list short; every entry is imposed on
+  every downstream project.
 - **Extras** (`[project.optional-dependencies]`) enable optional features in
-  production: `gpu-nvidia` and `gpu-rocm` add CuPy.
+  production: `tblis` adds the TBLIS library, `gpu-nvidia` adds CuPy and
+  cuTENSOR, and `gpu-rocm` adds CuPy. A missing extra must never break the
+  package: the code falls back to what the runtime dependencies provide.
 - **Dependency groups** (`[dependency-groups]`) are for development only and are
   never installed by users:
-  - `test`: `pytest`, its plugins, and `quimb` to build reference networks;
+  - `test`: `pytest`, its plugins, `quimb` to build reference networks, and
+    `opt_einsum`, against which the contraction planner is tested;
   - `bench`: what the scripts under `benches/` import (`cyclopts`, `quimb`,
     `scipy`);
   - `dev`: the linters, type checker and hooks, plus `test` and `bench`;

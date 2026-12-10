@@ -102,7 +102,9 @@ def _run(
     chi_out: int,
     resources: Resources,
     seed: int,
+    *,
     device: str = "gpu",
+    backend: str = "auto",
 ) -> tuple[list[np.ndarray], float]:
     layers = _load(directory)
     plans = []
@@ -121,6 +123,7 @@ def _run(
             seed=seed,
             device=device,
             resources=resources,
+            backend=backend,
         )
         seconds = perf_counter() - start
     finally:
@@ -160,6 +163,7 @@ def run(
     scratch_dir: Path | None = None,
     devices: int = 1,
     seed: int = 0,
+    backend: str = "auto",
 ) -> None:
     """Compress the stack written by ``generate`` on the GPU.
 
@@ -171,9 +175,10 @@ def run(
         scratch_dir: Where to spill environments; ``$TMPDIR`` when omitted.
         devices: The number of GPUs to split the sweep among.
         seed: Seed of the sketch.
+        backend: The contraction backend, passed to `src`.
     """
     resources = Resources(gpu_memory, host_memory, scratch_dir, devices=devices)
-    _run(directory, chi_out, resources, seed)
+    _run(directory, chi_out, resources, seed, backend=backend)
 
 
 def _inner(a: list[np.ndarray], b: list[np.ndarray]) -> complex:
@@ -257,6 +262,7 @@ def scaling(
     results: Path | None = None,
     seed: int = 0,
     device: str = "gpu",
+    backend: str = "auto",
 ) -> None:
     """Run on increasing numbers of GPUs and report the strong scaling.
 
@@ -274,12 +280,15 @@ def scaling(
         results: A JSON-lines file to append one record per run to.
         seed: Seed of the sketch, the same for every run.
         device: ``gpu``, or ``cpu`` to smoke-test with simulated devices.
+        backend: The contraction backend, passed to `src`.
     """
     reference: list[np.ndarray] | None = None
     ref_seconds = ref_devices = 0.0
     for count in devices:
         resources = Resources(gpu_memory, host_memory, scratch_dir, devices=count)
-        out, seconds = _run(directory, chi_out, resources, seed, device)
+        out, seconds = _run(
+            directory, chi_out, resources, seed, device=device, backend=backend
+        )
         if reference is None:
             reference, ref_seconds, ref_devices = out, seconds, count
             distance = qr_distance = 0.0
@@ -305,6 +314,7 @@ def scaling(
                 "distance": distance,
                 "qr_distance": qr_distance,
                 "chi_out": chi_out,
+                "backend": backend,
             }
             with results.open("a") as f:
                 f.write(json.dumps(record) + "\n")

@@ -9,6 +9,9 @@ description: Install portc and compress your first product.
 # CPU only (default)
 uv pip install portc
 
+# With TBLIS, which contracts without transposed copies on the CPU
+uv pip install "portc[tblis]"
+
 # With NVIDIA GPU support (CUDA 13.x, driver >= 580)
 uv pip install "portc[gpu-nvidia]"
 
@@ -16,8 +19,9 @@ uv pip install "portc[gpu-nvidia]"
 uv pip install "portc[gpu-rocm]"
 ```
 
-The runtime dependencies are NumPy, `opt_einsum` and `array-api-compat`. The GPU
-extras add CuPy; see [GPU execution](/features/gpu).
+The runtime dependencies are NumPy and `array-api-compat`. The `tblis` extra adds
+TBLIS and the GPU extras add CuPy; see
+[Contraction backends](/features/backends) and [GPU execution](/features/gpu).
 
 ## The three entry points
 

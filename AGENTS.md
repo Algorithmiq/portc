@@ -51,8 +51,10 @@ tensor, so there is no wrapper type.
 ## Layout
 
 Package `src/portc/`: `apply.py` and `compress.py` are the public entry
-points, `_tensor_train.py` holds the shared train helpers, `utils/_backend.py`
-the NumPy/CuPy dispatch and `utils/linalg.py` the decompositions. Tests in
+points, `_tensor_train.py` holds the shared train helpers, `_contract.py` plans
+the kernels' pairwise contraction steps, `utils/_pairwise.py` runs them on
+TBLIS (`utils/_tblis.py`), cuTENSOR or `matmul`, `utils/_backend.py` holds the
+NumPy/CuPy dispatch and `utils/linalg.py` the decompositions. Tests in
 `tests/`, benchmarks in `benches/` with recorded results in
 `baseline-benchmarks/`, the Fumadocs site in `docs/` (MDX pages in
 `docs/content/docs/`, tutorial notebooks in `docs/notebooks/`), throwaway

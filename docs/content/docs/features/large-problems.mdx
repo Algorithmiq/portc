@@ -142,7 +142,9 @@ shared by all of them. Every GPU writes its environments to its own scratch
 directory.
 
 On the CPU, `devices` simulates the GPUs with threads that share the host; the
-result is the same, and the mode exists to test the multi-GPU sweep without GPUs.
+result is the same. The mode tests the multi-GPU sweep without GPUs, and with
+TBLIS it also spreads a sweep over a node with many cores (see
+[Contraction backends](/features/backends#threads)).
 
 ## Reading the plan
 
@@ -165,21 +167,13 @@ these lines start with the device they refer to.
 
 ## Contraction paths
 
-Every kernel contracts its operands along the path that opt_einsum's `dp`
-optimizer finds, the cheapest one, and the plan sizes batches for that same path.
-The `optimize` argument of `src`, `apply` and `compress` takes any other path
-optimizer opt_einsum accepts: a name such as `"auto"` or `"greedy"`, a name added
-with `opt_einsum.paths.register_path_fn`, or an `opt_einsum.paths.PathOptimizer`
-instance. An unknown name raises `ValueError` at once.
+Every kernel contracts its operands pairwise, in the order opt_einsum's `dp`
+optimizer finds, the one with the fewest flops; `portc` plans it without
+opt_einsum. The plan sizes batches for the memory of those steps on the sweep's
+backend: a GEMM step counts the operands it copies, a TBLIS or cuTENSOR step does
+not. See [Contraction backends](/features/backends).
 
-```python notest
-import opt_einsum as oe
-
-out = src(*stack, chi_out=2000, device="gpu", optimize="auto")
-out = src(*stack, chi_out=2000, optimize=oe.DynamicProgramming(minimize="size"))
-```
-
-On an A100, `auto` took 1.9x as long as `dp` over a full sweep, and at large bonds
-its projection path needs an intermediate too big for batches above 16 rows; see
-the
+Versions up to 0.6 took an `optimize` argument that chose another path; it is
+gone, and the path is always that of `dp`. On an A100, `auto` had taken 1.9x as
+long as `dp` over a full sweep; see the
 [out-of-core benchmark](https://github.com/Algorithmiq/portc/tree/main/benches/large).

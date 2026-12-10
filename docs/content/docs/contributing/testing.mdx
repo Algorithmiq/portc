@@ -12,8 +12,9 @@ uv run pytest -k cutoff -x      # select by name, stop at the first failure
 ```
 
 Always run tests through `pytest`, never as `python tests/test_<name>.py`.
-CI also runs the test matrix on the `gpu-t4-4-core-cuda13` runner with the
-`gpu-nvidia` extra.
+CI runs the test matrix with the `tblis` extra on `ubuntu-latest` and with the
+`gpu-nvidia` extra on the `gpu-t4-4-core-cuda13` runner; the job at the lowest
+dependency versions installs neither, so it tests the fallback to `tensordot`.
 
 | File | Covers |
 |---|---|
@@ -21,6 +22,8 @@ CI also runs the test matrix on the `gpu-t4-4-core-cuda13` runner with the
 | `test_stack.py` | `src` over stacks and the sweep behind it |
 | `test_tensor_train.py` | the shared train helpers in `_tensor_train` |
 | `test_backend.py` | the stream, staging and memory helpers in `utils._backend` |
+| `test_contract.py` | the contraction planner: `dp`'s path, against `opt_einsum`, and its memory peak |
+| `test_pairwise.py` | the contraction backends, their selection and the TBLIS loader |
 | `test_kernels.py` | the batched site contractions and their peak-memory estimate |
 | `test_plan.py` | the planner: budgets, batch sizes and environment tiers |
 | `test_store.py` | environment storage on the device, in host memory and on disk |
@@ -28,6 +31,9 @@ CI also runs the test matrix on the `gpu-t4-4-core-cuda13` runner with the
 | `test_group.py` | the device group: work splitting, collectives, failures |
 | `test_logging.py` | the package leaves the host's logging configuration alone |
 | `test_gpu_backend.py` | the CuPy path; skipped without CuPy or a GPU |
+
+Tests that need TBLIS skip when it does not load; the `tblis_backend` fixture in
+`tests/conftest.py` provides it.
 
 ## Writing tests
 
