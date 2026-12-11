@@ -8,7 +8,7 @@ multiplies them with ``matmul``; it runs on any array API namespace, so a plain
 install keeps working when neither library is there.
 
 `resolve_backend` picks the backend once per process and device kind, and logs
-which one and why: a silent fallback would hide a slowdown of two or more.
+which one and why: a silent fallback would hide the copies' time and memory.
 """
 
 from __future__ import annotations
@@ -230,12 +230,30 @@ def _load_tblis() -> Backend:
 
 
 def _load_cutensor() -> Backend:
+    _preload_cutensor_mg()
     from cupyx import cutensor  # noqa: PLC0415  (optional dependency)
 
     if not cutensor.check_availability("contraction"):
         msg = "cuTENSOR does not support this device's compute capability"
         raise RuntimeError(msg)
     return CutensorBackend(cutensor)
+
+
+def _preload_cutensor_mg() -> None:
+    # CuPy 14.2 has cuda-pathfinder load libcutensor from the cutensor-cuXX wheel,
+    # but not libcutensorMg, which its cuTENSOR binding links against: importing
+    # cupyx.cutensor then fails. Once loaded, the library is found by its soname.
+    try:
+        from cuda.pathfinder import (  # noqa: PLC0415  (comes with CuPy)
+            DynamicLibNotFoundError,
+            load_nvidia_dynamic_lib,
+        )
+    except ImportError:
+        return
+    try:
+        load_nvidia_dynamic_lib("cutensorMg")
+    except DynamicLibNotFoundError:
+        logger.debug("libcutensorMg not found by cuda-pathfinder", exc_info=True)
 
 
 def _where(backend: Backend) -> str:

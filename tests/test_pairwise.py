@@ -2,6 +2,8 @@
 
 import logging
 import os
+import sys
+from types import ModuleType
 
 import array_api_compat.numpy as xp
 import numpy as np
@@ -169,6 +171,37 @@ def test_named_backend_that_does_not_load_raises(monkeypatch, tmp_path):
 
     with pytest.raises(ImportError, match="tblis backend is unavailable"):
         resolve_backend("tblis", xp)
+
+
+class _LibNotFoundError(Exception):
+    pass
+
+
+def _fake_pathfinder(monkeypatch, loaded: list[str]) -> None:
+    def load(name):
+        loaded.append(name)
+        raise _LibNotFoundError(name)
+
+    pathfinder = ModuleType("cuda.pathfinder")
+    pathfinder.__dict__.update(
+        DynamicLibNotFoundError=_LibNotFoundError, load_nvidia_dynamic_lib=load
+    )
+    monkeypatch.setitem(sys.modules, "cuda.pathfinder", pathfinder)
+
+
+def test_cutensor_mg_is_preloaded_before_cupy_binds_cutensor(monkeypatch):
+    loaded: list[str] = []
+    _fake_pathfinder(monkeypatch, loaded)
+
+    _pairwise._preload_cutensor_mg()  # a library it cannot find is left to CuPy
+
+    assert loaded == ["cutensorMg"]
+
+
+def test_cutensor_mg_preload_needs_no_pathfinder(monkeypatch):
+    monkeypatch.setitem(sys.modules, "cuda.pathfinder", None)
+
+    _pairwise._preload_cutensor_mg()
 
 
 @pytest.mark.usefixtures("fresh_tblis")
