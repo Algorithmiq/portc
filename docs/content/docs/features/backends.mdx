@@ -23,7 +23,8 @@ same memory budget. All backends give the same result up to rounding.
 On a 256-core AMD EPYC node, at bonds of 1000 and 2000 in `M`, `tensordot` ran
 1.6-2.2x faster than portc 0.6 did with opt_einsum, and TBLIS 1-3% faster than
 `tensordot` with 16-21% less memory. At a bond of 4000, TBLIS ran the sketch and
-projection kernels 12-15% faster, with a third less memory. See the
+projection kernels 12-15% faster, with a third less memory, and a 50-site sweep
+1.30x faster than 0.6, where `tensordot` ran 1.20x faster. See the
 [out-of-core benchmark](https://github.com/Algorithmiq/portc/tree/main/benches/large#cpu-one-arrhenius-node).
 
 On H100 GPUs, in complex128, cuTENSOR ran a 50-site sweep with a bond of 1000

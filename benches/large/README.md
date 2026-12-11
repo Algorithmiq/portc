@@ -126,6 +126,27 @@ the processes of their median times; peak beyond the inputs, per process:
   settled.
 - The measured peaks equal the planned ones.
 
+At the reference size, 50 sites, `D_M = 4000`, `chi_out = 2000`, on a fat node
+(2x AMD EPYC 9745, 3 TB) with the same settings and every environment in memory,
+one sweep per backend, against the 0.6 run of 9 December 2026 on the same node
+type (`bench/arrhenius-cpu`). The two branch runs ran at the same time, on two
+nodes:
+
+| Variant | Time (s) | Speed-up | Left-to-right (s) | Right-to-left (s) | Host peak (GB) |
+|---|---|---|---|---|---|
+| 0.6 | 10154.5 | 1.00x | 2757.6 | 7396.8 | 1060.5 |
+| `tensordot` | 8496.9 | 1.20x | 1767.7 | 6733.7 | 985.2 |
+| `tblis` | 7835.3 | 1.30x | 1855.2 | 5985.7 | 944.2 |
+
+- TBLIS takes 11% less time than `tensordot` in the right-to-left pass, the
+  sketches and projections, and 5% more in the left-to-right pass, as the
+  environment kernel did in the table of kernels above.
+- Each device waited about 470 s for the input cores, against 31 s in the 0.6 run.
+  The stack is read from the project file system, whose load was not controlled,
+  so part of the remaining time may be I/O.
+- These runs predate the planner's preferred batch of 128, which leaves their
+  plan unchanged: every environment fits in memory either way.
+
 ### GPU: one 8xH100 node
 
 A Nebius node: 8 H100 80GB SXM on NVSwitch, driver 570 (CUDA 12.8), 2x Xeon
