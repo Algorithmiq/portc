@@ -236,6 +236,20 @@ planner's preferred batch at 512 columns, then at 128, the default since:
   fewer GPUs; the counters include waiting for the GPU's own queue, so the cause
   is open.
 
+### GPU against CPU
+
+At the reference size, a sweep on the 8xH100 node took 157.0 s with `cutensor`,
+about 50x less than the 7835.3 s of the Arrhenius fat node with `tblis`, each
+node on its fastest backend. One H100 alone (1003.6 s, in the scaling runs) took
+7.8x less than the whole CPU node. With 0.6 on both nodes the ratio is 46x, so
+the gap comes from the hardware, not from the backends.
+
+- Node against node, not per watt or per euro. The EPYC 9745s are two years newer
+  than the H100s.
+- Each variant ran once. The CPU run waited about 470 s for the input cores on
+  the shared project file system; without that wait the ratio is still about 47x.
+- The right-to-left pass gains more than the left-to-right one: 57x against 38x.
+
 ## Leonardo
 
 Recorded on Booster nodes of Leonardo at CINECA; see
