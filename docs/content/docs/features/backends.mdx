@@ -78,7 +78,8 @@ The extra installs the [pytblis](https://pypi.org/project/pytblis/) wheel,
 available for Linux and macOS on Apple silicon; `portc` uses only the `libtblis`
 inside it, through `ctypes`. To use another build, set `PORTC_TBLIS_LIB` to its
 path, which then replaces the search. A library must pass a self-test of the four
-floating-point types when it loads.
+floating-point types when it loads; the search moves on past one that fails it or
+lacks TBLIS's functions, such as an older TBLIS installed on the system.
 
 TBLIS contracts operands of a single dtype, so with this backend the sweep casts
 the cores and the sketch to the working dtype as each site is read, for example a

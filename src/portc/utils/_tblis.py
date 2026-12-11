@@ -260,8 +260,7 @@ def load() -> Tblis:
         The library.
 
     Raises:
-        OSError: If no library is found or none loads.
-        RuntimeError: If a library loads but fails the self-test.
+        OSError: If no library is found, or none loads and passes the self-test.
     """
     candidates = _candidates()
     if not candidates:
@@ -271,13 +270,15 @@ def load() -> Tblis:
     arch = os.environ.get("BLIS_ARCH_TYPE") or _blis_arch()
     for path in candidates:
         with _environ("BLIS_ARCH_TYPE", arch):
+            # A system TBLIS that lacks a symbol or has another ABI gives way to the
+            # next candidate, such as the wheel's.
             try:
                 tblis = Tblis(path, arch)
-            except OSError as err:
+                # The first call picks the kernels, so it runs with the variable set.
+                _self_test(tblis)
+            except (OSError, AttributeError, RuntimeError) as err:
                 errors.append(f"{path}: {err}")
                 continue
-            # The first call picks the kernels, so it runs with the variable set.
-            _self_test(tblis)
         return tblis
     msg = "No libtblis loads: " + "; ".join(errors)
     raise OSError(msg)

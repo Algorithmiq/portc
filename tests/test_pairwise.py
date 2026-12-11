@@ -1,5 +1,6 @@
 """Test the pairwise contraction backends and how one is picked."""
 
+import ctypes.util
 import logging
 import os
 import sys
@@ -211,6 +212,17 @@ def test_no_library_found(monkeypatch):
 
     with pytest.raises(OSError, match="No libtblis found"):
         _tblis.load()
+
+
+@pytest.mark.usefixtures("fresh_tblis")
+def test_a_library_that_is_not_tblis_gives_way_to_the_next(monkeypatch, tblis_backend):
+    # libm loads but lacks TBLIS's symbols, as an older system TBLIS may.
+    libm = ctypes.util.find_library("m")
+    working = tblis_backend.tblis.path
+    monkeypatch.setattr(_tblis, "_candidates", lambda: [libm, working])
+    _tblis.load.cache_clear()
+
+    assert _tblis.load().path == working
 
 
 @pytest.mark.usefixtures("fresh_backends")
