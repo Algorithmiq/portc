@@ -165,6 +165,9 @@ def test_gemm_peak_is_what_numpy_allocates(kernel):
     rng = np.random.default_rng(0)
     operands = [rng.standard_normal(s) for s in shapes]
     plan = schedule(eq, shapes, None)
+    # tracemalloc counts every Python allocation: a first call takes the one-time
+    # ones (coverage records each line it first runs) out of the measurement.
+    contract(plan, operands, Tensordot())
 
     tracemalloc.start()
     try:
