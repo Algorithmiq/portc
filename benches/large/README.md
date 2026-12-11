@@ -126,6 +126,95 @@ the processes of their median times; peak beyond the inputs, per process:
   settled.
 - The measured peaks equal the planned ones.
 
+### GPU: one 8xH100 node
+
+A Nebius node: 8 H100 80GB SXM on NVSwitch, driver 570 (CUDA 12.8), 2x Xeon
+Platinum 8468, 1.5 TB of RAM. CUDA 13 needs driver 580, so both trees run CuPy
+14.2.0 on the CUDA 12.8 wheels (`cupy-cuda12x[ctk]` with `cuda-toolkit==12.8.*`),
+and the branch adds cuTENSOR 2.9.0 (`cutensor-cu12`). Complex128, stacks on the
+boot disk.
+
+End to end, 50 sites, `D_M = 1000`, `chi_out = 500`, against portc 0.6
+(`origin/main`). Each variant runs twice, interleaved (main, tensordot, cutensor,
+cutensor, tensordot, main), each run a process with two sweeps; the mean of the
+second sweeps, after CuPy's and cuTENSOR's warm-up:
+
+| GPUs | 0.6 (s) | `tensordot` (s) | `cutensor` (s) | Speed-up `tensordot` / `cutensor` | Pool 0.6 / `tensordot` / `cutensor` (GB) | QR distance to 0.6, `tensordot` / `cutensor` |
+|---|---|---|---|---|---|---|
+| 1 | 26.10 | 23.87 | 19.09 | 1.09x / 1.37x | 56.6 / 56.6 / 48.2 | 4.0e-13 / 4.5e-13 |
+| 8 | 5.75 | 5.14 | 4.71 | 1.12x / 1.22x | 6.6 / 6.6 / 6.2 | 3.2e-13 / 4.1e-13 |
+
+- The repeats agree within 6%, and no sweep split a batch for lack of memory.
+- The first sweep of a process takes 0.4-1.7 s longer.
+
+`kernels --steps` at the reference shapes on one H100, two warm-up calls, median
+of five:
+
+| Kernel | Batch | `tensordot` (TFLOP/s) | `cutensor` (TFLOP/s) | Peak `tensordot` / `cutensor` (GB) | Planned (GB) |
+|---|---|---|---|---|---|
+| env | 224 | 46.4 | 52.6 | 45.2 / 29.6 | 44.0 / 29.4 |
+| sketch | 96 | 42.9 | 52.3 | 20.5 / 14.2 | 18.9 / 12.6 |
+| sketch | 192 | 41.9 | 49.1 | 39.8 / 27.1 | 37.8 / 25.2 |
+| project | 8 | 47.4 | 57.5 | 2.0 / 2.0 | 1.6 / 1.1 |
+| project | 32 | 37.3 | 53.4 | 8.3 / 6.1 | 6.3 / 4.2 |
+| project | 128 | 44.8 | 52.7 | 27.2 / 18.2 | 25.2 / 16.8 |
+
+- The rates count four real products per complex one. cuTENSOR's complex GEMMs
+  are "gaussian" kernels, which take three (an Nsight Systems trace of one site's
+  kernels names them), and that accounts for most of its 13-43% lead. The
+  transposed copies take 4.3% of `tensordot`'s GPU time in the same trace, so on
+  the GPU they cost memory more than time; real dtypes should gain less.
+- The pool's high-water mark runs 0.2-2.1 GB above the planned peak on both
+  backends.
+
+At the reference size, 50 sites, `D_M = 4000`, `chi_out = 2000` (a 205 GB
+stack), on 8 GPUs. One sweep per process, warm-up included, run in the order of
+the table; the planner's preferred batch, below, was 512 columns, as in 0.6, for
+the first three runs and 128 for the last two:
+
+| Variant | Preferred batch | Time (s) | Speed-up | Left-to-right (s) | Right-to-left (s) | Pool (GB) | Batches split |
+|---|---|---|---|---|---|---|---|
+| 0.6 | 512 | 219.3 | 1.00x | 66.8 | 148.9 | 80.9 | 0 |
+| `cutensor` | 512 | 164.3 | 1.33x | 53.9 | 106.9 | 79.1 | 0 |
+| `tensordot` | 512 | 190.3 | 1.15x | 63.0 | 123.6 | 80.9 | 0 |
+| `cutensor` | 128 | 157.0 | 1.40x | 48.2 | 105.1 | 81.7 | 8 |
+| `tensordot` | 128 | 188.8 | 1.16x | 51.8 | 133.1 | 77.6 | 16 |
+
+- At 128, each GPU keeps 41 of the 50 environments rather than 28 with
+  `cutensor`, and 32 rather than 13 with `tensordot`, whose copies take more
+  memory. The left-to-right pass is 11-18% faster on both backends;
+  `tensordot`'s right-to-left pass is 8% slower, so its total barely moves.
+- At 128, every GPU split one environment batch (`cutensor`) or two
+  (`tensordot`) for lack of memory and finished each in halves. The pools
+  reached 81.7 and 77.6 GB, 5.8 and 2.6 GB above the planned peaks.
+- The outputs were not kept, so this size has no distances here; the scaling
+  runs below compare theirs.
+
+Strong scaling at the reference size: `scaling --devices 1 2 4 8` with `cutensor`
+on the same stack, every environment in device or host memory. First with the
+planner's preferred batch at 512 columns, then at 128, the default since:
+
+| GPUs | 512: time (s) | Efficiency | 128: time (s) | Efficiency | Environments on each GPU, 512 / 128 | QR distance, 128 |
+|---|---|---|---|---|---|---|
+| 1 | 1053.9 | 100% | 1003.6 | 100% | 1 / 5 | |
+| 2 | 559.0 | 94% | 521.0 | 96% | 1 / 9 | 2.7e-13 |
+| 4 | 314.1 | 84% | 278.7 | 90% | 1 / 19 | 2.8e-13 |
+| 8 | 167.4 | 79% | 152.3 | 82% | 27 / 40 | 2.7e-13 |
+
+- Both acceptance criteria hold at 128: 82% efficiency on all eight GPUs and QR
+  distances below `1e-10`. At 512 the QR distances were 1.9-2.0e-13.
+- At 512, the plan filled each GPU with batches of 352-448 columns, so up to four
+  GPUs kept one environment on the device. Batches of 128 run the kernels at the
+  same speed (see the table of kernels above), and the room goes to environments.
+  Every count got 5-11% faster, the left-to-right pass on four GPUs most (108.4
+  to 81.8 s). On one to four GPUs no batch splits for lack of memory any more,
+  where at 512 one did in every pass; on eight, one environment batch still did.
+- At 128, right-to-left scales at 97, 93 and 85% on two, four and eight GPUs, and
+  left-to-right at 94, 82 and 72%.
+- At 8 GPUs every GPU logs 15-22 s of waiting for the site cores, and none on
+  fewer GPUs; the counters include waiting for the GPU's own queue, so the cause
+  is open.
+
 ## Leonardo
 
 Recorded on Booster nodes of Leonardo at CINECA; see
