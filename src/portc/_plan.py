@@ -112,8 +112,8 @@ class Resources:
             first ``n`` visible devices, or a sequence of device ids. Defaults to
             the current device alone. With several devices, ``gpu_memory`` is the
             budget of each, and ``host_memory`` and ``scratch_dir`` are shared. On
-            the CPU the devices are simulated, which gives the same result and
-            exists to test the multi-device sweep.
+            the CPU the devices are simulated, which gives the same result: with
+            TBLIS, they run that many contractions at once on a many-core node.
     """
 
     gpu_memory: int | str | None = None
@@ -500,7 +500,9 @@ class _Planner:
         """Device bytes held outside the kernels.
 
         These are the device-tier environments and, on the CPU backend, where the
-        device is the host, the output and the staging buffers as well.
+        device is the host, the output and the staging buffers as well. The output
+        and the site ring are shared by the devices, whose budgets split the host:
+        each holds its share of them.
         """
         resident = sum(
             s.env_bytes
@@ -509,7 +511,8 @@ class _Planner:
         )
         if self.budgets.unified:
             spills = any(tier == "disk" for tier in tiers[1:])
-            resident += self.out_total + self.site_ring + spills * self.env_staging
+            shared = -(-(self.out_total + self.site_ring) // self.ranks)
+            resident += shared + spills * self.env_staging
         return resident
 
     def _tiers(self, device_left: int, host_left: int) -> list[Tier]:

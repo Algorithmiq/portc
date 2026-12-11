@@ -365,3 +365,24 @@ def test_devices_share_host_memory_and_disk():
     assert tiers.count("host") == 2
     assert plan.disk_bytes == 2 * env * tiers.count("disk")
     assert plan.host_peak <= host
+
+
+def test_simulated_devices_share_the_output_and_the_site_ring():
+    shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
+    chi = 256
+    host = make_plan(
+        shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB, unified=True)
+    ).device_peak
+
+    # The host that holds the sweep on one device holds it on eight: each device
+    # budgets its share of the output and the site ring, not all of them.
+    plan = make_plan(
+        shapes,
+        site_bytes(shapes),
+        chi,
+        np.complex128,
+        budgets(host // 8, host=host, unified=True),
+        devices=8,
+    )
+
+    assert 8 * plan.device_peak <= host
