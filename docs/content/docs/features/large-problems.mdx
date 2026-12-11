@@ -13,7 +13,9 @@ contractions no longer fit on a GPU, and often not in host memory either.
 - every contraction runs in batches of sketch columns (or rows), sized to the GPU
   budget;
 - each environment is kept on the GPU, in host memory or in a scratch directory,
-  the most recent ones on the fastest tier.
+  the most recent ones on the fastest tier. Room on the GPU goes to environments
+  before batches grow past 128 columns: larger batches barely speed the kernels
+  up, while every environment kept on the GPU saves its transfers.
 
 None of this changes the result beyond floating-point rounding: the random draws
 and the mathematics are those of a sweep that fits in memory.

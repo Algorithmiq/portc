@@ -40,8 +40,10 @@ GPU_MARGIN_FRACTION = 0.10
 GPU_MARGIN_MIN = 2**30
 HOST_MARGIN_FRACTION = 0.10
 DISK_MARGIN_FRACTION = 0.05
-# Batch size used to decide how much of the device can hold environments.
-PREFERRED_BATCH = 512
+# Batch size used to decide how much of the device can hold environments. Larger
+# batches barely speed the kernels up (on an H100 they reach full speed from about
+# 32 columns), while every environment kept on the device saves its transfers.
+PREFERRED_BATCH = 128
 # Batches are rounded down to a multiple of this for efficient GEMMs.
 GEMM_MULTIPLE = 32
 

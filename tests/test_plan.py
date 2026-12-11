@@ -11,6 +11,7 @@ from portc import Resources
 from portc._group import DeviceGroup
 from portc._plan import (
     GEMM_MULTIPLE,
+    PREFERRED_BATCH,
     Budgets,
     make_plan,
     parse_size,
@@ -195,7 +196,7 @@ def test_tight_budget_shrinks_batches_to_gemm_multiples():
 
 def test_tiers_go_newest_first():
     shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
-    chi = 256
+    chi = PREFERRED_BATCH  # larger batches would give way to environments
     env = chi * 4 * 4 * 64 * 4 * 16  # one bulk environment, complex128
     roomy = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
 
@@ -214,6 +215,27 @@ def test_tiers_go_newest_first():
         assert plan.disk_bytes == env * tiers.count("disk")
         seen.update(tiers)
     assert seen == {"device", "host", "disk"}
+
+
+def test_environments_stay_on_the_device_before_batches_grow_past_preferred():
+    shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
+    chi = 4 * PREFERRED_BATCH
+    env = chi * 4 * 4 * 64 * 4 * 16  # one bulk environment, complex128
+    roomy = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
+    assert {s.tier for s in roomy.sites} == {"device"}
+    assert all(s.sketch_batch == chi for s in roomy.sites[1:])
+
+    plan = make_plan(
+        shapes,
+        site_bytes(shapes),
+        chi,
+        np.complex128,
+        budgets(roomy.device_peak - 3 * env, host=10 * GB),
+    )
+
+    assert {s.tier for s in plan.sites} == {"device"}
+    batches = [b for s in plan.sites[1:] for b in (s.sketch_batch, s.project_batch)]
+    assert PREFERRED_BATCH <= min(batches) < chi
 
 
 def test_unified_memory_has_no_host_tier():
@@ -245,7 +267,7 @@ def test_infeasible_site_names_the_site():
 
 def test_environments_must_fit_on_disk():
     shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
-    chi = 256
+    chi = PREFERRED_BATCH
     roomy = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
     work = roomy.device_peak - 7 * chi * 4 * 4 * 64 * 4 * 16
 
@@ -288,7 +310,7 @@ def test_prefetch_is_dropped_before_giving_up():
 
 def test_devices_split_the_environments_and_the_batches():
     shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
-    chi = 256
+    chi = PREFERRED_BATCH
     env = chi * 4 * 4 * 64 * 4 * 16  # one bulk environment on one device
     one = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
     # A device budget that holds half of one device's environments on four devices
