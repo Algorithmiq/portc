@@ -117,19 +117,25 @@ class SiteKernels:
         )
 
     def prepare(self, arrays: Sequence[Array]) -> tuple[Array, ...]:
-        """Cast a site's cores or sketch to the working dtype, if the backend needs it.
+        """Lay out a site's cores or sketch as the schedules expect them.
+
+        The schedules count copies for C-contiguous operands, so other layouts,
+        such as an adjoint MPO given as transposed views, are copied once here
+        rather than at every batch. Operands are also cast to the working dtype if
+        the backend needs it.
 
         Args:
             arrays: Arrays of one site, read by every batch of its kernels.
 
         Returns:
-            The arrays, cast where their dtype differs from the working one.
+            The arrays, C-contiguous and cast; an array that already is comes back
+            as it is.
         """
-        if not self.backend.uniform_dtype or self.dtype is None:
-            return tuple(arrays)
+        # A copy for the layout alone fits in the plan's room for the site's staged
+        # cores: only cores used as given, which leave that room empty, need one.
+        dtype = self.dtype if self.backend.uniform_dtype else None
         return tuple(
-            x if x.dtype == self.dtype else array_namespace(x).astype(x, self.dtype)
-            for x in arrays
+            array_namespace(x).ascontiguousarray(x, dtype=dtype) for x in arrays
         )
 
     def env(self, env: Array, omega: Array, cores: Sequence[Array]) -> Array:

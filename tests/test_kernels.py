@@ -1,9 +1,13 @@
 """Test the batched site kernels on every contraction backend."""
 
+import tracemalloc
+
 import numpy as np
 import pytest
 
-from portc._kernels import SiteKernels, equations, peak_elements
+from portc._contract import schedule
+from portc._kernels import SiteKernels, contract, equations, peak_elements
+from portc._tensor_train import pad
 from portc.utils import Tensordot
 
 
@@ -109,6 +113,31 @@ def test_prepare_casts_only_for_uniform_backends(tblis_backend):
     assert cast.dtype == work
     np.testing.assert_array_equal(cast, real)
     assert SiteKernels(1, tblis_backend, work).prepare([cast])[0] is cast
+
+
+def test_prepare_lays_out_transposed_cores_once():
+    # An adjoint MPO given as views: every batch would copy the core uncounted.
+    rng = np.random.default_rng(0)
+    mpo = [rng.normal(size=s) for s in ((100, 4, 4), (100, 100, 4, 4), (100, 4, 4))]
+    site = [pad([core.swapaxes(-2, -1) for core in mpo])[1]]
+    kernels = SiteKernels(1)
+    eq = kernels.eqs.rtl_m
+    env, proj = rng.normal(size=(16, 100)), rng.normal(size=(50, 100))
+    operands = (env, *kernels.prepare(site), proj)
+    plan = schedule(eq, tuple(op.shape for op in operands), None)
+    contract(plan, operands, Tensordot())
+
+    tracemalloc.start()
+    try:
+        base = tracemalloc.get_traced_memory()[0]
+        out = contract(plan, operands, Tensordot())
+        peak = tracemalloc.get_traced_memory()[1] - base
+    finally:
+        tracemalloc.stop()
+
+    assert operands[1].flags.c_contiguous
+    np.testing.assert_allclose(out, np.einsum(eq, env, *site, proj))
+    assert peak <= plan.peak * 8 + 8192
 
 
 def test_equations_depth_one():
