@@ -40,7 +40,7 @@ import numpy as np
 from array_api_compat import array_namespace
 
 from ._group import DeviceGroup, blocks
-from ._kernels import DEFAULT_OPTIMIZE, SiteKernels
+from ._kernels import SiteKernels
 from ._plan import make_plan, resolve_budgets
 from ._sites import SiteSource, padded_shapes, site_bytes, sweep_order
 from ._store import EnvironmentStore
@@ -53,6 +53,7 @@ from .utils import (
     gaussian_sketch,
     new_stream,
     release_cached_blocks,
+    resolve_backend,
     thin_svd,
     to_host_async,
     to_numpy,
@@ -64,11 +65,10 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Sequence
 
     from numpy.typing import DTypeLike
-    from opt_einsum.paths import PathOptimizer
 
     from ._plan import Budgets, Plan, Resources
     from ._tensor_train import Site, TrainKind
-    from .utils import Array
+    from .utils import Array, Backend
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +99,10 @@ class _SplittingKernels:
     def __init__(self, kernels: SiteKernels, tag: str) -> None:
         self._kernels, self._tag = kernels, tag
         self._pieces: dict[str, int] = {}
+
+    def prepare(self, arrays: Sequence[Array]) -> tuple[Array, ...]:
+        """`SiteKernels.prepare`."""
+        return self._kernels.prepare(arrays)
 
     def env(self, env: Array, omega: Array, cores: Sequence[Array]) -> Array:
         """`SiteKernels.env`, split along the sketch columns."""
@@ -182,7 +186,7 @@ def sweep(
     truncate_to: int | None = None,
     dtype: DTypeLike,
     resources: Resources | None = None,
-    optimize: str | PathOptimizer = DEFAULT_OPTIMIZE,
+    backend: str = "auto",
 ) -> list[np.ndarray]:
     """Contract and compress a stack in ket form with one SRC sweep.
 
@@ -203,7 +207,7 @@ def sweep(
         dtype: The data type of the sketches.
         resources: Memory budgets, scratch space and devices; detected when
             ``None``.
-        optimize: The opt_einsum path optimizer of the kernels and of the plan.
+        backend: The contraction backend, as in `portc.stack.src`.
 
     Returns:
         The site arrays of the compressed train as numpy arrays, right-canonical
@@ -214,6 +218,8 @@ def sweep(
     # cores, as the contractions would.
     work = np.result_type(dtype, *(site.dtype for layer in layers for site in layer))
     group = DeviceGroup(device, resources.devices if resources else None)
+    contractor = resolve_backend(backend, group.xp)
+    contractor.configure(group.size)
     budgets = resolve_budgets(resources, group)
     plan = make_plan(
         shapes,
@@ -222,13 +228,16 @@ def sweep(
         work,
         budgets,
         devices=group.size,
-        optimize=optimize,
+        direct_min=contractor.direct_min,
+        cast_bytes=_cast_bytes(layers, work) if contractor.uniform_dtype else None,
     )
     # Guarded: the per-site lists walk the whole plan, wasted work unless logged.
     if logger.isEnabledFor(logging.DEBUG):
         logger.debug(
-            "SRC plan: devices=%s, prefetch=%s, device peak=%d B, host peak=%d B, "
-            "disk=%d B, scratch=%s, tiers=%s, batches (env, sketch, project)=%s",
+            "SRC plan: backend=%s, devices=%s, prefetch=%s, device peak=%d B, "
+            "host peak=%d B, disk=%d B, scratch=%s, tiers=%s, "
+            "batches (env, sketch, project)=%s",
+            contractor.name,
             list(group.devices),
             plan.prefetch,
             plan.device_peak,
@@ -251,7 +260,7 @@ def sweep(
         sketches=_Sketches(prng, chi_out, dtype, group.size),
         work=work,
         depth=len(layers),
-        optimize=optimize,
+        backend=contractor,
     )
     with SiteSource(
         layers, sweep_order(len(shapes)), depth=plan.prefetch, group=group
@@ -266,6 +275,18 @@ def sweep(
         ):
             eta = _truncate(eta, truncate_to, cutoff, group)
     return [to_numpy(site) for site in unpad(eta, kind)]
+
+
+def _cast_bytes(layers: Sequence[Sequence[Site]], work: np.dtype) -> list[int]:
+    """For every site, the bytes of its cores that are cast to ``work``."""
+    return [
+        sum(
+            prod(site.shape) * work.itemsize
+            for site in sites
+            if np.dtype(site.dtype) != work
+        )
+        for sites in zip(*layers)
+    ]
 
 
 def _truncate(
@@ -365,11 +386,11 @@ class _Sweep:
         sketches: _Sketches,
         work: np.dtype,
         depth: int,
-        optimize: str | PathOptimizer,
+        backend: Backend,
     ) -> None:
         self.group, self.plan, self.budgets, self.shapes = group, plan, budgets, shapes
         self.chi_out, self.cutoff, self.sketches = chi_out, cutoff, sketches
-        self.work, self.depth, self.optimize = work, depth, optimize
+        self.work, self.depth, self.backend = work, depth, backend
         self.columns = blocks(chi_out, group.size)
         # The host output cores of the right-to-left pass, by site, written by rank
         # 0 or, after `cholesky_qr`, by every rank in its own block of rows.
@@ -386,7 +407,9 @@ class _Sweep:
         xp, tag = self.group.xp, self._tag(rank)
         lo, hi = self.columns[rank]
         env_shapes = [(hi - lo, *(s[0] for s in site)) for site in self.shapes]
-        kernels = _SplittingKernels(SiteKernels(self.depth, self.optimize), tag)
+        kernels = _SplittingKernels(
+            SiteKernels(self.depth, self.backend, self.work), tag
+        )
         with (
             device_pool_limit(xp, self.budgets.device_cap),
             EnvironmentStore(
@@ -429,9 +452,11 @@ class _Sweep:
         n_local = col_hi - col_lo
         first_env = xp.ones((n_local,) + (1,) * self.depth, dtype=self.work)
         for j in range(len(source) - 1):
-            cores = source.next(rank)
+            cores = kernels.prepare(source.next(rank))
             up, down = cores[0].shape[2], cores[-1].shape[3]
-            omega = xp.asarray(self.sketches.get(j, up, down)[col_lo:col_hi])
+            (omega,) = kernels.prepare(
+                [xp.asarray(self.sketches.get(j, up, down)[col_lo:col_hi])]
+            )
             batches = list(_ranges(n_local, plan.sites[j].env_batch))
             if j > 0:
                 store.prefetch(j, batches)
@@ -454,7 +479,7 @@ class _Sweep:
         backoff = _Backoff()
         proj = xp.ones((1,) * (self.depth + 1), dtype=dtype)
         for j in range(len(source) - 1, 0, -1):
-            cores = source.next(rank)
+            cores = kernels.prepare(source.next(rank))
             site = plan.sites[j]
             batches = list(_ranges(n_local, site.sketch_batch))
             store.prefetch(j, batches)
@@ -488,6 +513,7 @@ class _Sweep:
         cores = source.next(rank)
         if not root:
             return None
+        cores = kernels.prepare(cores)
         if backoff.tried:
             logger.debug(
                 "%sCholeskyQR at %d sites, %d of them too ill-conditioned for it; "

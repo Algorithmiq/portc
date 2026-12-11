@@ -32,13 +32,19 @@ classifiers = [
   "Typing :: Typed",
 ]
 dynamic = ["version"]
-dependencies = ["array-api-compat>=1.12", "numpy>=2.0,<3", "opt_einsum>=3.4.0"]
+dependencies = ["array-api-compat>=1.12", "numpy>=2.0,<3"]
 
 
 [project.optional-dependencies]
-# The ctk extra pulls the CUDA 13 libraries from NVIDIA's cuda-toolkit wheels.
-gpu-nvidia = ["cupy-cuda13x[ctk]>=14"]
+# The ctk extra pulls the CUDA 13 libraries from NVIDIA's cuda-toolkit wheels;
+# cuTENSOR, the contraction backend on NVIDIA GPUs, comes in its own wheel.
+gpu-nvidia = ["cupy-cuda13x[ctk]>=14", "cutensor-cu13>=2,<3"]
 gpu-rocm = ["cupy>=14.1.1"]
+# The CPU contraction backend: portc loads the libtblis this wheel bundles, which
+# exists for Linux (x86-64, aarch64) and Apple silicon only.
+tblis = [
+  "pytblis>=0.0.16; sys_platform == 'linux' or (sys_platform == 'darwin' and platform_machine == 'arm64')",
+]
 
 
 [project.urls]
@@ -59,6 +65,8 @@ test = [
   # Not imported directly: without it, cotengra (via quimb) warns when it plans a
   # contraction, which `filterwarnings = ["error"]` turns into a failure.
   "cmaes>=0.12.0",
+  # The reference for the contraction planner, which must reproduce its "dp" paths.
+  "opt_einsum>=3.4.0",
 ]
 # Only the scripts under benches/ need these.
 bench = ["cyclopts>=3.20", "quimb>=1.8.3,<2", "cmaes>=0.12.0", "scipy>=1.13"]
@@ -267,8 +275,9 @@ required-imports = ["from __future__ import annotations"]
 python-version = "3.11"
 
 [tool.ty.analysis]
-# Optional GPU dependency, imported lazily in `utils._backend`.
-allowed-unresolved-imports = ["cupy", "cupyx", "cupyx.**"]
+# Optional GPU dependencies, imported lazily in `utils._backend` and
+# `utils._pairwise` (cuda-pathfinder comes with CuPy).
+allowed-unresolved-imports = ["cupy", "cupyx", "cupyx.**", "cuda.pathfinder"]
 
 [tool.ty.src]
 include = ["src/portc", "tests"]

@@ -22,14 +22,12 @@ from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 
-from ._kernels import DEFAULT_OPTIMIZE, equations, peak_elements
+from ._kernels import equations, peak_elements
 from .utils import device_memory, host_memory_available, is_host, use_device
 
 if TYPE_CHECKING:
     import os
     from collections.abc import Callable
-
-    from opt_einsum.paths import PathOptimizer
 
     from ._group import DeviceGroup
 
@@ -42,8 +40,10 @@ GPU_MARGIN_FRACTION = 0.10
 GPU_MARGIN_MIN = 2**30
 HOST_MARGIN_FRACTION = 0.10
 DISK_MARGIN_FRACTION = 0.05
-# Batch size used to decide how much of the device can hold environments.
-PREFERRED_BATCH = 512
+# Batch size used to decide how much of the device can hold environments. Larger
+# batches barely speed the kernels up (on an H100 they reach full speed from about
+# 32 columns), while every environment kept on the device saves its transfers.
+PREFERRED_BATCH = 128
 # Batches are rounded down to a multiple of this for efficient GEMMs.
 GEMM_MULTIPLE = 32
 
@@ -112,8 +112,8 @@ class Resources:
             first ``n`` visible devices, or a sequence of device ids. Defaults to
             the current device alone. With several devices, ``gpu_memory`` is the
             budget of each, and ``host_memory`` and ``scratch_dir`` are shared. On
-            the CPU the devices are simulated, which gives the same result and
-            exists to test the multi-device sweep.
+            the CPU the devices are simulated, which gives the same result: with
+            TBLIS, they run that many contractions at once on a many-core node.
     """
 
     gpu_memory: int | str | None = None
@@ -296,7 +296,8 @@ class _Site:
         itemsize: int,
         n_sites: int,
         ranks: int = 1,
-        optimize: str | PathOptimizer = DEFAULT_OPTIMIZE,
+        direct_min: int | None = None,
+        cast_bytes: int = 0,
     ) -> None:
         self.j, self.shapes, self.core_bytes, self.chi, self.e = (
             j,
@@ -305,7 +306,7 @@ class _Site:
             chi,
             itemsize,
         )
-        self.ranks, self.optimize = ranks, optimize
+        self.ranks, self.direct_min, self.cast_bytes = ranks, direct_min, cast_bytes
         self.cols = ceil(chi / ranks)
         # The slice of the cores a device uploads before gathering the rest.
         self.chunk = ceil(core_bytes / ranks) if ranks > 1 else 0
@@ -320,7 +321,7 @@ class _Site:
         self.env_bytes = self.cols * self.a * itemsize
 
     def _cores(self, prefetch: int) -> int:
-        return self.core_bytes * (1 + prefetch) + self.chunk
+        return self.core_bytes * (1 + prefetch) + self.chunk + self.cast_bytes
 
     def env(self, b: int, prefetch: int, *, staged_in: bool, staged_out: bool) -> int:
         """Bytes of one environment step on ``b`` columns."""
@@ -330,7 +331,7 @@ class _Site:
         peak = peak_elements(
             self.eqs.ltr,
             ((b, *self.left), (b, self.up, self.down), *self.shapes),
-            self.optimize,
+            self.direct_min,
         )
         return fixed + slices + peak * e
 
@@ -347,7 +348,7 @@ class _Site:
             peak_elements(
                 self.eqs.rtl_m,
                 ((b, *self.left), *self.shapes, (self.eta, *self.right)),
-                self.optimize,
+                self.direct_min,
             )
             * e
         )
@@ -393,7 +394,7 @@ class _Site:
                     *self.shapes,
                     (self.eta, *self.right),
                 ),
-                self.optimize,
+                self.direct_min,
             )
             * e
         )
@@ -407,7 +408,7 @@ class _Site:
         )
         peak = (
             peak_elements(
-                self.eqs.first, (*self.shapes, (b, *self.right)), self.optimize
+                self.eqs.first, (*self.shapes, (b, *self.right)), self.direct_min
             )
             * e
         )
@@ -499,7 +500,9 @@ class _Planner:
         """Device bytes held outside the kernels.
 
         These are the device-tier environments and, on the CPU backend, where the
-        device is the host, the output and the staging buffers as well.
+        device is the host, the output and the staging buffers as well. The output
+        and the site ring are shared by the devices, whose budgets split the host:
+        each holds its share of them.
         """
         resident = sum(
             s.env_bytes
@@ -508,7 +511,8 @@ class _Planner:
         )
         if self.budgets.unified:
             spills = any(tier == "disk" for tier in tiers[1:])
-            resident += self.out_total + self.site_ring + spills * self.env_staging
+            shared = -(-(self.out_total + self.site_ring) // self.ranks)
+            resident += shared + spills * self.env_staging
         return resident
 
     def _tiers(self, device_left: int, host_left: int) -> list[Tier]:
@@ -601,7 +605,8 @@ def make_plan(
     budgets: Budgets,
     *,
     devices: int = 1,
-    optimize: str | PathOptimizer = DEFAULT_OPTIMIZE,
+    direct_min: int | None = None,
+    cast_bytes: Sequence[int] | None = None,
 ) -> Plan:
     """Plan the batches and the environment tiers of one sweep.
 
@@ -613,8 +618,10 @@ def make_plan(
         budgets: The resolved budgets.
         devices: The number of devices the sweep is split among; each runs the
             plan on its share of the sketch columns.
-        optimize: The opt_einsum path optimizer of the kernels, whose paths the
-            batches are sized for.
+        direct_min: The `portc.utils.Backend.direct_min` of the kernels' backend:
+            the steps it runs directly copy no operand, the others may.
+        cast_bytes: For every site, the bytes of its cores cast to the working
+            dtype while the site is processed; none by default.
 
     Returns:
         The plan. Prefetching is dropped before giving up.
@@ -634,7 +641,8 @@ def make_plan(
             itemsize=itemsize,
             n_sites=n_sites,
             ranks=devices,
-            optimize=optimize,
+            direct_min=direct_min,
+            cast_bytes=cast_bytes[j] if cast_bytes is not None else 0,
         )
         for j, (shapes, core_bytes) in enumerate(zip(site_shapes, site_bytes))
     ]

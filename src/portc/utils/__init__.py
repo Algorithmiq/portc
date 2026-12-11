@@ -30,12 +30,17 @@ from ._backend import (
     use_device,
     use_stream,
 )
+from ._pairwise import BACKENDS, Backend, BackendName, Tensordot, gemm, resolve_backend
 from .linalg import cholesky_qr, thin_svd, truncated_qr
 
 __all__ = [
+    "BACKENDS",
     "Array",
+    "Backend",
+    "BackendName",
     "NullEvent",
     "NullStream",
+    "Tensordot",
     "cholesky_qr",
     "copy_into",
     "current_device",
@@ -47,12 +52,14 @@ __all__ = [
     "device_pool_limit",
     "enable_peer_access",
     "gaussian_sketch",
+    "gemm",
     "get_xp",
     "host_memory_available",
     "is_host",
     "new_stream",
     "pinned_empty",
     "release_cached_blocks",
+    "resolve_backend",
     "sketch_dtype",
     "solve_triangular",
     "thin_svd",

@@ -95,6 +95,9 @@ split over the GPUs of one node with `Resources(devices=n)` (see
 Over NVLink the efficiency stays at 95 % on four GPUs; over PCIe it falls to
 84 % on four and 73 % on eight, where the exchange of sketch blocks between GPUs
 starts to show. On Leonardo, four A100s in `complex128` run at 89 % efficiency.
+On eight H100s over NVSwitch, in `complex128` and with cuTENSOR, the same stack
+takes 1003.6 s on one GPU and 152.3 s on eight, 6.59x and 82 % efficiency (see
+the [out-of-core benchmark](https://github.com/Algorithmiq/portc/tree/main/benches/large#gpu-one-8xh100-node)).
 
 ## Application: a 127-qubit kicked Ising circuit
 

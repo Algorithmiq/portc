@@ -11,7 +11,8 @@ from math import ceil, isfinite
 from typing import TYPE_CHECKING
 
 import numpy as np
-from opt_einsum.paths import PathOptimizer, get_path_fn
+
+from .utils import BACKENDS
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -20,10 +21,10 @@ if TYPE_CHECKING:
 
 __all__ = [
     "sketch_size",
+    "validate_backend",
     "validate_chi_out",
     "validate_cutoff",
     "validate_open_boundary",
-    "validate_optimize",
 ]
 
 
@@ -95,33 +96,30 @@ def validate_cutoff(cutoff: float) -> None:
         raise ValueError(msg)
 
 
-def validate_optimize(optimize: object) -> None:
-    """Reject anything opt_einsum cannot plan every kernel with.
+def validate_backend(backend: object, device: str) -> None:
+    """Reject a contraction backend that is unknown or does not run on ``device``.
 
-    A name must resolve to an opt_einsum path optimizer, built in or added with
-    ``opt_einsum.paths.register_path_fn``. Explicit paths and booleans are refused:
-    the sweep contracts several equations, and no single path fits them all.
+    Whether a known backend loads is only checked when the sweep starts.
 
     Args:
-        optimize: The path optimizer.
+        backend: The backend name.
+        device: ``"cpu"`` or ``"gpu"``.
 
     Raises:
-        TypeError: If `optimize` is neither a name nor a ``PathOptimizer``.
-        ValueError: If `optimize` names no opt_einsum path optimizer.
+        TypeError: If `backend` is not a string.
+        ValueError: If `backend` is unknown, or TBLIS is asked for on the GPU or
+            cuTENSOR on the CPU.
     """
-    if isinstance(optimize, PathOptimizer):
-        return
-    if not isinstance(optimize, str):
-        msg = (
-            "optimize must be an opt_einsum path optimizer name or a "
-            f"PathOptimizer, got {optimize!r}."
-        )
+    if not isinstance(backend, str):
+        msg = f"backend must be a string, got {backend!r}."
         raise TypeError(msg)
-    try:
-        get_path_fn(optimize)
-    except KeyError as err:
-        msg = f"optimize names no opt_einsum path optimizer: {optimize!r}."
-        raise ValueError(msg) from err
+    if backend not in BACKENDS:
+        msg = f"Unknown backend {backend!r}; expected one of {', '.join(BACKENDS)}."
+        raise ValueError(msg)
+    native = {"cpu": "tblis", "gpu": "cutensor"}.get(device)
+    if backend in {"tblis", "cutensor"} and backend != native:
+        msg = f"The {backend} backend does not run on device={device!r}."
+        raise ValueError(msg)
 
 
 def validate_open_boundary(

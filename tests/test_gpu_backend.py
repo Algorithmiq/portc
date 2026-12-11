@@ -24,7 +24,7 @@ from portc._plan import (
     make_plan,
 )
 from portc._sites import padded_shapes, site_bytes
-from portc.utils import thin_svd
+from portc.utils import Tensordot, _pairwise, resolve_backend, thin_svd
 from portc.utils.linalg import DEVICE_SVD_MIN
 
 cupy = pytest.importorskip("cupy")
@@ -252,6 +252,11 @@ def dense_mpo(train: list[np.ndarray]) -> np.ndarray:
     return T.reshape(T.shape[0] * T.shape[1], T.shape[2] * T.shape[3])
 
 
+def gpu_direct_min() -> int | None:
+    """The `direct_min` of the backend GPU sweeps pick, for plans that size budgets."""
+    return resolve_backend("auto", cupy).direct_min
+
+
 @pytest.fixture
 def plans(monkeypatch: pytest.MonkeyPatch) -> list[Plan]:
     """Record the plan of every sweep."""
@@ -277,6 +282,7 @@ def test_gpu_tiers_and_batches_match_cpu(tmp_path, plans: list[Plan]) -> None:
         chi,
         np.complex128,
         Budgets(10**10, 10**10, 10**12, tmp_path, unified=False),
+        direct_min=gpu_direct_min(),
     )
     env = chi * 8**4 * 16  # one bulk environment
     tight = Resources(
@@ -384,6 +390,7 @@ def test_two_gpus_match_one(
         np.complex128,
         Budgets(10**10, 10**10, 10**12, tmp_path, unified=False),
         devices=2,
+        direct_min=gpu_direct_min(),
     )
     env = (chi // 2 + 1) * 8**4 * 16  # one bulk environment on one GPU
     # Checked with make_plan: one environment per GPU on the device, two in host
@@ -558,3 +565,137 @@ def test_thin_svd_matches_host_on_either_side_of_the_threshold(n: int) -> None:
     np.testing.assert_allclose(S, np.linalg.svd(host, compute_uv=False), rtol=1e-10)
     rebuilt = cupy.asnumpy((U * cupy.asarray(S)) @ Vh)
     np.testing.assert_allclose(rebuilt, host, atol=1e-10 * np.abs(host).max())
+
+
+# ----------------
+# --- cuTENSOR ---
+# ----------------
+
+
+@pytest.fixture
+def cutensor_backend() -> _pairwise.Backend:
+    """cuTENSOR, or a skip where CuPy cannot run it on this GPU."""
+    try:
+        return _pairwise._load_cutensor()
+    except (ImportError, RuntimeError) as err:
+        pytest.skip(f"cuTENSOR unavailable: {err}")
+
+
+@pytest.mark.parametrize(
+    ("dtype", "tol"),
+    [
+        (np.float32, 1e-5),
+        (np.float64, 1e-12),
+        (np.complex64, 1e-5),
+        (np.complex128, 1e-12),
+    ],
+)
+def test_cutensor_contracts_strided_operands(
+    cutensor_backend: _pairwise.Backend, dtype: type, tol: float
+) -> None:
+    """A permuted view, a batch label and a summed one, in every dtype."""
+    rng = np.random.default_rng(0)
+
+    def rand(*shape: int) -> np.ndarray:
+        x = rng.standard_normal(shape)
+        if np.dtype(dtype).kind == "c":
+            x = x + 1j * rng.standard_normal(shape)
+        return x.astype(dtype)
+
+    a, b = rand(3, 4, 5), rand(5, 6, 3)
+    view = cupy.asarray(a).transpose(2, 0, 1)
+
+    out = cutensor_backend.mult(view, cupy.asarray(b), "kij", "kli", "lij")
+
+    assert out.dtype == dtype
+    expected = np.einsum("ijk,kli->lij", a, b)
+    np.testing.assert_allclose(
+        cupy.asnumpy(out), expected, atol=tol * np.abs(expected).max()
+    )
+
+
+def test_cutensor_rejects_mixed_dtypes(cutensor_backend: _pairwise.Backend) -> None:
+    a = cupy.ones((2, 3), dtype=np.float64)
+    b = cupy.ones((3, 2), dtype=np.complex128)
+    with pytest.raises(TypeError, match="one dtype"):
+        cutensor_backend.mult(a, b, "ij", "jk", "ik")
+
+
+def test_cutensor_kernels_match_tensordot(cutensor_backend: _pairwise.Backend) -> None:
+    """The four site kernels, with every step on cuTENSOR, against GEMMs."""
+    rng = np.random.default_rng(1)
+
+    def rand(*shape: int) -> Any:
+        return cupy.asarray(
+            rng.standard_normal(shape) + 1j * rng.standard_normal(shape)
+        )
+
+    bonds, phys, batch, eta = (3, 5), 2, 4, 6
+    cores = [rand(d, d, phys, phys) for d in bonds]
+    first = [rand(1, d, phys, phys) for d in bonds]
+    env, omega = rand(batch, *bonds), rand(batch, phys, phys)
+    proj, rows = rand(eta, *bonds), rand(batch, eta, phys, phys)
+    calls = {
+        "env": lambda k: k.env(env, omega, cores),
+        "sketch": lambda k: k.sketch(env, cores, proj),
+        "project": lambda k: k.project(rows, cores, proj),
+        "first": lambda k: k.first(first, env),
+    }
+
+    for kernel, call in calls.items():
+        expected = cupy.asnumpy(call(SiteKernels(2, Tensordot())))
+        out = cupy.asnumpy(call(SiteKernels(2, cutensor_backend)))
+        np.testing.assert_allclose(
+            out, expected, atol=1e-12 * np.abs(expected).max(), err_msg=kernel
+        )
+
+
+@pytest.mark.usefixtures("fresh_backends")
+def test_auto_picks_cutensor_on_the_gpu(
+    cutensor_backend: _pairwise.Backend,  # noqa: ARG001  (skips without cuTENSOR)
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    with caplog.at_level(logging.INFO, logger="portc"):
+        backend = resolve_backend("auto", cupy)
+
+    assert backend.name == "cutensor"
+    assert "Contraction backend: cutensor (cupyx.cutensor)" in caplog.messages
+
+
+@pytest.mark.usefixtures("cutensor_backend")
+@pytest.mark.parametrize("operator", ["complex", "real"])
+def test_src_on_cutensor_matches_tensordot(operator: str) -> None:
+    """A stack on cuTENSOR gives the operator of GEMMs, also when it casts cores."""
+    rng = np.random.default_rng(5)
+    stack = [random_mpo_arrays([4, 8, 8, 4], rng) for _ in range(3)]
+    if operator == "real":
+        stack[0] = [site.real.copy() for site in stack[0]]
+
+    reference = src(*stack, chi_out=32, seed=3, device="gpu", backend="tensordot")
+    out = src(*stack, chi_out=32, seed=3, device="gpu", backend="cutensor")
+
+    assert out[0].dtype == np.complex128
+    expected = dense_mpo(reference)
+    error = np.linalg.norm(dense_mpo(out) - expected) / np.linalg.norm(expected)
+    assert error < 1e-10
+
+
+@pytest.mark.usefixtures("two_gpus", "cutensor_backend")
+def test_two_gpus_on_cutensor_match_one() -> None:
+    """CuPy keeps cuTENSOR's handles per device and thread: two ranks agree with one."""
+    rng = np.random.default_rng(6)
+    stack = [random_mpo_arrays([4, 8, 8, 4], rng) for _ in range(3)]
+
+    one = src(*stack, chi_out=31, seed=3, device="gpu", backend="cutensor")
+    two = src(
+        *stack,
+        chi_out=31,
+        seed=3,
+        device="gpu",
+        backend="cutensor",
+        resources=Resources(devices=2),
+    )
+
+    expected = dense_mpo(one)
+    error = np.linalg.norm(dense_mpo(two) - expected) / np.linalg.norm(expected)
+    assert error < 1e-10

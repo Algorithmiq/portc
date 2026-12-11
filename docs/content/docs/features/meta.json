@@ -1,4 +1,4 @@
 {
   "title": "Features",
-  "pages": ["stacks", "cutoff", "precision", "gpu", "large-problems", "logging"]
+  "pages": ["stacks", "cutoff", "precision", "gpu", "backends", "large-problems", "logging"]
 }

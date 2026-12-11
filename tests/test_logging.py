@@ -68,9 +68,14 @@ def test_calls_are_silent_by_default() -> None:
     assert result.stderr == ""
 
 
+@pytest.mark.usefixtures("fresh_backends")
 @pytest.mark.parametrize("call", ["apply", "compress"])
 def test_debug_records_reach_enabled_logger(call: str, caplog) -> None:
-    """Progress messages are emitted at DEBUG on the ``portc`` loggers."""
+    """Progress messages are emitted at DEBUG on the ``portc`` loggers.
+
+    The one exception is the choice of contraction backend, logged at INFO once per
+    process, because falling back from TBLIS or cuTENSOR costs a factor of two.
+    """
     rng = np.random.default_rng(0)
     mpo = [rng.normal(size=(2, 2, 2))]
     mpo += [rng.normal(size=(2, 2, 2, 2)) for _ in range(2)]
@@ -83,6 +88,8 @@ def test_debug_records_reach_enabled_logger(call: str, caplog) -> None:
         compress(mpo, chi_out=2, seed=0)
 
     records = [r for r in caplog.records if r.name.startswith("portc")]
+    info = [r for r in records if r.levelno != logging.DEBUG]
     assert records
-    assert all(r.levelno == logging.DEBUG for r in records)
+    assert [r.levelno for r in info] == [logging.INFO]
+    assert info[0].getMessage().startswith("Contraction backend: ")
     assert "SRC complete" in caplog.text

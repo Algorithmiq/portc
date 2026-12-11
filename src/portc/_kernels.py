@@ -5,33 +5,31 @@ of the sketch index for the environments and the sketch, a slice of the rows of
 the new projected environment otherwise. Batching never changes the result beyond
 rounding, because the sketch index and those rows are free indices of their
 contractions.
+
+A kernel runs as the pairwise steps `portc._contract.schedule` plans for its
+shapes, on the backend of the sweep (`portc.utils.resolve_backend`).
 """
 
 from __future__ import annotations
 
 from functools import cache
-from itertools import count
-from math import prod
-from typing import TYPE_CHECKING, NamedTuple, cast
+from typing import TYPE_CHECKING, NamedTuple
 
-import opt_einsum as oe
-from opt_einsum import contract_expression, get_symbol
+from array_api_compat import array_namespace
+
+from ._contract import schedule
+from .utils import Tensordot, gemm
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from opt_einsum.contract import ContractExpression
-    from opt_einsum.paths import PathOptimizer
-    from opt_einsum.typing import OptimizeKind
+    import numpy as np
 
-    from .utils import Array
+    from ._contract import Schedule, Shape
+    from .utils import Array, Backend
 
-Shape = tuple[int, ...]
-
-# The default path optimizer of the kernels. ``dp`` finds the cheapest path: on an
-# A100 it halved the projection time against ``auto``, which at large bonds also
-# plans an intermediate too big for any batch above 16 rows.
-DEFAULT_OPTIMIZE = "dp"
+# The labels of the equations, in order: enough for stacks of 19 layers.
+_SYMBOLS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 
 class Equations(NamedTuple):
@@ -50,8 +48,14 @@ def equations(depth: int) -> Equations:
     Layer ``i`` at a site carries ``(a_i, b_i, x_i, x_{i+1})``: left and right
     bonds, then its upper and lower physical legs, so that consecutive layers share
     ``x``. The output legs are ``x_0`` (up) and ``x_depth`` (down).
+
+    Raises:
+        ValueError: If the stack is too deep to label.
     """
-    symbols = map(get_symbol, count())
+    if 3 * depth + 4 > len(_SYMBOLS):
+        msg = f"Stacks of at most {(len(_SYMBOLS) - 4) // 3} layers are supported."
+        raise ValueError(msg)
+    symbols = iter(_SYMBOLS)
     sketch, eta_right, eta_left = next(symbols), next(symbols), next(symbols)
     left = "".join(next(symbols) for _ in range(depth))
     right = "".join(next(symbols) for _ in range(depth))
@@ -68,29 +72,22 @@ def equations(depth: int) -> Equations:
     )
 
 
-class _Contractions:
-    """Compiled contractions for one sweep, keyed on equation and operand shapes.
+def contract(plan: Schedule, operands: Sequence[Array], backend: Backend) -> Array:
+    """Run the steps of a schedule on ``operands`` with ``backend``.
 
-    Uniform bulk sites share one entry, so the path is planned once rather than at
-    every site. Kept per call: jagged bonds and short last batches add entries that
-    are not worth keeping.
-
-    Args:
-        optimize: The opt_einsum path optimizer.
+    Intermediates are dropped as soon as a step consumes them, so the memory in use
+    is the one `Schedule.peak` counts.
     """
-
-    def __init__(self, optimize: str | PathOptimizer) -> None:
-        self._optimize = cast("OptimizeKind", optimize)
-        self._compiled: dict[tuple[str, tuple[Shape, ...]], ContractExpression] = {}
-
-    def __call__(self, eq: str, *operands: Array) -> Array:
-        shapes = tuple(op.shape for op in operands)
-        expr = self._compiled.get((eq, shapes))
-        if expr is None:
-            expr = self._compiled[eq, shapes] = contract_expression(
-                eq, *shapes, optimize=self._optimize
-            )
-        return expr(*operands)
+    live = list(operands)
+    for step in plan.steps:
+        i, j = step.pop
+        a, b = live.pop(i), live.pop(j)
+        if step.gemm is None:
+            live.append(backend.mult(a, b, step.a, step.b, step.out))
+        else:
+            live.append(gemm(a, b, step.gemm))
+        del a, b
+    return live[0]
 
 
 class SiteKernels:
@@ -98,14 +95,48 @@ class SiteKernels:
 
     Args:
         depth: The number of layers of the stack.
-        optimize: The opt_einsum path optimizer, a name or a ``PathOptimizer``.
+        backend: How pairs of operands are contracted; GEMMs by default.
+        dtype: The working dtype, which the cores and sketches are cast to when the
+            backend needs operands of one dtype.
     """
 
     def __init__(
-        self, depth: int, optimize: str | PathOptimizer = DEFAULT_OPTIMIZE
+        self,
+        depth: int,
+        backend: Backend | None = None,
+        dtype: np.dtype | None = None,
     ) -> None:
         self.eqs = equations(depth)
-        self._contract = _Contractions(optimize)
+        self.backend = backend or Tensordot()
+        self.dtype = dtype
+
+    def _run(self, eq: str, *operands: Array) -> Array:
+        shapes = tuple(tuple(op.shape) for op in operands)
+        return contract(
+            schedule(eq, shapes, self.backend.direct_min), operands, self.backend
+        )
+
+    def prepare(self, arrays: Sequence[Array]) -> tuple[Array, ...]:
+        """Lay out a site's cores or sketch as the schedules expect them.
+
+        The schedules count copies for C-contiguous operands, so other layouts,
+        such as an adjoint MPO given as transposed views, are copied once here
+        rather than at every batch. Operands are also cast to the working dtype if
+        the backend needs it.
+
+        Args:
+            arrays: Arrays of one site, read by every batch of its kernels.
+
+        Returns:
+            The arrays, C-contiguous and cast; an array that already is comes back
+            as it is.
+        """
+        # A copy for the layout alone fits in the plan's room for the site's staged
+        # cores: only cores used as given, which leave that room empty, need one.
+        dtype = self.dtype if self.backend.uniform_dtype else None
+        return tuple(
+            array_namespace(x).ascontiguousarray(x, dtype=dtype) for x in arrays
+        )
 
     def env(self, env: Array, omega: Array, cores: Sequence[Array]) -> Array:
         """Advance a batch of sketch columns of the environment by one site.
@@ -118,7 +149,7 @@ class SiteKernels:
         Returns:
             Columns ``lo:hi`` of ``C_{j+1}``, shape ``(b, *right_bonds)``.
         """
-        return self._contract(self.eqs.ltr, env, omega, *cores)
+        return self._run(self.eqs.ltr, env, omega, *cores)
 
     def sketch(self, env: Array, cores: Sequence[Array], proj: Array) -> Array:
         """Sketch a batch of columns of the site's running core.
@@ -131,7 +162,7 @@ class SiteKernels:
         Returns:
             Columns ``lo:hi`` of the sketch, shape ``(eta, up, down, b)``.
         """
-        return self._contract(self.eqs.rtl_m, env, *cores, proj)
+        return self._run(self.eqs.rtl_m, env, *cores, proj)
 
     def project(self, eta: Array, cores: Sequence[Array], proj: Array) -> Array:
         """Project a batch of rows of the new projected environment.
@@ -144,7 +175,7 @@ class SiteKernels:
         Returns:
             Rows ``lo:hi`` of the new ``S``, shape ``(b, *left_bonds)``.
         """
-        return self._contract(self.eqs.rtl_s, eta, *cores, proj)
+        return self._run(self.eqs.rtl_s, eta, *cores, proj)
 
     def first(self, cores: Sequence[Array], proj: Array) -> Array:
         """Contract the first site with a batch of rows of ``S``.
@@ -156,44 +187,19 @@ class SiteKernels:
         Returns:
             The output core for those rows, ``(*left_bonds, b, up, down)``.
         """
-        return self._contract(self.eqs.first, *cores, proj)
+        return self._run(self.eqs.first, *cores, proj)
 
 
-@cache
-def peak_elements(
-    eq: str,
-    shapes: tuple[Shape, ...],
-    optimize: str | PathOptimizer = DEFAULT_OPTIMIZE,
-) -> int:
-    """Estimate the peak elements a contraction allocates beyond its inputs.
-
-    Walks the path `opt_einsum` picks for these shapes with ``optimize``, the one
-    `SiteKernels` runs with it.
-    Each pairwise step holds the intermediates still alive, its output and a
-    possible contiguous copy of both operands (``tensordot`` transposes them), so
-    the estimate errs on the high side. The final output is included, the inputs
-    are not.
+def peak_elements(eq: str, shapes: tuple[Shape, ...], direct_min: int | None) -> int:
+    """The peak elements a kernel allocates beyond its inputs, as it runs.
 
     Args:
-        eq: The einsum equation.
+        eq: The kernel's equation.
         shapes: The operand shapes.
-        optimize: The opt_einsum path optimizer.
+        direct_min: The backend's `Backend.direct_min`.
 
     Returns:
-        The peak number of elements.
+        `Schedule.peak` of the kernel's schedule: the final output is included, the
+        inputs are not.
     """
-    _, info = oe.contract_path(
-        eq, *shapes, shapes=True, optimize=cast("OptimizeKind", optimize)
-    )
-    sizes = info.size_dict
-    # (elements, is_intermediate) for every operand still to be contracted.
-    operands = [(prod(shape), False) for shape in shapes]
-    peak = 0
-    for step in info.contraction_list:
-        positions, einsum_str = step[0], step[2]
-        live = sum(n for n, is_tmp in operands if is_tmp)
-        popped = [operands.pop(i) for i in positions]
-        out = prod(sizes[c] for c in einsum_str.split("->")[1])
-        peak = max(peak, live + out + sum(n for n, _ in popped))
-        operands.append((out, True))
-    return peak
+    return schedule(eq, shapes, direct_min).peak

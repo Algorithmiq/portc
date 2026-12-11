@@ -30,6 +30,7 @@ def test_installed_package_metadata() -> None:
     assert set(installed.metadata.get_all("Provides-Extra") or []) == {
         "gpu-nvidia",
         "gpu-rocm",
+        "tblis",
     }
     assert portc.apply is apply
     assert portc.compress is compress

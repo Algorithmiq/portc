@@ -1,0 +1,125 @@
+---
+title: Contraction backends
+description: TBLIS on the CPU, cuTENSOR on the GPU, and the GEMM fallback.
+---
+
+Every kernel of the sweep contracts several operands at once: an environment or
+a projection, one core per layer, and a sketch. `portc` runs it as a sequence of
+pairwise steps, in the order opt_einsum's `dp` optimizer finds, the one with the
+fewest flops, and sizes every batch for the memory those steps take. A backend
+runs the steps:
+
+| Backend | Device | A step is | Install |
+|---|---|---|---|
+| `tblis` | CPU | one call to [TBLIS](https://github.com/MatthewsResearchGroup/tblis), which reads the operands through their strides | `portc[tblis]` |
+| `cutensor` | NVIDIA GPU | one call to [cuTENSOR](https://docs.nvidia.com/cuda/cutensor/), through CuPy | `portc[gpu-nvidia]` |
+| `tensordot` | any | a `matmul`, after permuting each operand into a matrix | always there |
+
+The `tensordot` backend copies an operand whenever its permutation is not a view.
+The planner lays every step out to copy as little as it can and counts what
+remains, so TBLIS and cuTENSOR, which copy nothing, get larger batches from the
+same memory budget. All backends give the same result up to rounding.
+
+On a 256-core AMD EPYC node, at bonds of 1000 and 2000 in `M`, `tensordot` ran
+1.6-2.2x faster than portc 0.6 did with opt_einsum, and TBLIS 1-3% faster than
+`tensordot` with 16-21% less memory. At a bond of 4000, TBLIS ran the sketch and
+projection kernels 12-15% faster, with a third less memory, and a 50-site sweep
+1.30x faster than 0.6, where `tensordot` ran 1.20x faster. See the
+[out-of-core benchmark](https://github.com/Algorithmiq/portc/tree/main/benches/large#cpu-one-arrhenius-node).
+
+On H100 GPUs, in complex128, cuTENSOR ran a 50-site sweep with a bond of 1000
+1.22-1.37x faster than portc 0.6 on one and eight GPUs, and one with a bond of
+4000 1.40x faster on eight; `tensordot` ran 1.09-1.16x faster. Most of
+cuTENSOR's lead comes from its complex GEMMs, which take three real products
+instead of four, so real dtypes gain less. See the
+[out-of-core benchmark](https://github.com/Algorithmiq/portc/tree/main/benches/large#gpu-one-8xh100-node).
+
+## Choosing a backend
+
+`src`, `apply` and `compress` take `backend`, `"auto"` by default, which picks
+the backend of the device, TBLIS or cuTENSOR, when it loads and `tensordot`
+otherwise. ROCm has no such backend, so `"auto"` picks `tensordot` there. The
+choice is made once per process and device kind, and logged at `INFO` with its
+reason (see [Logging](/features/logging)):
+
+```text
+Contraction backend: tblis (.../pytblis.libs/libtblis-bd980ccd.so)
+Contraction backend: tensordot (tblis unavailable: No libtblis found: install
+portc[tblis] or set PORTC_TBLIS_LIB.). Its transposed copies take memory and time
+at large bonds.
+```
+
+Naming a backend makes it a requirement rather than a preference:
+`backend="tblis"` raises `ImportError` when TBLIS does not load, and a backend of
+the other device, such as `"cutensor"` with `device="cpu"`, raises `ValueError`.
+`"tensordot"` always runs:
+
+```python
+import numpy as np
+
+from portc import compress
+
+rng = np.random.default_rng(0)
+mps = [
+    rng.standard_normal((8, 2)),
+    rng.standard_normal((8, 8, 2)),
+    rng.standard_normal((8, 2)),
+]
+out = compress(mps, chi_out=4, backend="tensordot")
+```
+
+## TBLIS on the CPU
+
+```bash
+uv pip install "portc[tblis]"
+```
+
+The extra installs the [pytblis](https://pypi.org/project/pytblis/) wheel,
+available for Linux and macOS on Apple silicon; `portc` uses only the `libtblis`
+inside it, through `ctypes`. To use another build, set `PORTC_TBLIS_LIB` to its
+path, which then replaces the search. A library must pass a self-test of the four
+floating-point types when it loads; the search moves on past one that fails it or
+lacks TBLIS's functions, such as an older TBLIS installed on the system.
+
+TBLIS contracts operands of a single dtype, so with this backend the sweep casts
+the cores and the sketch to the working dtype as each site is read, for example a
+real MPO applied to a complex MPS. Steps whose operands all have fewer than
+$2^{20}$ elements run as GEMMs, where the copies cost less than starting TBLIS's
+threads.
+
+### Threads
+
+- TBLIS runs every contraction on a team of `TBLIS_NUM_THREADS` or
+  `OMP_NUM_THREADS` threads, every core by default.
+- A single contraction stops scaling at about 64 threads. On a node with more
+  cores, split the sweep among simulated devices with `Resources(devices=n)`
+  (see [Large problems](/features/large-problems#several-gpus)): `n` contractions
+  run at once, and unless one of the two variables sets the team size, each team
+  gets a share of the cores. The measurements on a 256-core node used 16 devices
+  of 16 threads.
+- Leave `OMP_PROC_BIND` and `OMP_PLACES` unset. With threads bound to cores, the
+  teams' spin barriers stall, and a tiny contraction took 35 s. `portc` warns when
+  it picks TBLIS with either set.
+
+### AMD Zen 5
+
+The BLIS kernels that TBLIS ships with predate AMD Zen 5. On those processors they
+fall back to generic code, about 6 times slower. When `BLIS_ARCH_TYPE` is unset,
+`portc` sets it to `skx`, the AVX-512 kernels, while it loads TBLIS on AMD
+processors of family 1Ah or later with AVX-512, and the log line shows it. Set the
+variable yourself to choose otherwise, but not to `skx` on Zen 4: BLIS picks
+faster kernels there by itself, and `skx` ran 4.5 times slower on a Zen 4 laptop.
+
+## cuTENSOR on the GPU
+
+The `gpu-nvidia` extra installs cuTENSOR (`cutensor-cu13`) next to CuPy, which
+loads it. Every step runs on cuTENSOR, on the sweep's stream. CuPy caches the
+plan of every shape, per device and thread, and takes cuTENSOR's workspace from
+its memory pool. The plan does not count that workspace; on an H100 the pool
+rose up to 2 GB above the planned peak, on cuTENSOR and `tensordot` alike.
+
+## Benchmarks
+
+`benches/large/bench_backends.py` times every kernel, and with `--steps` every
+step, on each backend, and runs whole sweeps to compare their outputs; see the
+[out-of-core benchmark](https://github.com/Algorithmiq/portc/tree/main/benches/large#contraction-backends).

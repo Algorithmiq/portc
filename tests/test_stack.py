@@ -7,7 +7,6 @@ import threading
 from functools import reduce
 
 import numpy as np
-import opt_einsum as oe
 import pytest
 
 import portc._sweep as sweep_module
@@ -17,6 +16,7 @@ from portc._kernels import SiteKernels
 from portc._plan import make_plan
 from portc._sweep import sweep
 from portc._tensor_train import pad
+from portc.utils._pairwise import TblisBackend
 
 # -------------
 # --- Utils ---
@@ -445,55 +445,75 @@ def test_src_validates_the_stack(rng):
         src(*make_stack("psi A psi", rng), chi_out=4)
 
 
-# -------------------------
-# --- Contraction paths ---
-# -------------------------
+# ----------------------------
+# --- Contraction backends ---
+# ----------------------------
 
 
-@pytest.mark.parametrize(
-    "optimize", ["auto", "greedy", oe.DynamicProgramming(minimize="size")]
-)
+@pytest.fixture(params=["tensordot", "tblis"])
+def backend(request, monkeypatch, fresh_backends):  # noqa: ARG001
+    """A backend name, run on every step however small."""
+    if request.param == "tblis":
+        request.getfixturevalue("tblis_backend")  # skips where TBLIS does not load
+        monkeypatch.setattr(TblisBackend, "direct_min", 0)
+    return request.param
+
+
 @pytest.mark.parametrize("spec", ["A B psi", "A B C", "phi A B"])
-def test_optimizer_does_not_change_the_result(spec, optimize, rng):
+def test_backends_give_the_same_result(spec, backend, rng):
     stack = make_stack(spec, rng)
 
-    default = src(*stack, chi_out=4, seed=7)
-    other = src(*stack, chi_out=4, seed=7, optimize=optimize)
+    reference = src(*stack, chi_out=4, seed=7, backend="tensordot")
+    other = src(*stack, chi_out=4, seed=7, backend=backend)
 
-    assert rel_error(other, dense(default)) < 1e-10
+    assert rel_error(other, dense(reference)) < 1e-10
 
 
-def test_registered_optimizer_is_used(rng, monkeypatch):
-    calls = []
+def test_backends_agree_on_mixed_dtypes(backend, rng):
+    # A real operator on a complex state: TBLIS needs the cores cast first.
+    A = [site.real.copy() for site in random_mpo([2, 3, 1, 2], rng)]
+    psi = random_mps([3, 2, 4, 3], rng)
 
-    def counting_greedy(*args, **kwargs):
-        calls.append(1)
-        return oe.paths.greedy(*args, **kwargs)
+    reference = src(A, psi, chi_out=CHI_EXACT, seed=3, backend="tensordot")
+    other = src(A, psi, chi_out=CHI_EXACT, seed=3, backend=backend)
 
-    # What opt_einsum.paths.register_path_fn does, undone after the test.
-    monkeypatch.setitem(oe.paths._PATH_OPTIONS, "src-test-greedy", counting_greedy)
+    assert other[0].dtype == np.complex128
+    assert rel_error(other, dense(reference)) < 1e-10
+    assert rel_error(other, dense_stack(A, psi)) < 1e-10
+
+
+def test_backends_agree_across_simulated_devices(backend, rng):
     stack = make_stack("A B psi", rng)
 
-    out = src(*stack, chi_out=CHI_EXACT, optimize="src-test-greedy")
+    reference = src(*stack, chi_out=4, seed=7, backend="tensordot")
+    other = src(
+        *stack, chi_out=4, seed=7, backend=backend, resources=Resources(devices=3)
+    )
 
-    assert calls
-    assert rel_error(out, dense_stack(*stack)) < 1e-10
+    assert rel_error(other, dense(reference)) < 1e-10
 
 
 @pytest.mark.parametrize(
-    ("optimize", "error"),
-    [("fastest", ValueError), (True, TypeError), ([(0, 1), (0, 1)], TypeError)],
+    "case",
+    [
+        ("fastest", "cpu", ValueError, "Unknown backend"),
+        (True, "cpu", TypeError, "backend must be a string"),
+        ("cutensor", "cpu", ValueError, "does not run on device='cpu'"),
+        ("tblis", "gpu", ValueError, "does not run on device='gpu'"),
+    ],
 )
 @pytest.mark.parametrize("entry", ["src", "apply", "compress"])
-def test_invalid_optimizer_raises(entry, optimize, error, rng):
+def test_invalid_backend_raises(entry, case, rng):
+    backend, device, error, match = case
     A, psi = make_stack("A psi", rng)
+    kwargs = {"backend": backend, "device": device}
     call = {
-        "src": lambda: src(A, psi, chi_out=4, optimize=optimize),
-        "apply": lambda: apply(A, psi, 4, optimize=optimize),
-        "compress": lambda: compress(psi, 4, optimize=optimize),
+        "src": lambda: src(A, psi, chi_out=4, **kwargs),
+        "apply": lambda: apply(A, psi, 4, **kwargs),
+        "compress": lambda: compress(psi, 4, **kwargs),
     }[entry]
 
-    with pytest.raises(error, match="optimize"):
+    with pytest.raises(error, match=match):
         call()
 
 
