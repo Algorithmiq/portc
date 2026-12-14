@@ -418,13 +418,15 @@ class _Site:
 def _largest_batch(cost: Callable[[int], int], limit: int, avail: int) -> int:
     """Return the largest batch in ``[1, limit]`` whose cost fits, or 0.
 
-    Binary search on the evaluated costs; the result is always a batch whose cost
-    was checked. Batches of at least `GEMM_MULTIPLE` are rounded down to a multiple
-    of it when that still fits.
+    Binary search on the evaluated costs, which grow with the batch; the result is
+    always a batch whose cost was checked. Batches of at least `GEMM_MULTIPLE` are
+    rounded down to a multiple of it when that still fits.
     """
     if cost(1) > avail:
         return 0
-    lo, hi = 1, limit
+    # Where the whole range fits, the search would end at ``limit`` anyway: small
+    # calls, whose planning can outweigh their contractions, skip it.
+    lo, hi = (limit, limit) if cost(limit) <= avail else (1, limit - 1)
     while lo < hi:
         mid = (lo + hi + 1) // 2
         if cost(mid) <= avail:

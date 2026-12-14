@@ -219,7 +219,6 @@ def sweep(
     work = np.result_type(dtype, *(site.dtype for layer in layers for site in layer))
     group = DeviceGroup(device, resources.devices if resources else None)
     contractor = resolve_backend(backend, group.xp)
-    contractor.configure(group.size)
     budgets = resolve_budgets(resources, group)
     plan = make_plan(
         shapes,
@@ -262,18 +261,19 @@ def sweep(
         depth=len(layers),
         backend=contractor,
     )
-    with SiteSource(
-        layers, sweep_order(len(shapes)), depth=plan.prefetch, group=group
-    ) as source:
-        eta = group.run(lambda rank: sweep_.run(rank, source))[0]
-    assert eta is not None  # noqa: S101  (rank 0 returns the cores)
-    if truncate_to is not None:
-        xp = group.xp
-        with (
-            use_device(xp, group.devices[0]),
-            device_pool_limit(xp, budgets.device_cap),
-        ):
-            eta = _truncate(eta, truncate_to, cutoff, group)
+    with contractor.configure(group.size):
+        with SiteSource(
+            layers, sweep_order(len(shapes)), depth=plan.prefetch, group=group
+        ) as source:
+            eta = group.run(lambda rank: sweep_.run(rank, source))[0]
+        assert eta is not None  # noqa: S101  (rank 0 returns the cores)
+        if truncate_to is not None:
+            xp = group.xp
+            with (
+                use_device(xp, group.devices[0]),
+                device_pool_limit(xp, budgets.device_cap),
+            ):
+                eta = _truncate(eta, truncate_to, cutoff, group)
     return [to_numpy(site) for site in unpad(eta, kind)]
 
 

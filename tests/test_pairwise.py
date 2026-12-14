@@ -87,16 +87,77 @@ def test_tblis_threads_are_shared_among_ranks_of_each_sweep(tblis_backend, monke
     library = tblis_backend.tblis
     before = library.get_num_threads()
     try:
-        tblis_backend.configure(2)
-        assert library.get_num_threads() == max(1, library.default_threads // 2)
-        tblis_backend.configure(1)  # a later sweep on one device gets them back
-        assert library.get_num_threads() == library.default_threads
+        with tblis_backend.configure(2):
+            assert library.get_num_threads() == max(1, library.default_threads // 2)
+        with tblis_backend.configure(1):  # a later sweep on one device gets all
+            assert library.get_num_threads() == library.default_threads
         monkeypatch.setenv("OMP_NUM_THREADS", "3")
         library.set_num_threads(before)
-        tblis_backend.configure(2)
-        assert library.get_num_threads() == before
+        with tblis_backend.configure(2):
+            assert library.get_num_threads() == before
     finally:
         library.set_num_threads(before)
+
+
+class FakeBlas:
+    def __init__(self, num_threads):
+        self.num_threads = num_threads
+
+    def set_num_threads(self, n):
+        self.num_threads = n
+
+
+def test_blas_threads_are_lowered_to_tblis_for_the_sweep(tblis_backend, monkeypatch):
+    monkeypatch.delenv("TBLIS_NUM_THREADS", raising=False)
+    monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+    libs = [FakeBlas(10**4), FakeBlas(1)]
+    controller = type("Controller", (), {"lib_controllers": libs})()
+    monkeypatch.setattr(_pairwise, "_blas_controller", lambda: controller)
+    library = tblis_backend.tblis
+    before = library.get_num_threads()
+    try:
+        with tblis_backend.configure(2):
+            assert libs[0].num_threads == library.get_num_threads()
+            assert libs[1].num_threads == 1  # never raised
+        assert [lib.num_threads for lib in libs] == [10**4, 1]
+
+        monkeypatch.setenv("TBLIS_NUM_THREADS", "4")
+        with tblis_backend.configure(2):
+            assert libs[0].num_threads == 10**4  # the user chose the threads
+    finally:
+        library.set_num_threads(before)
+
+
+def test_blas_threads_are_restored_when_the_sweep_fails(monkeypatch):
+    lib = FakeBlas(64)
+    controller = type("Controller", (), {"lib_controllers": [lib]})()
+    monkeypatch.setattr(_pairwise, "_blas_controller", lambda: controller)
+
+    def sweep():
+        with _pairwise._blas_threads_at_most(8):
+            assert lib.num_threads == 8
+            raise RuntimeError
+
+    with pytest.raises(RuntimeError):
+        sweep()
+    assert lib.num_threads == 64
+
+
+def test_numpy_blas_is_lowered_for_real():
+    threadpoolctl = pytest.importorskip("threadpoolctl")
+    controller = _pairwise._blas_controller()
+    if controller is None or not controller.lib_controllers:
+        pytest.skip("threadpoolctl finds no BLAS library")
+    before = [lib["num_threads"] for lib in threadpoolctl.threadpool_info()]
+
+    with _pairwise._blas_threads_at_most(1):
+        assert all(
+            lib["num_threads"] == 1
+            for lib in threadpoolctl.threadpool_info()
+            if lib["user_api"] == "blas"
+        )
+
+    assert [lib["num_threads"] for lib in threadpoolctl.threadpool_info()] == before
 
 
 @pytest.mark.parametrize(
@@ -243,6 +304,21 @@ def test_thread_binding_draws_a_warning(monkeypatch, caplog):
     resolve_backend("tblis", xp)
 
     assert "OMP_PROC_BIND or OMP_PLACES is set" in caplog.text
+
+
+@pytest.mark.usefixtures("tblis_backend", "fresh_backends")
+@pytest.mark.parametrize("threads", [None, "4"])
+def test_missing_threadpoolctl_draws_a_warning(monkeypatch, caplog, threads):
+    monkeypatch.delenv("TBLIS_NUM_THREADS", raising=False)
+    monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+    if threads:
+        monkeypatch.setenv("OMP_NUM_THREADS", threads)
+    monkeypatch.setattr(_pairwise, "_blas_controller", lambda: None)
+    caplog.set_level(logging.WARNING, logger="portc")
+
+    resolve_backend("tblis", xp)
+
+    assert ("threadpoolctl is not installed" in caplog.text) == (threads is None)
 
 
 def test_base_backend_has_no_direct_contraction():

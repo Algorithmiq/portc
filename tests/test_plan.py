@@ -13,6 +13,7 @@ from portc._plan import (
     GEMM_MULTIPLE,
     PREFERRED_BATCH,
     Budgets,
+    _largest_batch,
     make_plan,
     parse_size,
     resolve_budgets,
@@ -192,6 +193,32 @@ def test_tight_budget_shrinks_batches_to_gemm_multiples():
     assert min(batches) < chi
     assert all(b % GEMM_MULTIPLE == 0 for b in batches if b >= GEMM_MULTIPLE)
     assert tight.device_peak <= loose.device_peak // 4
+
+
+@pytest.mark.parametrize("limit", [1, 7, 31, 32, 100, 512])
+@pytest.mark.parametrize("avail", [0, 5, 40, 99, 160, 10**6])
+def test_largest_batch_is_the_largest_that_fits(limit, avail):
+    def cost(b):
+        return 3 * b + b * b // 50  # grows with the batch, like the planner's costs
+
+    fits = [b for b in range(1, limit + 1) if cost(b) <= avail]
+    best = max(fits, default=0)
+    rounded = best - best % GEMM_MULTIPLE
+    if best >= GEMM_MULTIPLE and cost(rounded) <= avail:
+        best = rounded
+
+    assert _largest_batch(cost, limit, avail) == best
+
+
+def test_largest_batch_skips_the_search_when_everything_fits():
+    calls = []
+
+    def cost(b):
+        calls.append(b)
+        return b
+
+    assert _largest_batch(cost, 512, 512) == 512
+    assert calls == [1, 512]
 
 
 def test_tiers_go_newest_first():

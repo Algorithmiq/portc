@@ -76,7 +76,8 @@ uv pip install "portc[tblis]"
 
 The extra installs the [pytblis](https://pypi.org/project/pytblis/) wheel,
 available for Linux and macOS on Apple silicon; `portc` uses only the `libtblis`
-inside it, through `ctypes`. To use another build, set `PORTC_TBLIS_LIB` to its
+inside it, through `ctypes`. It also installs `threadpoolctl` (see
+[Threads](#threads)). To use another build, set `PORTC_TBLIS_LIB` to its
 path, which then replaces the search. A library must pass a self-test of the four
 floating-point types when it loads; the search moves on past one that fails it or
 lacks TBLIS's functions, such as an older TBLIS installed on the system.
@@ -97,6 +98,14 @@ threads.
   run at once, and unless one of the two variables sets the team size, each team
   gets a share of the cores. The measurements on a 256-core node used 16 devices
   of 16 threads.
+- NumPy's BLAS runs the small steps, the QR and the SVD. During a sweep, `portc`
+  lowers its threads to those of a TBLIS team unless one of the two variables is
+  set, and restores them afterwards. OpenBLAS starts one thread per logical CPU,
+  twice the cores with SMT, and its idle threads spin on the cores TBLIS needs: on
+  an 8-core laptop, sweeps took 3 times as long as with the `tensordot` backend,
+  and 4 times as long as with the limit. This uses `threadpoolctl`, which the `tblis` extra installs; without
+  it `portc` logs a warning, and setting `OPENBLAS_NUM_THREADS` to the number of
+  cores does the same.
 - Leave `OMP_PROC_BIND` and `OMP_PLACES` unset. With threads bound to cores, the
   teams' spin barriers stall, and a tiny contraction took 35 s. `portc` warns when
   it picks TBLIS with either set.

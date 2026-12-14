@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import logging
 import os
+from contextlib import contextmanager, nullcontext
 from functools import cache
 from typing import TYPE_CHECKING, Literal, get_args
 
@@ -23,7 +24,11 @@ from array_api_compat import array_namespace
 from ._backend import is_host
 
 if TYPE_CHECKING:
+    from collections.abc import Generator
+    from contextlib import AbstractContextManager
     from types import ModuleType
+
+    from threadpoolctl import ThreadpoolController
 
     from portc._contract import Gemm
 
@@ -59,8 +64,14 @@ class Backend:
         """Contract ``a[la]`` with ``b[lb]`` into a new array ``c[lc]``."""
         raise NotImplementedError
 
-    def configure(self, ranks: int) -> None:
-        """Prepare for a sweep whose ``ranks`` devices contract concurrently."""
+    def configure(self, ranks: int) -> AbstractContextManager[object]:
+        """Prepare for a sweep whose ``ranks`` devices contract concurrently.
+
+        Returns:
+            A context manager to hold for the sweep.
+        """
+        del ranks
+        return nullcontext()
 
 
 class Tensordot(Backend):
@@ -85,18 +96,28 @@ class TblisBackend(Backend):
         """Contract with ``tblis_tensor_mult``; the GIL is released meanwhile."""
         return self.tblis.mult(a, b, la, lb, lc)
 
-    def configure(self, ranks: int) -> None:
+    @contextmanager
+    def configure(self, ranks: int) -> Generator[None]:
         """Share TBLIS's threads among the ranks, unless the environment sets them.
 
         TBLIS runs every call on its own team of threads. With several simulated
         devices the calls are concurrent, so each team gets a share of the cores
         TBLIS would use for one call; a sweep on one device gets them all. The
         setting is global, so every sweep sets it again.
+
+        The BLAS libraries the small steps, the QR and the SVD run on get at most
+        as many threads while the context is held. OpenBLAS starts one per logical
+        CPU, twice the cores with SMT, and its idle threads spin on the cores
+        TBLIS's team needs: sweeps took 3 times as long as with GEMMs alone.
         """
-        if not _threads_from_environment():
-            threads = max(1, self.tblis.default_threads // ranks)
-            self.tblis.set_num_threads(threads)
-            logger.debug("TBLIS: %d threads for each of %d ranks", threads, ranks)
+        if _threads_from_environment():
+            yield
+            return
+        threads = max(1, self.tblis.default_threads // ranks)
+        self.tblis.set_num_threads(threads)
+        logger.debug("TBLIS: %d threads for each of %d ranks", threads, ranks)
+        with _blas_threads_at_most(threads):
+            yield
 
 
 class CutensorBackend(Backend):
@@ -167,6 +188,39 @@ def _threads_from_environment() -> bool:
     return any(os.environ.get(v) for v in ("TBLIS_NUM_THREADS", "OMP_NUM_THREADS"))
 
 
+@contextmanager
+def _blas_threads_at_most(n: int) -> Generator[None]:
+    """Lower every loaded BLAS library's thread count to ``n`` until the exit.
+
+    Counts already at most ``n``, for example set by ``OPENBLAS_NUM_THREADS``, are
+    left alone. Without ``threadpoolctl`` nothing changes; `_resolve` warns then.
+    """
+    controller = _blas_controller()
+    lowered = [
+        (lib, lib.num_threads)
+        for lib in (controller.lib_controllers if controller is not None else ())
+        if lib.num_threads > n
+    ]
+    for lib, _ in lowered:
+        lib.set_num_threads(n)
+    try:
+        yield
+    finally:
+        for lib, before in lowered:
+            lib.set_num_threads(before)
+
+
+@cache
+def _blas_controller() -> ThreadpoolController | None:
+    # Cached: finding the libraries walks every loaded one, too slow for each sweep
+    # of a small call. NumPy's BLAS is loaded with NumPy, before the first sweep.
+    try:
+        from threadpoolctl import ThreadpoolController  # noqa: PLC0415  (optional)
+    except ImportError:
+        return None
+    return ThreadpoolController().select(user_api="blas")
+
+
 def resolve_backend(name: str, xp: ModuleType) -> Backend:
     """Return the backend for ``name`` on the device of ``xp``.
 
@@ -219,6 +273,17 @@ def _resolve(name: str, device: str) -> Backend:
         logger.warning(
             "OMP_PROC_BIND or OMP_PLACES is set: TBLIS's thread teams can stall "
             "when bound to cores. Unset them for the TBLIS backend."
+        )
+    if (
+        native == "tblis"
+        and not _threads_from_environment()
+        and _blas_controller() is None
+    ):
+        logger.warning(
+            "threadpoolctl is not installed, so portc cannot limit NumPy's BLAS "
+            "threads while TBLIS runs: OpenBLAS's threads, one per logical CPU, can "
+            "make TBLIS several times slower. Install portc[tblis], or set "
+            "OPENBLAS_NUM_THREADS to the number of cores."
         )
     return backend
 

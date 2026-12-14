@@ -41,9 +41,11 @@ dependencies = ["array-api-compat>=1.12", "numpy>=2.0,<3"]
 gpu-nvidia = ["cupy-cuda13x[ctk]>=14", "cutensor-cu13>=2,<3"]
 gpu-rocm = ["cupy>=14.1.1"]
 # The CPU contraction backend: portc loads the libtblis this wheel bundles, which
-# exists for Linux (x86-64, aarch64) and Apple silicon only.
+# exists for Linux (x86-64, aarch64) and Apple silicon only. threadpoolctl limits
+# NumPy's BLAS threads while TBLIS runs; 3.5 is the first to find scipy-openblas.
 tblis = [
   "pytblis>=0.0.16; sys_platform == 'linux' or (sys_platform == 'darwin' and platform_machine == 'arm64')",
+  "threadpoolctl>=3.5",
 ]
 
 
@@ -275,9 +277,15 @@ required-imports = ["from __future__ import annotations"]
 python-version = "3.11"
 
 [tool.ty.analysis]
-# Optional GPU dependencies, imported lazily in `utils._backend` and
-# `utils._pairwise` (cuda-pathfinder comes with CuPy).
-allowed-unresolved-imports = ["cupy", "cupyx", "cupyx.**", "cuda.pathfinder"]
+# Optional dependencies, imported lazily in `utils._backend` and `utils._pairwise`:
+# the GPU ones (cuda-pathfinder comes with CuPy) and threadpoolctl.
+allowed-unresolved-imports = [
+  "cupy",
+  "cupyx",
+  "cupyx.**",
+  "cuda.pathfinder",
+  "threadpoolctl",
+]
 
 [tool.ty.src]
 include = ["src/portc", "tests"]
