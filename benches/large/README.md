@@ -51,6 +51,205 @@ down to about `sqrt(eps)`, near `1.5e-8` in complex128, so it cannot show `1e-10
 `QR distance` sweeps a QR over the MPO `a - b` (the direct sum of the two outputs)
 and resolves differences down to rounding; the acceptance applies to it.
 
+## Contraction backends
+
+`bench_backends.py` compares the backends that contract the kernels' pairwise
+steps (see [Contraction backends](https://algorithmiq.github.io/portc/features/backends)),
+on the CPU or the GPU:
+
+```bash
+# Each kernel at the reference shapes, with tensordot and cuTENSOR, step by step.
+uv run python benches/large/bench_backends.py kernels --device gpu --steps
+
+# The same on the CPU, with TBLIS, at a smaller bond.
+uv run python benches/large/bench_backends.py kernels --device cpu \
+    --bonds 4 4 1000 4 --eta 500 --steps
+
+# Three sweeps of a stack per backend, then the QR distance of their outputs.
+for b in tensordot cutensor; do
+    uv run python benches/large/bench_backends.py sweep /local/medium \
+        --backend $b --save-dir /local/out
+done
+uv run python benches/large/bench_backends.py distance /local/out \
+    --reference tensordot --other cutensor
+```
+
+`kernels` records, for each kernel, batch and backend, the median time, the
+planned and the measured peak beyond the inputs (CuPy's pool on the GPU,
+`tracemalloc` on the CPU), and the relative difference to the first backend's
+output; with `--steps`, the time of every pairwise step and whether it ran
+directly or as a GEMM, with the elements that GEMM copied. On the GPU every call
+and step is an NVTX range, so `nsys profile -t cuda,nvtx,cublas` names them.
+`bench_large.py run` and `scaling` take `--backend` as well.
+
+### CPU: one Arrhenius node
+
+2x AMD EPYC 9755 (Zen 5, 256 cores, 755 GB), FlexiBLAS with AOCL, the stock
+pytblis 0.0.16 `libtblis` (loaded with `BLIS_ARCH_TYPE=skx`), no thread binding.
+The sweep is split among 16 simulated devices with 16 threads each
+(`Resources(devices=16)`, `OMP_NUM_THREADS=16`). Stacks are drawn as `generate`
+draws them, held in memory; complex128, 4 layers, physical legs 4.
+
+End to end, against portc 0.6 (`origin/main`, opt_einsum `dp`), each variant run
+twice, interleaved (main, tensordot, tblis, tblis, tensordot, main), mean:
+
+| Sites, `D_M`, `chi_out` | 0.6 (s) | `tensordot` (s) | `tblis` (s) | Speed-up `tensordot` / `tblis` | Max RSS 0.6 / `tensordot` / `tblis` (GB) | QR distance to 0.6, `tensordot` / `tblis` |
+|---|---|---|---|---|---|---|
+| 10, 1000, 500 | 60.3 | 26.9 | 26.0 | 2.24x / 2.31x | 43.3 / 42.2 / 33.2 | 7.9e-15 / 8.7e-15 |
+| 6, 2000, 1024 | 145.7 | 89.9 | 87.5 | 1.62x / 1.67x | 151.1 / 137.9 / 115.9 | 4.7e-15 / 5.1e-15 |
+
+- Most of the gain over 0.6 is in `tensordot` already: its steps are laid out to
+  copy as little as they can, and the environment kernel's batched step is a
+  `matmul` rather than an `einsum` that NumPy ran on one thread. TBLIS adds 1-3%
+  and uses 16-21% less memory.
+- All variants plan the same batches; the repeats agree within 2%.
+
+`kernels --steps` at the reference shapes, `D = (4, 4, 4000, 4)`, `eta = 2000`, in
+16 concurrent processes of 16 threads, two timed calls each, no warm-up beyond the
+untimed call that measures the peak. Throughput of the node, from the mean over
+the processes of their median times; peak beyond the inputs, per process:
+
+| Kernel | Batch | `tensordot` (TFLOP/s) | `tblis` (TFLOP/s) | Peak `tensordot` / `tblis` (GB) |
+|---|---|---|---|---|
+| sketch | 48 | 12.1 | 13.9 | 9.4 / 6.3 |
+| project | 16 | 14.7 | 16.5 | 3.1 / 2.1 |
+| env | 64 | 13.8 | 11.0 | 12.7 / 8.4 |
+
+- Most of each kernel's time is in the steps through the core of `M` and the
+  projected environment. On TBLIS the sketch's last one is 35% faster and its
+  first 13% slower; the others are within 8%. The steps through the small cores
+  run 3-5x faster on TBLIS, which does not copy their operands.
+- The environment kernel took 21% longer on TBLIS as a whole, although its
+  steps, timed one by one in the same processes, add up to 5% less than on
+  `tensordot` (9.85 against 10.37 s). The processes drift apart over a run, so
+  kernels timed at the same moment compete with different work; this one is not
+  settled.
+- The measured peaks equal the planned ones.
+
+At the reference size, 50 sites, `D_M = 4000`, `chi_out = 2000`, on a fat node
+(2x AMD EPYC 9745, 3 TB) with the same settings and every environment in memory,
+one sweep per backend, against the 0.6 run of 9 December 2026 on the same node
+type (`bench/arrhenius-cpu`). The two branch runs ran at the same time, on two
+nodes:
+
+| Variant | Time (s) | Speed-up | Left-to-right (s) | Right-to-left (s) | Host peak (GB) |
+|---|---|---|---|---|---|
+| 0.6 | 10154.5 | 1.00x | 2757.6 | 7396.8 | 1060.5 |
+| `tensordot` | 8496.9 | 1.20x | 1767.7 | 6733.7 | 985.2 |
+| `tblis` | 7835.3 | 1.30x | 1855.2 | 5985.7 | 944.2 |
+
+- TBLIS takes 11% less time than `tensordot` in the right-to-left pass, the
+  sketches and projections, and 5% more in the left-to-right pass, as the
+  environment kernel did in the table of kernels above.
+- Each device waited about 470 s for the input cores, against 31 s in the 0.6 run.
+  The stack is read from the project file system, whose load was not controlled,
+  so part of the remaining time may be I/O.
+- These runs predate the planner's preferred batch of 128, which leaves their
+  plan unchanged: every environment fits in memory either way.
+
+### GPU: one 8xH100 node
+
+A Nebius node: 8 H100 80GB SXM on NVSwitch, driver 570 (CUDA 12.8), 2x Xeon
+Platinum 8468, 1.5 TB of RAM. CUDA 13 needs driver 580, so both trees run CuPy
+14.2.0 on the CUDA 12.8 wheels (`cupy-cuda12x[ctk]` with `cuda-toolkit==12.8.*`),
+and the branch adds cuTENSOR 2.9.0 (`cutensor-cu12`). Complex128, stacks on the
+boot disk.
+
+End to end, 50 sites, `D_M = 1000`, `chi_out = 500`, against portc 0.6
+(`origin/main`). Each variant runs twice, interleaved (main, tensordot, cutensor,
+cutensor, tensordot, main), each run a process with two sweeps; the mean of the
+second sweeps, after CuPy's and cuTENSOR's warm-up:
+
+| GPUs | 0.6 (s) | `tensordot` (s) | `cutensor` (s) | Speed-up `tensordot` / `cutensor` | Pool 0.6 / `tensordot` / `cutensor` (GB) | QR distance to 0.6, `tensordot` / `cutensor` |
+|---|---|---|---|---|---|---|
+| 1 | 26.10 | 23.87 | 19.09 | 1.09x / 1.37x | 56.6 / 56.6 / 48.2 | 4.0e-13 / 4.5e-13 |
+| 8 | 5.75 | 5.14 | 4.71 | 1.12x / 1.22x | 6.6 / 6.6 / 6.2 | 3.2e-13 / 4.1e-13 |
+
+- The repeats agree within 6%, and no sweep split a batch for lack of memory.
+- The first sweep of a process takes 0.4-1.7 s longer.
+
+`kernels --steps` at the reference shapes on one H100, two warm-up calls, median
+of five:
+
+| Kernel | Batch | `tensordot` (TFLOP/s) | `cutensor` (TFLOP/s) | Peak `tensordot` / `cutensor` (GB) | Planned (GB) |
+|---|---|---|---|---|---|
+| env | 224 | 46.4 | 52.6 | 45.2 / 29.6 | 44.0 / 29.4 |
+| sketch | 96 | 42.9 | 52.3 | 20.5 / 14.2 | 18.9 / 12.6 |
+| sketch | 192 | 41.9 | 49.1 | 39.8 / 27.1 | 37.8 / 25.2 |
+| project | 8 | 47.4 | 57.5 | 2.0 / 2.0 | 1.6 / 1.1 |
+| project | 32 | 37.3 | 53.4 | 8.3 / 6.1 | 6.3 / 4.2 |
+| project | 128 | 44.8 | 52.7 | 27.2 / 18.2 | 25.2 / 16.8 |
+
+- The rates count four real products per complex one. cuTENSOR's complex GEMMs
+  are "gaussian" kernels, which take three (an Nsight Systems trace of one site's
+  kernels names them), and that accounts for most of its 13-43% lead. The
+  transposed copies take 4.3% of `tensordot`'s GPU time in the same trace, so on
+  the GPU they cost memory more than time; real dtypes should gain less.
+- The pool's high-water mark runs 0.2-2.1 GB above the planned peak on both
+  backends.
+
+At the reference size, 50 sites, `D_M = 4000`, `chi_out = 2000` (a 205 GB
+stack), on 8 GPUs. One sweep per process, warm-up included, run in the order of
+the table; the planner's preferred batch, below, was 512 columns, as in 0.6, for
+the first three runs and 128 for the last two:
+
+| Variant | Preferred batch | Time (s) | Speed-up | Left-to-right (s) | Right-to-left (s) | Pool (GB) | Batches split |
+|---|---|---|---|---|---|---|---|
+| 0.6 | 512 | 219.3 | 1.00x | 66.8 | 148.9 | 80.9 | 0 |
+| `cutensor` | 512 | 164.3 | 1.33x | 53.9 | 106.9 | 79.1 | 0 |
+| `tensordot` | 512 | 190.3 | 1.15x | 63.0 | 123.6 | 80.9 | 0 |
+| `cutensor` | 128 | 157.0 | 1.40x | 48.2 | 105.1 | 81.7 | 8 |
+| `tensordot` | 128 | 188.8 | 1.16x | 51.8 | 133.1 | 77.6 | 16 |
+
+- At 128, each GPU keeps 41 of the 50 environments rather than 28 with
+  `cutensor`, and 32 rather than 13 with `tensordot`, whose copies take more
+  memory. The left-to-right pass is 11-18% faster on both backends;
+  `tensordot`'s right-to-left pass is 8% slower, so its total barely moves.
+- At 128, every GPU split one environment batch (`cutensor`) or two
+  (`tensordot`) for lack of memory and finished each in halves. The pools
+  reached 81.7 and 77.6 GB, 5.8 and 2.6 GB above the planned peaks.
+- The outputs were not kept, so this size has no distances here; the scaling
+  runs below compare theirs.
+
+Strong scaling at the reference size: `scaling --devices 1 2 4 8` with `cutensor`
+on the same stack, every environment in device or host memory. First with the
+planner's preferred batch at 512 columns, then at 128, the default since:
+
+| GPUs | 512: time (s) | Efficiency | 128: time (s) | Efficiency | Environments on each GPU, 512 / 128 | QR distance, 128 |
+|---|---|---|---|---|---|---|
+| 1 | 1053.9 | 100% | 1003.6 | 100% | 1 / 5 | |
+| 2 | 559.0 | 94% | 521.0 | 96% | 1 / 9 | 2.7e-13 |
+| 4 | 314.1 | 84% | 278.7 | 90% | 1 / 19 | 2.8e-13 |
+| 8 | 167.4 | 79% | 152.3 | 82% | 27 / 40 | 2.7e-13 |
+
+- Both acceptance criteria hold at 128: 82% efficiency on all eight GPUs and QR
+  distances below `1e-10`. At 512 the QR distances were 1.9-2.0e-13.
+- At 512, the plan filled each GPU with batches of 352-448 columns, so up to four
+  GPUs kept one environment on the device. Batches of 128 run the kernels at the
+  same speed (see the table of kernels above), and the room goes to environments.
+  Every count got 5-11% faster, the left-to-right pass on four GPUs most (108.4
+  to 81.8 s). On one to four GPUs no batch splits for lack of memory any more,
+  where at 512 one did in every pass; on eight, one environment batch still did.
+- At 128, right-to-left scales at 97, 93 and 85% on two, four and eight GPUs, and
+  left-to-right at 94, 82 and 72%.
+- At 8 GPUs every GPU logs 15-22 s of waiting for the site cores, and none on
+  fewer GPUs; the counters include waiting for the GPU's own queue, so the cause
+  is open.
+
+### GPU against CPU
+
+At the reference size, a sweep on the 8xH100 node took 157.0 s with `cutensor`,
+about 50x less than the 7835.3 s of the Arrhenius fat node with `tblis`, each
+node on its fastest backend. One H100 alone (1003.6 s, in the scaling runs) took
+7.8x less than the whole CPU node. With 0.6 on both nodes the ratio is 46x, so
+the gap comes from the hardware, not from the backends.
+
+- Node against node, not per watt or per euro. The EPYC 9745s are two years newer
+  than the H100s.
+- Each variant ran once. The CPU run waited about 470 s for the input cores on
+  the shared project file system; without that wait the ratio is still about 47x.
+- The right-to-left pass gains more than the left-to-right one: 57x against 38x.
+
 ## Leonardo
 
 Recorded on Booster nodes of Leonardo at CINECA; see
@@ -119,13 +318,15 @@ Speed-up and efficiency are against the single-GPU run:
 
 ### Einsum paths: `auto` against `dp`
 
-The `optimize` argument of `src`, `apply` and `compress` selects the opt_einsum
-path optimizer of the kernels, and the planner sizes batches for the same path.
-It defaults to `dp` since these measurements; the results above ran with `auto`.
-`bench_einsum_dp.py` compares the two: `kernels` times `SiteKernels.env`,
-`.sketch` and `.project` on random arrays of the reference shapes, and `sweep`
-with `distance` runs the `D_M = 1000` stack, `chi_out = 500`, under the 60 GB
-budget, three times per optimizer and compares the outputs. Run on A100-SXM-64GB
+Recorded when `src`, `apply` and `compress` took an `optimize` argument, the
+opt_einsum path optimizer of the kernels, and the planner sized batches for the
+same path. These measurements made `dp` the default; the results above ran with
+`auto`. Since then portc plans `dp`'s path itself (`portc._contract`), and the
+argument is gone, along with `bench_einsum_dp.py`, which compared the two:
+`kernels` timed `SiteKernels.env`, `.sketch` and `.project` on random arrays of
+the reference shapes, and `sweep`
+with `distance` ran the `D_M = 1000` stack, `chi_out = 500`, under the 60 GB
+budget, three times per optimizer and compared the outputs. Run on A100-SXM-64GB
 (CuPy 14.2.0, NumPy 2.4.4, opt_einsum 3.4.0), complex128.
 
 Full sweep, median of 3 (range), every environment on the device:

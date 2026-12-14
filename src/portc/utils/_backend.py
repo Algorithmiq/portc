@@ -1,10 +1,10 @@
 """The seam between the algorithms and the array backends: NumPy and CuPy.
 
 The algorithms speak the array API standard through `array_api_compat`, and take
-the namespace from their arrays (``array_namespace(x)``). Arrays stay plain ``numpy.ndarray`` or ``cupy.ndarray``,
-so `opt_einsum` dispatches on them as before. What the standard leaves out lives
-here: picking the namespace for a ``device``, streams and events, page-locked
-memory, CuPy's memory pool, and the host-side random draws. Functions that create
+the namespace from their arrays (``array_namespace(x)``). Arrays stay plain
+``numpy.ndarray`` or ``cupy.ndarray``. What the standard leaves out lives here:
+picking the namespace for a ``device``, streams and events, page-locked memory,
+CuPy's memory pool, and the host-side random draws. Functions that create
 arrays from nothing take the namespace ``xp``; on the host the stream helpers are
 synchronous no-ops, so the same algorithm code runs on both backends.
 """

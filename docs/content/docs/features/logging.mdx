@@ -8,6 +8,9 @@ description: Turn on the library's progress and timing messages.
 and never touches the root logger or its handlers.
 
 - Progress and timing of each sweep are logged at `DEBUG`.
+- The [contraction backend](/features/backends) and the reason it was picked are
+  logged once per process at `INFO`; thread binding that stalls TBLIS logs a
+  `WARNING`.
 - The exact fallback for networks with fewer than three sites logs a `WARNING`.
 
 To see them, configure logging in your application:

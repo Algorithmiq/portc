@@ -10,7 +10,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ._kernels import DEFAULT_OPTIMIZE
 from .stack import src
 
 if TYPE_CHECKING:
@@ -18,10 +17,10 @@ if TYPE_CHECKING:
 
     import numpy as np
     from numpy.typing import DTypeLike
-    from opt_einsum.paths import PathOptimizer
 
     from ._plan import Resources
     from ._tensor_train import Site
+    from .utils import BackendName
 
 
 def compress(
@@ -34,7 +33,7 @@ def compress(
     seed: int | None = None,
     device: str = "cpu",
     resources: Resources | None = None,
-    optimize: str | PathOptimizer = DEFAULT_OPTIMIZE,
+    backend: BackendName = "auto",
 ) -> list[np.ndarray]:
     """Applies the Successive Randomized Compression (SRC) algorithm.
 
@@ -61,8 +60,8 @@ def compress(
         device: ``"cpu"`` (default, numpy) or ``"gpu"`` (cupy).  Requires
             the optional ``cupy`` dependency for GPU execution.
         resources: Memory budgets and scratch space; see `portc.stack.src`.
-        optimize: The opt_einsum path optimizer of the contractions, a name or a
-            ``PathOptimizer``; see `portc.stack.src`. Defaults to ``"dp"``.
+        backend: The contraction backend: ``"auto"`` (default), ``"tblis"``,
+            ``"cutensor"`` or ``"tensordot"``; see `portc.stack.src`.
 
     Returns:
         The site arrays of the compressed tensor network (MPS or MPO), in
@@ -71,13 +70,15 @@ def compress(
 
     Raises:
         TypeError: If ``chi_out`` is not an integer, the input tensor type is
-            unsupported, or ``optimize`` is neither a name nor a ``PathOptimizer``.
+            unsupported, or ``backend`` is not a string.
         ValueError: If ``chi_out`` is not positive, if ``cutoff`` is not
             in ``[0.0, 1.0)``, if ``oversample`` is not finite and at least 1.0,
             if the train is not open-boundary, if a
-            sub-three-site train is not exactly two sites, if ``optimize`` names no
-            opt_einsum path optimizer, or if ``device`` is not recognised.
-        ImportError: If ``device="gpu"`` but cupy is not installed.
+            sub-three-site train is not exactly two sites, if ``device`` is not
+            recognised, or if ``backend`` is unknown or does not run on the
+            ``device``.
+        ImportError: If ``device="gpu"`` but cupy is not installed, or if the
+            ``backend`` named cannot be loaded.
     """
     return src(
         tensor,
@@ -88,5 +89,5 @@ def compress(
         seed=seed,
         device=device,
         resources=resources,
-        optimize=optimize,
+        backend=backend,
     )

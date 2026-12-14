@@ -40,7 +40,7 @@
 
           # GPU extras are deliberately not synced: they are CUDA/ROCm specific.
           shellHook = ''
-            uv sync --all-groups
+            uv sync --all-groups --extra tblis
             # Activate by hand: .venv/bin/activate hardcodes paths that break
             # when the checkout is shared, and uv may place the venv elsewhere.
             export VIRTUAL_ENV="''${UV_PROJECT_ENVIRONMENT:-$PWD/.venv}"
