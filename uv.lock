@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11, <3.15"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -528,7 +528,7 @@ wheels = [
 
 [[package]]
 name = "cyclopts"
-version = "5.5.3"
+version = "5.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
@@ -536,9 +536,9 @@ dependencies = [
     { name = "rich" },
     { name = "rich-rst" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ca/08/3cac2b682eb7cf561fe886d8322b3b65025193ed8753877ad3d9616aca45/cyclopts-5.5.3.tar.gz", hash = "sha256:784ddcc8847f69f96e6ff1b4222c8939ba8f47cea516b8eafb8f56c4a4fa5900", size = 258991, upload-time = "2026-11-24T18:13:27.769Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c6/3b/1a9a7cca4ba18866a292a0f050acd43b770d8e3d5da87b12f4807cc9a497/cyclopts-5.8.0.tar.gz", hash = "sha256:907a3ced934dbf5cfa53036ce1dc8f90e2825a2880d01707457d86bff26e398c", size = 267963, upload-time = "2026-12-17T22:38:38.966Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/39/3ba06143fa391d355ec7d40bb49c7381f5f9cf54e861a88a0423c91a0e4c/cyclopts-5.5.3-py3-none-any.whl", hash = "sha256:61c5713c34fe161430bae6ced2de0ed29b60d0893ac0d9c3490a77aa8899068d", size = 301925, upload-time = "2026-11-24T18:13:26.508Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/0e/b813ef2712bb82375135e1e35e79aa06cdcb4f607c1ac2a990a67a7bee62/cyclopts-5.8.0-py3-none-any.whl", hash = "sha256:1a38ede83ede03f283a152f17d2f55c6d661a13b035855e83ab57d8c8ae3e80b", size = 311008, upload-time = "2026-12-17T22:38:37.561Z" },
 ]
 
 [[package]]
