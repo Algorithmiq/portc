@@ -1,6 +1,6 @@
 ---
 title: Features
-description: Stacks, adaptive truncation, precision, GPUs, large problems and logging.
+description: Stacks, adaptive truncation, precision, GPUs, contraction backends, large problems and logging.
 ---
 
 <Cards>
@@ -8,6 +8,7 @@ description: Stacks, adaptive truncation, precision, GPUs, large problems and lo
   <Card title="Adaptive truncation" href="/features/cutoff" description="Trim bonds below chi_out with a relative singular-value cutoff." />
   <Card title="Precision and reproducibility" href="/features/precision" description="Data types of sketches and results, and seeding." />
   <Card title="GPU execution" href="/features/gpu" description="Run the sweep on NVIDIA or AMD GPUs through CuPy." />
+  <Card title="Contraction backends" href="/features/backends" description="TBLIS on the CPU, cuTENSOR on the GPU, and the GEMM fallback." />
   <Card title="Large problems" href="/features/large-problems" description="Run stacks that fit neither on the GPU nor in host memory." />
   <Card title="Logging" href="/features/logging" description="Turn on the library's progress and timing messages." />
 </Cards>

@@ -10,7 +10,6 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
-from ._kernels import DEFAULT_OPTIMIZE
 from ._sweep import sweep
 from ._tensor_train import (
     MIN_SRC_SITES,
@@ -20,9 +19,9 @@ from ._tensor_train import (
 )
 from ._validation import (
     sketch_size,
+    validate_backend,
     validate_chi_out,
     validate_cutoff,
-    validate_optimize,
 )
 from .utils import default_rng, get_xp, sketch_dtype
 
@@ -31,10 +30,10 @@ if TYPE_CHECKING:
 
     import numpy as np
     from numpy.typing import DTypeLike
-    from opt_einsum.paths import PathOptimizer
 
     from ._plan import Resources
     from ._tensor_train import Site
+    from .utils import BackendName
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +52,7 @@ def src(
     seed: int | None = None,
     device: str = "cpu",
     resources: Resources | None = None,
-    optimize: str | PathOptimizer = DEFAULT_OPTIMIZE,
+    backend: BackendName = "auto",
 ) -> list[np.ndarray]:
     """Contract a stack of tensor trains and compress the result with SRC.
 
@@ -106,12 +105,14 @@ def src(
         resources: Memory budgets and scratch space for the sweep (see
             `Resources`); every budget left unset is detected. Ignored for
             two-site stacks.
-        optimize: The opt_einsum path optimizer of the sweep's contractions: any
-            name opt_einsum knows (``"dp"``, ``"auto"``, ``"greedy"``, ... or one
-            added with ``opt_einsum.paths.register_path_fn``) or an
-            ``opt_einsum.paths.PathOptimizer`` instance. The memory plan sizes
-            batches for the same paths. Defaults to ``"dp"``, the cheapest paths.
-            Ignored for two-site stacks.
+        backend: How the sweep's pairwise contractions run. ``"tblis"`` (CPU)
+            and ``"cutensor"`` (GPU) read the operands through their strides and
+            never copy them into matrix form. ``"tensordot"`` permutes them into
+            GEMMs, copying them where that is not a view, and needs nothing beyond
+            the array library. ``"auto"`` (default) takes TBLIS on the CPU or
+            cuTENSOR on the GPU when it loads, and ``"tensordot"`` otherwise; the
+            choice and its reason are logged at ``INFO``. Ignored for two-site
+            stacks.
 
     Returns:
         The site arrays of the compressed train (MPS or MPO), as numpy arrays
@@ -121,19 +122,20 @@ def src(
     Raises:
         TypeError: If ``chi_out`` is not an integer, if a train has an unrecognised
             layout or an MPS sits anywhere other than at one end of the stack,
-            or if ``optimize`` is neither a name nor a ``PathOptimizer``.
+            or if ``backend`` is not a string.
         ValueError: If ``chi_out`` is not positive, if ``cutoff`` is not in
             ``[0.0, 1.0)``, if ``oversample`` is not finite and at least 1.0,
             if a train is not open-boundary, if the stack is empty,
             if the trains differ in length or in the physical dimensions they join,
-            if a sub-three-site stack is not exactly two sites, if ``optimize``
-            names no opt_einsum path optimizer, or if ``device`` is not
-            recognised.
-        ImportError: If ``device="gpu"`` but cupy is not installed.
+            if a sub-three-site stack is not exactly two sites, if ``device`` is
+            not recognised, or if ``backend`` is unknown or does not run on the
+            ``device``.
+        ImportError: If ``device="gpu"`` but cupy is not installed, or if the
+            ``backend`` named cannot be loaded.
     """
     chi_out = validate_chi_out(chi_out)
     validate_cutoff(cutoff)
-    validate_optimize(optimize)
+    validate_backend(backend, device)
     chi_sketch = sketch_size(chi_out, oversample)
     get_xp(device)  # Reject an unknown device, or a missing cupy, at once.
     prng = default_rng(seed)
@@ -162,7 +164,7 @@ def src(
         truncate_to=chi_out if chi_sketch > chi_out else None,
         dtype=sketch_dtype(dtype, *layers),
         resources=resources,
-        optimize=optimize,
+        backend=backend,
     )
     logger.debug("SRC complete")
     return result

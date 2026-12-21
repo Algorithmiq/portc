@@ -23,7 +23,7 @@ import logging
 import resource
 from pathlib import Path
 from time import perf_counter
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 import cyclopts
 import numpy as np
@@ -31,6 +31,9 @@ import numpy as np
 import portc._sweep as sweep_module
 from portc import Resources, src
 from portc._plan import make_plan
+
+if TYPE_CHECKING:
+    from types import ModuleType
 
 logger = logging.getLogger(__name__)
 app = cyclopts.App(help="Benchmark out-of-core SRC of N.V.M.U with a large M.")
@@ -102,7 +105,9 @@ def _run(
     chi_out: int,
     resources: Resources,
     seed: int,
+    *,
     device: str = "gpu",
+    backend: str = "auto",
 ) -> tuple[list[np.ndarray], float]:
     layers = _load(directory)
     plans = []
@@ -121,6 +126,7 @@ def _run(
             seed=seed,
             device=device,
             resources=resources,
+            backend=backend,
         )
         seconds = perf_counter() - start
     finally:
@@ -160,6 +166,7 @@ def run(
     scratch_dir: Path | None = None,
     devices: int = 1,
     seed: int = 0,
+    backend: str = "auto",
 ) -> None:
     """Compress the stack written by ``generate`` on the GPU.
 
@@ -171,17 +178,33 @@ def run(
         scratch_dir: Where to spill environments; ``$TMPDIR`` when omitted.
         devices: The number of GPUs to split the sweep among.
         seed: Seed of the sketch.
+        backend: The contraction backend, passed to `src`.
     """
     resources = Resources(gpu_memory, host_memory, scratch_dir, devices=devices)
-    _run(directory, chi_out, resources, seed)
+    _run(directory, chi_out, resources, seed, backend=backend)
 
 
-def _inner(a: list[np.ndarray], b: list[np.ndarray]) -> complex:
-    """Frobenius inner product ``<a, b>`` of two MPOs, site by site."""
-    env = np.einsum("rud,sud->rs", a[0].conj(), b[0])
+def _namespace(device: str) -> ModuleType:
+    """NumPy, or CuPy with every pool emptied for the distances that follow a run."""
+    if device != "gpu":
+        return np
+    import cupy  # noqa: PLC0415  (optional dependency)
+
+    for gpu in range(cupy.cuda.runtime.getDeviceCount()):
+        with cupy.cuda.Device(gpu):
+            cupy.get_default_memory_pool().free_all_blocks()
+    return cupy
+
+
+def _inner(a: list[np.ndarray], b: list[np.ndarray], device: str = "cpu") -> complex:
+    """Frobenius inner product ``<a, b>`` of two MPOs, one site on the device at a time."""
+    xp = _namespace(device)
+    env = xp.tensordot(xp.asarray(a[0]).conj(), xp.asarray(b[0]), axes=([1, 2], [1, 2]))
     for x, y in zip(a[1:-1], b[1:-1]):
-        env = np.einsum("rs,rtud,svud->tv", env, x.conj(), y, optimize=True)
-    return complex(np.einsum("rs,rud,sud->", env, a[-1].conj(), b[-1]))
+        env = xp.tensordot(env, xp.asarray(x).conj(), axes=(0, 0))
+        env = xp.tensordot(env, xp.asarray(y), axes=([0, 2, 3], [0, 2, 3]))
+    last = xp.tensordot(env, xp.asarray(a[-1]).conj(), axes=(0, 0))
+    return complex(xp.sum(last * xp.asarray(b[-1])))
 
 
 @app.command
@@ -206,38 +229,48 @@ def compare(
     """
     first, _ = _run(directory, chi_out, Resources(small, None, scratch_dir), seed)
     second, _ = _run(directory, chi_out, Resources(large, None, scratch_dir), seed)
-    logger.info("Relative distance between the runs: %.3e", _distance(first, second))
+    distance = _distance(first, second, "gpu")
+    logger.info("Relative distance between the runs: %.3e", distance)
 
 
-def _distance(a: list[np.ndarray], b: list[np.ndarray]) -> float:
+def _distance(a: list[np.ndarray], b: list[np.ndarray], device: str = "cpu") -> float:
     """Relative Frobenius distance ``|a - b| / |a|`` of two MPOs."""
-    aa, bb, ab = _inner(a, a), _inner(b, b), _inner(a, b)
+    aa, bb, ab = _inner(a, a, device), _inner(b, b, device), _inner(a, b, device)
     return float(np.sqrt(max((aa + bb - 2 * ab).real, 0.0) / aa.real))
 
 
-def _qr_distance(a: list[np.ndarray], b: list[np.ndarray]) -> float:
+def _qr_distance(
+    a: list[np.ndarray], b: list[np.ndarray], device: str = "cpu"
+) -> float:
     """Relative distance ``|a - b| / |a|`` from a QR sweep over the MPO ``a - b``.
 
     `_distance` cancels down to about ``sqrt(eps)``. Here ``a - b`` is a direct sum
     of the two trains, and the QR sweep keeps rounding relative to ``|a|``, which
-    resolves differences down to ``eps``. Gauge-free, unlike comparing cores.
+    resolves differences down to ``eps``. Gauge-free, unlike comparing cores. On
+    the GPU one site of each train is there at a time: at the reference size this
+    takes about a minute, against half an hour on a 128-core host.
     """
+    xp = _namespace(device)
     n = len(a)
-    carry = np.ones((1, 1), dtype=np.result_type(a[0], b[0]))
-    for j, (x, y) in enumerate(zip(a, b)):
+    carry = xp.ones((1, 1), dtype=np.result_type(a[0], b[0]))
+    for j, (x_host, y_host) in enumerate(zip(a, b)):
+        x, y = xp.asarray(x_host), xp.asarray(y_host)
         x = x[None] if j == 0 else x[:, None] if j == n - 1 else x
         y = y[None] if j == 0 else y[:, None] if j == n - 1 else y
         if j == 0:
-            site = np.concatenate([x, -y], axis=1)
+            site = xp.concatenate([x, -y], axis=1)
         elif j == n - 1:
-            site = np.concatenate([x, y], axis=0)
+            site = xp.concatenate([x, y], axis=0)
         else:
             (la, ra, *phys), (lb, rb, _, _) = x.shape, y.shape
-            site = np.zeros((la + lb, ra + rb, *phys), dtype=carry.dtype)
+            site = xp.zeros((la + lb, ra + rb, *phys), dtype=carry.dtype)
             site[:la, :ra], site[la:, ra:] = x, y
-        site = np.tensordot(carry, site, axes=(1, 0)).transpose(0, 2, 3, 1)
-        carry = np.linalg.qr(site.reshape(-1, site.shape[-1]), mode="r")
-    return float(np.linalg.norm(carry) / np.sqrt(_inner(a, a).real))
+        del x, y
+        site = xp.tensordot(carry, site, axes=(1, 0)).transpose(0, 2, 3, 1)
+        carry = xp.linalg.qr(site.reshape(-1, site.shape[-1]), mode="r")
+        del site
+    norm = float(xp.linalg.norm(carry))
+    return norm / float(np.sqrt(_inner(a, a, device).real))
 
 
 @app.command
@@ -257,6 +290,7 @@ def scaling(
     results: Path | None = None,
     seed: int = 0,
     device: str = "gpu",
+    backend: str = "auto",
 ) -> None:
     """Run on increasing numbers of GPUs and report the strong scaling.
 
@@ -274,18 +308,21 @@ def scaling(
         results: A JSON-lines file to append one record per run to.
         seed: Seed of the sketch, the same for every run.
         device: ``gpu``, or ``cpu`` to smoke-test with simulated devices.
+        backend: The contraction backend, passed to `src`.
     """
     reference: list[np.ndarray] | None = None
     ref_seconds = ref_devices = 0.0
     for count in devices:
         resources = Resources(gpu_memory, host_memory, scratch_dir, devices=count)
-        out, seconds = _run(directory, chi_out, resources, seed, device)
+        out, seconds = _run(
+            directory, chi_out, resources, seed, device=device, backend=backend
+        )
         if reference is None:
             reference, ref_seconds, ref_devices = out, seconds, count
             distance = qr_distance = 0.0
         else:
-            distance = _distance(reference, out)
-            qr_distance = _qr_distance(reference, out)
+            distance = _distance(reference, out, device)
+            qr_distance = _qr_distance(reference, out, device)
         efficiency = ref_seconds * ref_devices / (seconds * count)
         logger.info(
             "GPUs %d: %.1f s, speed-up %.2f, efficiency %.0f %%, distance %.3e, "
@@ -305,6 +342,7 @@ def scaling(
                 "distance": distance,
                 "qr_distance": qr_distance,
                 "chi_out": chi_out,
+                "backend": backend,
             }
             with results.open("a") as f:
                 f.write(json.dumps(record) + "\n")

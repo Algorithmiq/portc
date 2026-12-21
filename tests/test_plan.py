@@ -11,7 +11,9 @@ from portc import Resources
 from portc._group import DeviceGroup
 from portc._plan import (
     GEMM_MULTIPLE,
+    PREFERRED_BATCH,
     Budgets,
+    _largest_batch,
     make_plan,
     parse_size,
     resolve_budgets,
@@ -193,9 +195,35 @@ def test_tight_budget_shrinks_batches_to_gemm_multiples():
     assert tight.device_peak <= loose.device_peak // 4
 
 
+@pytest.mark.parametrize("limit", [1, 7, 31, 32, 100, 512])
+@pytest.mark.parametrize("avail", [0, 5, 40, 99, 160, 10**6])
+def test_largest_batch_is_the_largest_that_fits(limit, avail):
+    def cost(b):
+        return 3 * b + b * b // 50  # grows with the batch, like the planner's costs
+
+    fits = [b for b in range(1, limit + 1) if cost(b) <= avail]
+    best = max(fits, default=0)
+    rounded = best - best % GEMM_MULTIPLE
+    if best >= GEMM_MULTIPLE and cost(rounded) <= avail:
+        best = rounded
+
+    assert _largest_batch(cost, limit, avail) == best
+
+
+def test_largest_batch_skips_the_search_when_everything_fits():
+    calls = []
+
+    def cost(b):
+        calls.append(b)
+        return b
+
+    assert _largest_batch(cost, 512, 512) == 512
+    assert calls == [1, 512]
+
+
 def test_tiers_go_newest_first():
     shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
-    chi = 256
+    chi = PREFERRED_BATCH  # larger batches would give way to environments
     env = chi * 4 * 4 * 64 * 4 * 16  # one bulk environment, complex128
     roomy = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
 
@@ -214,6 +242,27 @@ def test_tiers_go_newest_first():
         assert plan.disk_bytes == env * tiers.count("disk")
         seen.update(tiers)
     assert seen == {"device", "host", "disk"}
+
+
+def test_environments_stay_on_the_device_before_batches_grow_past_preferred():
+    shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
+    chi = 4 * PREFERRED_BATCH
+    env = chi * 4 * 4 * 64 * 4 * 16  # one bulk environment, complex128
+    roomy = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
+    assert {s.tier for s in roomy.sites} == {"device"}
+    assert all(s.sketch_batch == chi for s in roomy.sites[1:])
+
+    plan = make_plan(
+        shapes,
+        site_bytes(shapes),
+        chi,
+        np.complex128,
+        budgets(roomy.device_peak - 3 * env, host=10 * GB),
+    )
+
+    assert {s.tier for s in plan.sites} == {"device"}
+    batches = [b for s in plan.sites[1:] for b in (s.sketch_batch, s.project_batch)]
+    assert PREFERRED_BATCH <= min(batches) < chi
 
 
 def test_unified_memory_has_no_host_tier():
@@ -245,7 +294,7 @@ def test_infeasible_site_names_the_site():
 
 def test_environments_must_fit_on_disk():
     shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
-    chi = 256
+    chi = PREFERRED_BATCH
     roomy = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
     work = roomy.device_peak - 7 * chi * 4 * 4 * 64 * 4 * 16
 
@@ -288,7 +337,7 @@ def test_prefetch_is_dropped_before_giving_up():
 
 def test_devices_split_the_environments_and_the_batches():
     shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
-    chi = 256
+    chi = PREFERRED_BATCH
     env = chi * 4 * 4 * 64 * 4 * 16  # one bulk environment on one device
     one = make_plan(shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB))
     # A device budget that holds half of one device's environments on four devices
@@ -343,3 +392,24 @@ def test_devices_share_host_memory_and_disk():
     assert tiers.count("host") == 2
     assert plan.disk_bytes == 2 * env * tiers.count("disk")
     assert plan.host_peak <= host
+
+
+def test_simulated_devices_share_the_output_and_the_site_ring():
+    shapes = mpo_stack_shapes(8, [4, 4, 64, 4])
+    chi = 256
+    host = make_plan(
+        shapes, site_bytes(shapes), chi, np.complex128, budgets(10 * GB, unified=True)
+    ).device_peak
+
+    # The host that holds the sweep on one device holds it on eight: each device
+    # budgets its share of the output and the site ring, not all of them.
+    plan = make_plan(
+        shapes,
+        site_bytes(shapes),
+        chi,
+        np.complex128,
+        budgets(host // 8, host=host, unified=True),
+        devices=8,
+    )
+
+    assert 8 * plan.device_peak <= host

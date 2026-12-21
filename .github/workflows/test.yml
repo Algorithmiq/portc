@@ -92,7 +92,10 @@ jobs:
         run: |
           if [[ "${{ matrix.runner }}" == "gpu-t4-4-core-cuda13" ]]; then
             extras="--extra gpu-nvidia"
+          elif [[ "${{ matrix.resolution }}" == "highest" ]]; then
+            extras="--extra tblis"
           else
+            # A pure install, which runs the tensordot fallback.
             extras=""
           fi
           uv sync --no-progress --no-dev --group test $extras
