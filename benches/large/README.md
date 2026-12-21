@@ -233,8 +233,9 @@ planner's preferred batch at 512 columns, then at 128, the default since:
 - At 128, right-to-left scales at 97, 93 and 85% on two, four and eight GPUs, and
   left-to-right at 94, 82 and 72%.
 - At 8 GPUs every GPU logs 15-22 s of waiting for the site cores, and none on
-  fewer GPUs; the counters include waiting for the GPU's own queue, so the cause
-  is open.
+  fewer GPUs. They are not lost time: a repeated 8-GPU sweep whose left-to-right
+  pass scales perfectly still logs 18 s (see the performance model below), so they
+  count waiting for the GPU's own queue.
 
 ### GPU against CPU
 
@@ -249,6 +250,72 @@ the gap comes from the hardware, not from the backends.
 - Each variant ran once. The CPU run waited about 470 s for the input cores on
   the shared project file system; without that wait the ratio is still about 47x.
 - The right-to-left pass gains more than the left-to-right one: 57x against 38x.
+
+## Performance model on the 8xH100 node
+
+The paper's model (eq. *time*, arXiv:2611.37370) predicts the multi-GPU time from
+a traced 1-GPU sweep and probes of the links and of CholeskyQR. The scripts in
+`model/` are ports of `benches/large/jupiter/` (branch `bench/jupiter-gh200`) to
+the schedule-based kernels:
+
+```bash
+# Read the stack once after a boot: a cold page cache adds its disk read to the trace.
+python benches/large/model/trace.py /local/flagship --devices 1 --out trace_g1.json
+python benches/large/model/probe_env.py > probe.json
+python benches/large/model/predict.py probe.json trace_g1.json
+# Term by term on G GPUs, and the staging copy alone:
+python benches/large/model/trace.py /local/flagship --devices 8 --out trace_g8.json
+python benches/large/model/staging.py /local/flagship --threads 1 2 4 8 16
+```
+
+`trace.py` times every kernel, collective and QR with CUDA events on the rank's
+stream, per site, without changing what runs; `--device cpu` smoke-tests it with
+simulated devices. `predict.py` defaults to complex128 (`--itemsize 16`).
+
+The 8xH100 node above, the reference stack, complex128, `cutensor`, against the
+measured scaling. The prediction takes `T_1` from the untraced 1-GPU run (1003.6
+s): the first traced run after a boot read the stack from a cold page cache, which
+added 420 s to its left-to-right pass.
+
+| GPUs | Predicted (s) | Measured (s) | Error |
+|---|---|---|---|
+| 2 | 505.9 | 521.0 | -2.9% |
+| 4 | 255.3 | 278.7 | -8.4% |
+| 8 | 130.1 | 152.3 | -14.6% |
+
+- The terms the model has are right. The links run at 200-390 GB/s per GPU, as
+  probed; CholeskyQR with its Gram allgathers takes 2.4 s per GPU on 8 GPUs.
+- On one GPU the right-to-left kernels and QR take 699 of the 723 s of the pass:
+  the 637 s of "environment stalls" its log reports are waits for the GPU's own
+  queue, not for transfers.
+- The traced 8-GPU sweep (160.0 s) against an eighth of the 1-GPU run: the
+  left-to-right pass takes 48.3 s against 33.5 s, with 11-16 s per GPU outside
+  kernels and collectives; the right-to-left pass 104.2 s against 91.2 s, with
+  kernels 2-5% slower on the smaller batches and 10 s of collectives, including
+  waiting for the slowest GPU. About 7.5 s fall outside the passes.
+- The 11-16 s are a start-up cost, not a cost per site: the first site of the
+  left-to-right pass takes 11-16 s on every GPU (1.1-2.8 s of it in kernels), and
+  every later site spends about 0.01 s outside kernels and collectives. It is paid
+  once per process and set of GPUs: in one process, after 1, 2 and 4 GPUs, a first
+  8-GPU sweep took 151.3 s and a second one 138.9 s (90% efficiency), with a
+  left-to-right pass of 34.1 s, about an eighth of the 1-GPU pass (266.8 s). What the start-up
+  spends its time on (pool growth, cuTENSOR plans, page-locked allocations) was not
+  measured; it is likely the first-run cost seen on the A100s (Leonardo, below).
+- Staging the cores is not the bottleneck. One thread copies them into the
+  page-locked buffer at 8 GB/s from the page cache, 0.5 s for a bulk site, hidden
+  behind the 0.58 s a left-to-right site takes on 8 GPUs. Copying each large core
+  with 8 threads (tried, and dropped) gave the same time per site and
+  a traced sweep of 163.7 s against 160.0 s. `staging.py`, 20 bulk sites (82 GB)
+  from the page cache:
+
+| Threads | 1 | 2 | 4 | 8 | 16 |
+|---|---|---|---|---|---|
+| GB/s | 7.8-8.3 | 21.7 | 40.5 | 58.7 | 72-73.5 |
+
+With the threaded copy and the stack in the page cache, the scaling took 997.3,
+520.3, 278.6 and 151.3 s on 1, 2, 4 and 8 GPUs (100, 96, 89 and 82%), as without
+it (1003.6, 521.0, 278.7 and 152.3 s), then 138.9 s on 8 again; QR distances
+2.7-2.8e-13.
 
 ## Leonardo
 
