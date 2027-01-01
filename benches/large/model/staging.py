@@ -26,7 +26,7 @@ import numpy as np
 sys.path.insert(
     0, os.environ.get("BENCH_LARGE_DIR", str(Path(__file__).resolve().parents[1]))
 )
-import bench_large  # noqa: E402
+import bench_large
 
 
 def main() -> None:
@@ -52,7 +52,11 @@ def main() -> None:
         for site in sites:
             offset, futures = 0, []
             for core in site:
-                dst = buffer[offset : offset + core.nbytes].view(core.dtype).reshape(core.shape)
+                dst = (
+                    buffer[offset : offset + core.nbytes]
+                    .view(core.dtype)
+                    .reshape(core.shape)
+                )
                 rows = core.shape[0]
                 step = -(-rows // n)
                 futures += [
@@ -66,7 +70,10 @@ def main() -> None:
         seconds = perf_counter() - start
         pool.shutdown()
         out[n] = {"gb": total / 1e9, "seconds": seconds, "gbs": total / seconds / 1e9}
-        print(f"threads {n:2d}: {total / 1e9:.1f} GB in {seconds:.2f} s = {total / seconds / 1e9:.2f} GB/s", flush=True)
+        print(
+            f"threads {n:2d}: {total / 1e9:.1f} GB in {seconds:.2f} s = {total / seconds / 1e9:.2f} GB/s",
+            flush=True,
+        )
     print(json.dumps(out))
 
 
