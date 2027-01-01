@@ -266,7 +266,7 @@ jobs:
       - name: SonarQube Scan
         # forks and unconfigured checkouts have no token; skip rather than fail
         if: ${{ env.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
 
