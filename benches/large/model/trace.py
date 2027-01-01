@@ -49,14 +49,14 @@ sys.path.insert(
     0, os.environ.get("BENCH_LARGE_DIR", str(Path(__file__).resolve().parents[1]))
 )
 
-import bench_large  # noqa: E402
+import bench_large
 
-import portc._group as group_module  # noqa: E402
-import portc._kernels as kernels_module  # noqa: E402
-import portc._sites as sites_module  # noqa: E402
-import portc._sweep as sweep_module  # noqa: E402
-from portc import Resources  # noqa: E402
-from portc._contract import schedule  # noqa: E402
+import portc._group as group_module
+import portc._kernels as kernels_module
+import portc._sites as sites_module
+import portc._sweep as sweep_module
+from portc import Resources
+from portc._contract import schedule
 
 _local = threading.local()
 # Per rank: (pass, site, label, start, end, flops).
@@ -132,7 +132,7 @@ def _install() -> None:
         def traced(self, *args, _original=original, _name=name, **kwargs):  # noqa: ANN001, ANN002, ANN003, ANN202
             label = _name
             if _name == "allgather":
-                caller = sys._getframe(1).f_code.co_name  # noqa: SLF001
+                caller = sys._getframe(1).f_code.co_name
                 labels = {"_upload": "allgather_cores", "gram": "allgather_gram"}
                 label = labels.get(caller, "allgather_s")
             with _Timed(label):
@@ -159,7 +159,9 @@ def _install() -> None:
     for pass_name in ("_left_to_right", "_right_to_left"):
         original = getattr(sweep_module._Sweep, pass_name)
 
-        def traced_pass(self, rank, *args, _original=original, _pass=pass_name, **kwargs):  # noqa: ANN001, ANN002, ANN003, ANN202
+        def traced_pass(
+            self, rank, *args, _original=original, _pass=pass_name, **kwargs
+        ):
             _local.rank = rank
             _local.pass_ = _pass.strip("_")
             _local.site = -1

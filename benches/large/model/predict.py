@@ -62,7 +62,9 @@ def main() -> None:
     K = (args.bond_m**2 + 3 * args.bond**2) * p * e  # cores of a bulk site
 
     def total(pass_: str, *labels: str) -> float:
-        return sum(s.get(lab, 0.0) for s in sites if s["pass"] == pass_ for lab in labels)
+        return sum(
+            s.get(lab, 0.0) for s in sites if s["pass"] == pass_ for lab in labels
+        )
 
     spans = {
         pass_: sum(s.get("span", 0.0) for s in sites if s["pass"] == pass_)
@@ -110,7 +112,9 @@ def main() -> None:
             alltoall = 2 * (g - 1) / g**2 * sketch / (probe["alltoall_gbs"][key] * GB)
             cqr = cqr_probe["G"][key]
             grams = cqr["grams"] * (g - 1) * chi**2 * e
-            factor = alltoall + grams / (probe["allgather_gbs"][key] * GB) + cqr["seconds"]
+            factor = (
+                alltoall + grams / (probe["allgather_gbs"][key] * GB) + cqr["seconds"]
+            )
             terms = {"alltoall_and_cholesky_qr": factor}
         else:
             gather = (g - 1) / g * sketch / (probe["gather_gbs"][key] * GB)
